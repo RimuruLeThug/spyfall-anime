@@ -331,13 +331,28 @@ A machine-tone track (12px radius, 4px padding) split into three equal segments:
 A paper card (12px radius, 18px padding) with a 60px capsule on the left and text on the right: the headline in the pop face, then a muted sentence with names and the answer set in paper ink 800. Agents winning shows the open capsule in the card's category; the spy winning shows the clear capsule drawn in paper ink. Below it, two score pills (Espion, Agents), then the coin dial.
 
 ### Vote Tiles
-An auto-filling grid of machine-tone wells (minimum 130px, 8px gaps, 12px radius), one per player, with an optional caption line (pseudo, "toi"). Hover turns the border yellow. A full-width muted tile closes the grid for "no majority".
+An auto-filling grid of machine-tone wells (minimum 130px, 8px gaps, 12px radius), one per player, with an optional caption line (pseudo, "toi"). Hover turns the border yellow.
+
+### Mode Switch
+A two-option segmented control in a fieldset with the legend "Mode de jeu" (Spyfall, Undercover) on the Créer tab. Same track as the Tabs (machine-tone well, seam border, 12px radius, 4px padding); the options are visually hidden radio inputs with labels, the checked one is a shell-tone segment with ink text and the small shadow. A hint line below describes the chosen mode. Keyboard focus draws the yellow outline on the label.
+
+### Word Log
+A table of the round's words in the Undercover talk, vote and result panels: one row per player in turn order, one column per turn ("Tour 1", "Tour 2"). Machine-tone well, seam grid lines, 12px radius, 0.9rem. Given words are 800 ink; pending cells are muted "…"; skipped turns read "tour passé"; the cell of the player whose turn it is is a yellow segment with paper ink ("à toi" or "à lui").
+
+### Pair Reveal
+In the Undercover verdict, a two-column grid of paper tiles under the verdict card ("Les agents avaient", "L'espion avait"). Each tile has a muted caption, the character in the pop face (1.25rem), and its universe in paper muted. Stacks to one column on phones.
+
+### Universe Grid
+On the Thèmes tab in Undercover mode: the same checkbox tiles as the anime themes (auto-fill, 200px minimum), grouped under "Animés" and "Jeux vidéo", each tile showing its pair count (or "crossovers seulement"). A single "Crossovers" tile in its own group carries the count of crossover pairs possible with the current selection. Unchecked tiles dim. "Tout" and "Rien" small ghost buttons sit by the title, and a live count of pairs in play closes the panel.
+
+### Vote Count Chips
+At the result, the vote count is shown as small chips in the voted-list style (seam-bordered pills, "pseudo · n voix"); players with no vote are left out, and the accused is a yellow segment with paper ink.
 
 ### Inputs / Fields
 Machine-tone well, seam border, 10px radius, 11px 12px padding, 500 1rem. Hover brightens the border; focus turns it yellow with no outline. Labels sit 6px above in 800 0.875rem. The join code field is uppercase, 800, tracked +0.12em and tabular.
 
 ### Tabs
-A machine-tone track holding three equal buttons (Créer, Animés, Rejoindre). Unselected tabs are muted text; the selected one is a shell-tone segment with ink text and the system's single small shadow.
+A machine-tone track holding three equal buttons (Créer, Thèmes, Rejoindre). Unselected tabs are muted text; the selected one is a shell-tone segment with ink text and the system's single small shadow.
 
 ### Panels and Chips
 Panels are shell-tone, seam-bordered, 14px radius, 22px padding (18px on phones), stacking content at 16px. Status, score and anime chips are seam-bordered pills (4px 12px) with 700 text and 800 values.

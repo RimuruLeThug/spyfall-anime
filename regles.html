@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Règles du Spyfall Anime : comment jouer au jeu de l'espion en ligne</title>
-<meta name="description" content="Les règles complètes du Spyfall Anime : rôles, questions oui ou non, vote contre l'espion, dernière chance de l'espion et score. De 3 à 5 joueurs, chacun sur son téléphone ou son PC.">
+<meta name="description" content="Les règles complètes du Spyfall Anime et du mode Undercover : questions oui ou non, mots à donner, vote contre l'espion, dernière chance de l'espion et score. De 3 à 5 joueurs, chacun sur son téléphone ou son PC.">
 <link rel="canonical" href="https://spyfall-anime.vercel.app/regles">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1a1a1c">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spyfall Anime">
 <meta property="og:title" content="Règles du Spyfall Anime">
-<meta property="og:description" content="Comment jouer au Spyfall Anime : questions oui ou non, vote, dernière chance de l'espion.">
+<meta property="og:description" content="Comment jouer au Spyfall Anime : questions oui ou non, mode Undercover, vote, dernière chance de l'espion.">
 <meta property="og:url" content="https://spyfall-anime.vercel.app/regles">
 <meta property="og:image" content="https://spyfall-anime.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,9 @@
     {"@type": "Question", "name": "Que sait l'espion au début de la manche ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Seulement la catégorie de la capsule (lieu, objet, groupe, personnage, champion ou personnalité) et, sauf pour les objets, d'où elle vient : un animé, League of Legends, une vraie personne ou la vraie vie. Jamais le titre de l'animé."}},
     {"@type": "Question", "name": "Quand l'espion gagne-t-il ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "L'espion gagne si plus de la moitié des joueurs ne votent pas contre lui, ou si, une fois démasqué, il devine la capsule du premier coup."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "L'espion gagne s'il n'est pas le joueur qui reçoit le plus de voix (une égalité en tête le sauve), ou si, une fois démasqué, il devine la capsule du premier coup."}},
+    {"@type": "Question", "name": "Comment marche le mode Undercover ?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Tout le monde reçoit le même personnage, sauf un joueur qui en reçoit un autre très proche, sans le savoir. Chacun donne un mot à son tour, deux tours de suite, puis on vote. Si le joueur le plus voté est l'espion, les agents gagnent. Sinon, l'espion gagne."}}
   ]
 }
 </script>
@@ -85,13 +87,13 @@ footer a{color:var(--ink)}
 
 <main>
   <h1>Les règles du Spyfall Anime</h1>
-  <p class="lead">Tout le monde reçoit la même capsule, sauf l'espion qui tombe sur une capsule vide. Les agents doivent le démasquer sans lui donner la réponse. L'espion, lui, doit se fondre dans la masse et deviner ce qu'il y a dans la capsule.</p>
+  <p class="lead">Tout le monde reçoit la même capsule, sauf l'espion qui tombe sur une capsule vide. Les agents doivent le démasquer sans lui donner la réponse. L'espion, lui, doit se fondre dans la masse et deviner ce qu'il y a dans la capsule. Il y a deux modes : le <strong>Spyfall</strong>, détaillé ci-dessous, et l'<strong>Undercover</strong>, où chacun donne un mot au lieu de poser des questions (<a href="#undercover">voir ses règles</a>).</p>
 
   <section class="panel">
     <h2>Avant de jouer</h2>
     <ul>
       <li>De <strong>3 à 5 joueurs</strong>, chacun sur son téléphone ou son PC. On parle en vocal, sur Discord par exemple. Personne ne partage son écran, sinon l'espion verrait la réponse.</li>
-      <li>L'host choisit les thèmes dans l'onglet « Thèmes » : des animés, League of Legends, des personnalités ou des objets et lieux du quotidien. Il peut régler la chance de tomber de chaque famille de thèmes.</li>
+      <li>L'host choisit le mode de jeu (Spyfall ou Undercover) en créant le salon, puis les thèmes ou les univers dans l'onglet « Thèmes ». En Spyfall, les thèmes sont des animés, League of Legends, des personnalités ou des objets et lieux du quotidien, et il peut régler la chance de tomber de chaque famille de thèmes.</li>
       <li>Il crée le salon avec son pseudo et envoie le code de 4 lettres. Les autres vont dans « Rejoindre » et entrent le code et leur pseudo.</li>
       <li>Quand tout le monde est là, l'host lance la manche.</li>
     </ul>
@@ -130,7 +132,7 @@ footer a{color:var(--ink)}
     <h2>Qui est l'espion ?</h2>
     <ul>
       <li>Le vote s'ouvre tout seul quand tout le monde a posé ses 2 questions. On ne peut pas le forcer avant, mais rien n'empêche de débattre en vocal pendant les questions.</li>
-      <li>Chacun vote sur sa page contre un autre joueur, ou choisit « Je ne sais pas ». On ne peut pas voter contre soi.</li>
+      <li>Chacun vote sur sa page contre un autre joueur. On ne peut pas voter contre soi, et il n'y a pas de vote blanc. Tu peux changer ton vote tant que tout le monde n'a pas voté.</li>
       <li>Les votes s'affichent quand tout le monde a voté.</li>
     </ul>
   </section>
@@ -139,11 +141,26 @@ footer a{color:var(--ink)}
     <span class="tag">3 · Résultat</span>
     <h2>Qui gagne ?</h2>
     <ul>
-      <li>Si l'espion n'a pas une <strong>majorité stricte</strong> contre lui (plus de la moitié des joueurs), <strong>l'espion gagne</strong>, même si quelqu'un d'autre a été accusé.</li>
+      <li>Le joueur qui a <strong>le plus de voix</strong> est accusé, même sans la moitié des votes. S'il y a <strong>égalité en tête</strong>, personne n'est accusé.</li>
+      <li>Si l'espion n'est pas l'accusé (égalité ou innocent accusé), <strong>l'espion gagne</strong>.</li>
       <li>S'il est démasqué, il a <strong>une seule chance</strong> : il annonce à voix haute ce qu'il pense qu'il y a dans la capsule. Les agents indiquent dans la page s'il a trouvé ou non.</li>
       <li>Il a trouvé : <strong>l'espion gagne</strong> quand même. Il s'est trompé : <strong>les agents gagnent</strong>.</li>
     </ul>
     <p>Le score des espions et des agents est gardé tant que vous restez dans le même salon. L'host lance la manche suivante, avec une nouvelle capsule et un nouvel espion.</p>
+  </section>
+
+  <section class="panel" id="undercover">
+    <h2>Le mode Undercover</h2>
+    <ul>
+      <li>De <strong>3 à 5 joueurs</strong>, même déroulé que le Spyfall : salon, code de 4 lettres, l'host lance la manche.</li>
+      <li>Tout le monde reçoit le <strong>même personnage</strong>, sauf un joueur qui en reçoit un <strong>très proche</strong>. Celui-là ne sait pas qu'il est l'espion : ça peut être toi.</li>
+      <li>La discussion se fait en <strong>2 tours d'un mot chacun</strong>, toujours dans le même ordre. À ton tour, tu tapes ton mot dans la page (30 caractères maximum). Les mots s'affichent pour tout le monde. L'host peut passer un tour bloqué.</li>
+      <li>Le vote s'ouvre tout seul quand tout le monde a donné ses 2 mots. Il suit la même règle que le Spyfall : le plus de voix est accusé, une égalité en tête ne fait accuser personne.</li>
+      <li>Si l'accusé est l'espion, <strong>les agents gagnent</strong>. Sinon, <strong>l'espion gagne</strong>. Il n'y a pas de dernière chance.</li>
+      <li>À la fin, la page révèle les deux personnages, celui des agents et celui de l'espion.</li>
+      <li>L'host choisit les univers à la création du salon : des animés, des jeux vidéo, et des crossovers entre deux univers. Une paire ne retombe pas tant que toute la sélection n'est pas sortie.</li>
+    </ul>
+    <p>L'astuce : donne un mot assez précis pour qu'on te croie dans le même camp, mais pas au point de dire à l'espion ce que les autres ont.</p>
   </section>
 
   <section class="panel">

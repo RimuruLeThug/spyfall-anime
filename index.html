@@ -45,7 +45,7 @@
   "@type": "WebApplication",
   "name": "Spyfall Anime",
   "url": "https://spyfall-anime.vercel.app/",
-  "description": "Spyfall avec des lieux, objets, groupes et personnages d'anime, à jouer entre amis sur Discord. Sans compte, de 3 à 5 joueurs.",
+  "description": "Spyfall avec des lieux, objets, groupes et personnages d'anime, à jouer entre amis sur Discord. Sans compte, de 3 à 5 joueurs. Deux modes : Spyfall et Undercover.",
   "applicationCategory": "GameApplication",
   "genre": "Jeu de déduction sociale",
   "inLanguage": "fr",
@@ -151,6 +151,17 @@ textarea{min-height:120px;resize:vertical}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--shell);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.4)}
 
+.mode{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.mode legend{padding:0;margin-bottom:6px}
+#themes-spyfall,#themes-undercover{display:flex;flex-direction:column;gap:16px}
+.mode .seg{position:relative;display:flex;gap:4px;background:var(--machine);border:1px solid var(--seam);border-radius:12px;padding:4px}
+.mode .seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.mode .seg label{flex:1;text-align:center;color:var(--muted);font:800 .95rem var(--body);padding:9px 8px;border-radius:9px;cursor:pointer}
+.mode .seg label:hover{color:var(--ink)}
+.mode .seg input:checked+label{background:var(--shell);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.mode .seg input:focus-visible+label{outline:3px solid var(--objet);outline-offset:3px;border-radius:8px}
+.mode .hint{margin:0}
+.anime-grid.one{grid-template-columns:1fr}
 .code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 16px}
 .code{font-family:var(--display);font-size:1.75rem;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .code-box .btn.ghost{color:var(--paper-ink);border-color:#cfcfd4}
@@ -208,7 +219,6 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 .vote{background:var(--machine);border:1px solid var(--seam);color:var(--ink);border-radius:12px;padding:12px 10px;font:800 .95rem var(--body);cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}
 .vote:hover{border-color:var(--objet)}
 .vote small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
-.vote.alt{grid-column:1/-1;color:var(--muted)}
 
 /* Verdict */
 .verdict{display:flex;gap:16px;align-items:center;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:18px}
@@ -323,6 +333,25 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 .qa-q{font-weight:700}
 .qa-a{color:var(--muted)}
 .qa-empty{color:var(--muted);font-size:.9rem}
+table.words{width:100%;border-collapse:separate;border-spacing:0;background:var(--machine);border:1px solid var(--seam);border-radius:12px;overflow:hidden;font-size:.9rem}
+table.words caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+table.words th,table.words td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--seam);border-left:1px solid var(--seam)}
+table.words thead th{border-top:0;color:var(--muted);font-size:.8rem;font-weight:800}
+table.words tr>:first-child{border-left:0}
+table.words tbody th{font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+table.words td{font-weight:800;overflow-wrap:anywhere}
+table.words td.none{color:var(--muted);font-weight:500}
+table.words td.now{color:var(--paper-ink);background:var(--objet)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.pair>div{background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pair dt{color:var(--paper-muted);font-size:.8rem;font-weight:500;line-height:1.35}
+.pair dd{margin:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pair-name{font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
+.pair dd span{color:var(--paper-muted);font-size:.875rem;font-weight:500}
+@media (max-width:520px){
+  table.words th,table.words td{padding:8px 8px;font-size:.85rem}
+  .pair{grid-template-columns:minmax(0,1fr)}
+}
 .ans{align-self:flex-start;font-weight:800;font-size:.85rem;border-radius:999px;padding:2px 12px}
 .ans.yes{background:var(--objet);color:var(--paper-ink)}
 .ans.no{background:var(--seam-hi);color:var(--ink)}
@@ -364,12 +393,20 @@ details summary::-webkit-details-marker{display:none}
 
       <form id="create" class="panel" role="tabpanel">
         <h2>Créer un salon</h2>
+        <fieldset class="mode">
+          <legend class="label">Mode de jeu</legend>
+          <div class="seg">
+            <input type="radio" name="mode" id="m-spyfall" value="spyfall"><label for="m-spyfall">Spyfall</label>
+            <input type="radio" name="mode" id="m-undercover" value="undercover"><label for="m-undercover">Undercover</label>
+          </div>
+          <p class="hint" id="m-hint" aria-live="polite"></p>
+        </fieldset>
         <div class="field">
           <label for="c-name">Ton pseudo</label>
           <input id="c-name" type="text" maxlength="20" autocomplete="nickname" placeholder="Léo">
         </div>
         <div class="between">
-          <p><span class="count" id="c-anime-count">14 animés</span> · <span class="count" id="c-card-count">0</span> capsules dans la machine</p>
+          <p id="c-summary"></p>
           <button class="link" type="button" id="c-to-anime">Choisir les thèmes</button>
         </div>
         <p class="err" id="c-err" role="alert"></p>
@@ -394,34 +431,56 @@ details summary::-webkit-details-marker{display:none}
 
     <div class="col">
       <div id="anime" class="panel" role="tabpanel" hidden>
-        <div class="between">
-          <h2>Thèmes de la partie</h2>
-          <div class="row">
-            <button class="btn small ghost" id="a-anime">Que les animés</button>
-            <button class="btn small ghost" id="a-lol">Que League of Legends</button>
-            <button class="btn small ghost" id="a-people">Que les personnalités</button>
-            <button class="btn small ghost" id="a-objects">Que le quotidien</button>
-            <button class="btn small ghost" id="a-all">Tout</button>
-            <button class="btn small ghost" id="a-none">Rien</button>
+        <div id="themes-spyfall">
+          <div class="between">
+            <h2>Thèmes de la partie</h2>
+            <div class="row">
+              <button class="btn small ghost" id="a-anime">Que les animés</button>
+              <button class="btn small ghost" id="a-lol">Que League of Legends</button>
+              <button class="btn small ghost" id="a-people">Que les personnalités</button>
+              <button class="btn small ghost" id="a-objects">Que le quotidien</button>
+              <button class="btn small ghost" id="a-all">Tout</button>
+              <button class="btn small ghost" id="a-none">Rien</button>
+            </div>
+          </div>
+          <p class="hint">Coche ce que ton groupe connaît avant de créer le salon. Les autres joueurs n'ont rien à régler.</p>
+          <h3>Animés</h3>
+          <div class="anime-grid" id="a-grid"></div>
+          <h3>Jeux vidéo</h3>
+          <div class="anime-grid" id="a-grid-games"></div>
+          <h3>Personnalités</h3>
+          <div class="anime-grid" id="a-grid-people"></div>
+          <h3>Objets et lieux du quotidien</h3>
+          <div class="anime-grid" id="a-grid-objects"></div>
+          <div class="weights" id="weights" hidden>
+            <h3>Chances de tirage</h3>
+            <p class="hint">Quand plusieurs thèmes sont cochés, chacun a ses propres chances de sortir, peu importe son nombre de cartes.</p>
+            <div id="weight-rows" class="col" style="gap:10px"></div>
+          </div>
+          <div class="between">
+            <p><span class="count" id="a-count">0</span> capsules en jeu</p>
+            <button class="btn" id="a-back">Retour à la création</button>
           </div>
         </div>
-        <p class="hint">Coche ce que ton groupe connaît avant de créer le salon. Les autres joueurs n'ont rien à régler.</p>
-        <h3>Animés</h3>
-        <div class="anime-grid" id="a-grid"></div>
-        <h3>Jeux vidéo</h3>
-        <div class="anime-grid" id="a-grid-games"></div>
-        <h3>Personnalités</h3>
-        <div class="anime-grid" id="a-grid-people"></div>
-        <h3>Objets et lieux du quotidien</h3>
-        <div class="anime-grid" id="a-grid-objects"></div>
-        <div class="weights" id="weights" hidden>
-          <h3>Chances de tirage</h3>
-          <p class="hint">Quand plusieurs thèmes sont cochés, chacun a ses propres chances de sortir, peu importe son nombre de cartes.</p>
-          <div id="weight-rows" class="col" style="gap:10px"></div>
-        </div>
-        <div class="between">
-          <p><span class="count" id="a-count">0</span> capsules en jeu</p>
-          <button class="btn" id="a-back">Retour à la création</button>
+        <div id="themes-undercover" hidden>
+          <div class="between">
+            <h2>Univers de la partie</h2>
+            <div class="row">
+              <button class="btn small ghost" type="button" id="u-all">Tout</button>
+              <button class="btn small ghost" type="button" id="u-none">Rien</button>
+            </div>
+          </div>
+          <p class="hint">Coche les univers que ton groupe connaît. Chaque paire, ce sont deux personnages proches : du même univers, ou de deux univers cochés si les crossovers sont activés.</p>
+          <h3>Animés</h3>
+          <div class="anime-grid" id="u-grid-anime"></div>
+          <h3>Jeux vidéo</h3>
+          <div class="anime-grid" id="u-grid-games"></div>
+          <h3>Crossovers</h3>
+          <div class="anime-grid one" id="u-grid-cross"></div>
+          <div class="between">
+            <p><span class="count" id="u-count">0</span><span id="u-count-t"> paires en jeu</span></p>
+            <button class="btn" type="button" id="u-back">Retour à la création</button>
+          </div>
         </div>
       </div>
 
@@ -437,9 +496,12 @@ details summary::-webkit-details-marker{display:none}
         </div>
         <div class="howto">
           <div class="step"><span class="phase">Discussion</span><p>Chacun pose 2 questions, toujours dans le même ordre, et on y répond par oui ou par non. Pose des questions qui prouvent que tu sais, <strong>sans aider l'espion</strong>.</p></div>
-          <div class="step"><span class="phase">Vote</span><p>Le vote s'ouvre tout seul après les questions. Chacun vote sur sa page, les votes s'affichent quand tout le monde a voté.</p></div>
-          <div class="step"><span class="phase">Résultat</span><p>Sans majorité contre lui, l'espion gagne. Démasqué, il a <strong>une seule chance</strong> de deviner la capsule.</p></div>
+          <div class="step"><span class="phase">Vote</span><p>Le vote s'ouvre tout seul après les questions. Chacun vote contre un autre joueur, les votes s'affichent quand tout le monde a voté.</p></div>
+          <div class="step"><span class="phase">Résultat</span><p>Celui qui a le plus de voix est accusé. Égalité en tête ou innocent accusé : l'espion gagne. Démasqué, il a <strong>une seule chance</strong> de deviner la capsule.</p></div>
         </div>
+        <h2>Et le mode Undercover</h2>
+        <p>Tout le monde reçoit le même personnage, sauf un joueur qui en reçoit un autre très proche, et il ne le sait pas. Chacun donne un mot à son tour, deux tours, puis on vote. Animés, jeux vidéo et crossovers.</p>
+        <p class="hint"><a class="rules-link" href="/regles#undercover">Les règles de l'Undercover</a></p>
         <p class="hint"><a class="rules-link" href="/regles">Toutes les règles du jeu</a> · <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Trouver des joueurs sur le Discord</a></p>
       </div>
 
@@ -453,10 +515,14 @@ details summary::-webkit-details-marker{display:none}
         <ul class="anime-names" id="people-names"></ul>
         <h3>Objets et lieux du quotidien</h3>
         <ul class="anime-names" id="objects-names"></ul>
+        <h3>Univers du mode Undercover</h3>
+        <ul class="anime-names" id="under-names"></ul>
         <dl class="faq">
           <div><dt>Combien de joueurs ?</dt><dd>De 3 à 5, chacun sur son téléphone ou son PC, en vocal sur Discord ou ailleurs. Pas besoin de partager son écran.</dd></div>
           <div><dt>Faut-il un compte ?</dt><dd>Non. Un pseudo suffit. Le salon et les pseudos sont effacés quelques heures après la dernière partie.</dd></div>
           <div><dt>Pas assez de joueurs ?</dt><dd>Rejoins le <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord Spyfall Anime</a> : poste ton code dans #cherche-joueurs et retrouve les autres dans un vocal Partie 1, 2 ou 3.</dd></div>
+          <div><dt>Comment marche le vote ?</dt><dd>Chacun vote contre un autre joueur. Celui qui a le plus de voix est accusé. S'il y a égalité en tête, personne n'est accusé et l'espion gagne.</dd></div>
+          <div><dt>C'est quoi le mode Undercover ?</dt><dd>Un deuxième mode de jeu : tout le monde a le même personnage, sauf un joueur qui en a un autre sans le savoir. Chacun donne deux mots, puis on vote. Tu le choisis en créant le salon.</dd></div>
           <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et aux champions de League of Legends) et inspiré des parties de Sunroof Geeky et Reyd.</dd></div>
         </dl>
       </div>
@@ -557,20 +623,48 @@ details summary::-webkit-details-marker{display:none}
         <ol class="qa" id="t-log" aria-label="Questions et réponses de la manche"></ol>
       </div>
 
+      <div class="panel" id="p-words" hidden>
+        <h2>Un mot chacun</h2>
+        <p class="first" id="w-who">—</p>
+
+        <form class="col" id="w-form" style="gap:12px" hidden>
+          <p class="hint">Donne un seul mot qui fait penser à ton personnage, sans le nommer. Pas trop précis : l'espion écoute, et c'est peut-être toi.</p>
+          <div class="field">
+            <label for="w-word">Ton mot</label>
+            <input id="w-word" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Un seul mot">
+          </div>
+          <p class="err" id="w-err" role="alert"></p>
+          <button class="btn" type="submit" id="w-go">Donner mon mot</button>
+        </form>
+
+        <details id="w-host" hidden>
+          <summary class="link">Débloquer le tour</summary>
+          <div class="col" style="gap:8px;margin-top:8px">
+            <p class="hint" id="w-host-hint"></p>
+            <button class="btn small ghost" type="button" id="w-skip" style="align-self:flex-start">Passer son tour</button>
+          </div>
+        </details>
+
+        <ul class="voted-list" id="w-count" aria-label="Mots donnés par joueur"></ul>
+        <p class="hint" id="w-rule"></p>
+        <div id="w-log"></div>
+      </div>
+
       <div class="panel" id="p-vote" hidden>
         <h2>Qui est l'espion ?</h2>
-        <p class="hint">Tout le monde a posé ses questions. Tu peux changer ton vote tant que tout le monde n'a pas voté. Il faut la majorité pour démasquer quelqu'un.</p>
+        <p class="hint" id="v-hint"></p>
         <div class="vote-grid" id="vote-grid"></div>
         <ul class="voted-list" id="voted-list" aria-label="Qui a voté"></ul>
-        <h3>Questions et réponses de la manche</h3>
-        <ol class="qa" id="v-log" aria-label="Questions et réponses de la manche"></ol>
+        <h3 id="v-log-title">Questions et réponses de la manche</h3>
+        <div id="v-log"></div>
       </div>
 
       <div class="panel" id="p-result" hidden>
         <div id="result" class="col" style="gap:14px"></div>
+        <ul class="voted-list" id="tally" aria-label="Nombre de voix"></ul>
         <ul class="ballots" id="ballots" aria-label="Les votes"></ul>
-        <h3>Questions et réponses de la manche</h3>
-        <ol class="qa" id="r-log" aria-label="Questions et réponses de la manche"></ol>
+        <h3 id="r-log-title">Questions et réponses de la manche</h3>
+        <div id="r-log"></div>
         <div class="score" id="score"></div>
         <button class="dial" id="g-next" hidden><span class="knob" aria-hidden="true"></span>Manche suivante</button>
         <p class="wait" id="g-wait" hidden>L'host lance la manche suivante.</p>
@@ -588,9 +682,10 @@ details summary::-webkit-details-marker{display:none}
 <footer>Spyfall Anime · fan game gratuit inspiré de Spyfall et des parties de Sunroof Geeky et Reyd · <a href="/regles">règles du jeu</a> · <a href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord</a> · les noms d'animés et de jeux appartiennent à leurs auteurs.</footer>
 
 <script src="/cards.js"></script>
+<script src="/undercover.js"></script>
 <script>
 (function(){
-  var C=window.SpyfallCards,ANIME=C.ANIME,FULL=C.FULL;
+  var C=window.SpyfallCards,ANIME=C.ANIME,FULL=C.FULL,U=window.SpyfallUndercover;
   var $=function(id){return document.getElementById(id);};
   function store(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function read(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
@@ -602,6 +697,8 @@ details summary::-webkit-details-marker{display:none}
   if(!(selMask>=1&&selMask<=FULL))selMask=C.DEFAULT_MASK;
   // Ancienne sélection « tous les animés » (avant JoJo et L'Attaque des Titans) : on y ajoute les nouveaux.
   if(selMask===16383||selMask===114687){selMask=C.DEFAULT_MASK;store("spyfall-anime-mask",selMask);}
+  var mode=read("spyfall-mode")==="undercover"?"undercover":"spyfall";
+  var selOff=U.cleanOff(read("spyfall-undercover-off")||[]);
   $("c-name").value=lastName;$("j-name").value=lastName;
 
   function toast(msg){var t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true;},3500);}
@@ -660,6 +757,7 @@ details summary::-webkit-details-marker{display:none}
   function byName(a,b){return a.name.replace(/^(L'|Le |La )/,"").localeCompare(b.name.replace(/^(L'|Le |La )/,""),"fr");}
   $("objects-names").innerHTML=ANIME.filter(isObjects).map(function(a){return "<li>"+esc(a.name)+"</li>";}).join("");
   $("people-names").innerHTML=ANIME.filter(isPeople).map(function(a){return "<li>"+esc(a.name)+"</li>";}).join("");
+  $("under-names").innerHTML=U.UNIVERS.map(function(u){return u.name;}).sort(function(a,b){return a.localeCompare(b,"fr");}).map(function(n){return "<li>"+esc(n)+"</li>";}).join("");
   $("anime-names").innerHTML=ANIME.filter(isAnime).sort(byName).map(function(a){return "<li>"+esc(a.name)+"</li>";}).join("");
   $("game-names").innerHTML=ANIME.filter(isGame).map(function(a){return "<li>"+esc(a.name)+" (champions, régions et objets)</li>";}).join("");
   function animeCount(mask){var k=0;for(var i=0;i<ANIME.length;i++)if(mask&(1<<i))k++;return k;}
@@ -679,9 +777,21 @@ details summary::-webkit-details-marker{display:none}
   }
   function updateCounts(){
     var cards=C.pool(selMask).length;
-    $("a-count").textContent=cards;$("c-card-count").textContent=cards;
-    $("c-anime-count").textContent=themeLabel(selMask);
+    $("a-count").textContent=cards;
+    renderSummary();
     if(typeof renderWeights==="function")renderWeights();
+  }
+  function plural(n,one,many){return n+" "+(n>1?many:one);}
+  function renderSummary(){
+    var el=$("c-summary");
+    if(mode==="undercover"){
+      var pool=U.pool(selOff),us={};pool.forEach(function(p){p.u.forEach(function(x){us[x]=1;});});
+      var nu=U.UNIVERS.filter(function(u){return selOff.indexOf(u.id)<0;}).length;
+      var cross=selOff.indexOf(U.CROSSOVER)<0&&pool.some(U.isCross);
+      el.innerHTML='<span class="count">'+plural(nu,"univers","univers")+'</span> · <span class="count">'+plural(pool.length,"paire","paires")+'</span> dans la machine'+(cross?", crossovers compris":"");
+    }else{
+      el.innerHTML='<span class="count">'+esc(themeLabel(selMask))+'</span> · <span class="count">'+C.pool(selMask).length+'</span> capsules dans la machine';
+    }
   }
   function onTheme(e){
     var i=+e.target.getAttribute("data-i");
@@ -707,6 +817,58 @@ details summary::-webkit-details-marker{display:none}
   $("a-all").onclick=function(){setMask(FULL);};
   $("a-none").onclick=function(){setMask(0);};
 
+  // ---------- Mode Undercover : univers ----------
+  var uTile={};
+  function uIn(id){return selOff.indexOf(id)<0;}
+  function uCrossCount(){return U.pool(selOff.filter(function(x){return x!==U.CROSSOVER;})).filter(U.isCross).length;}
+  function uTile1(u){
+    var n=U.pairsOf(u.id).length;
+    return '<label class="anime"><input type="checkbox" data-u="'+u.id+'"'+(uIn(u.id)?" checked":"")+'><span><b>'+esc(u.name)+'</b><small>'+(n?plural(n,"paire","paires"):"crossovers seulement")+'</small></span></label>';
+  }
+  function renderUnivers(){
+    var l=U.UNIVERS.slice().sort(byName);
+    $("u-grid-anime").innerHTML=l.filter(function(u){return u.kind==="anime";}).map(uTile1).join("");
+    $("u-grid-games").innerHTML=l.filter(function(u){return u.kind==="jeu";}).map(uTile1).join("");
+    $("u-grid-cross").innerHTML='<label class="anime"><input type="checkbox" data-u="'+U.CROSSOVER+'"'+(uIn(U.CROSSOVER)?" checked":"")+'><span><b>Crossovers</b><small id="u-cross-n"></small></span></label>';
+    uTexts();
+  }
+  function uTexts(){
+    var n=U.pool(selOff).length,c=uCrossCount();
+    $("u-count").textContent=n;$("u-count-t").textContent=n>1?" paires en jeu":" paire en jeu";
+    $("u-cross-n").textContent="Deux personnages de deux univers différents. "+plural(c,"paire","paires")+(uIn(U.CROSSOVER)?" en jeu avec ta sélection.":" possible"+(c>1?"s":"")+".");
+    renderSummary();
+  }
+  function onUnivers(e){
+    var id=e.target.getAttribute("data-u");if(!id)return;
+    var i=selOff.indexOf(id);
+    if(e.target.checked){if(i>=0)selOff.splice(i,1);}else if(i<0)selOff.push(id);
+    store("spyfall-undercover-off",selOff);uTexts();
+  }
+  ["u-grid-anime","u-grid-games","u-grid-cross"].forEach(function(g){$(g).onchange=onUnivers;});
+  function setOff(o){
+    selOff=o;store("spyfall-undercover-off",selOff);
+    Array.prototype.forEach.call(document.querySelectorAll("#themes-undercover input[data-u]"),function(c){c.checked=uIn(c.getAttribute("data-u"));});
+    uTexts();
+  }
+  $("u-all").onclick=function(){setOff([]);};
+  $("u-none").onclick=function(){setOff(U.UNIVERS.map(function(u){return u.id;}).concat([U.CROSSOVER]));};
+  $("u-back").onclick=function(){tab("create");};
+  renderUnivers();
+
+  // ---------- Mode de jeu ----------
+  var MODE_HINT={spyfall:"Tout le monde a la même capsule, sauf l'espion qui doit la deviner.",undercover:"Tout le monde a le même personnage, sauf un joueur qui en a un autre sans le savoir. Un mot chacun, puis on vote."};
+  function setMode(m){
+    mode=m==="undercover"?"undercover":"spyfall";
+    store("spyfall-mode",mode);
+    $("m-spyfall").checked=mode==="spyfall";$("m-undercover").checked=mode==="undercover";
+    $("m-hint").textContent=MODE_HINT[mode];
+    $("c-to-anime").textContent=mode==="undercover"?"Choisir les univers":"Choisir les thèmes";
+    $("themes-spyfall").hidden=mode==="undercover";$("themes-undercover").hidden=mode!=="undercover";
+    renderSummary();
+  }
+  $("m-spyfall").onchange=function(){if(this.checked)setMode("spyfall");};
+  $("m-undercover").onchange=function(){if(this.checked)setMode("undercover");};
+
   // ---------- Créer / Rejoindre ----------
   function enter(d,name){
     session={code:d.state.code,id:d.id,secret:d.secret};
@@ -718,9 +880,16 @@ details summary::-webkit-details-marker{display:none}
     e.preventDefault();
     var name=$("c-name").value.trim(),err=$("c-err");
     if(!name){err.textContent="Choisis un pseudo.";$("c-name").focus();return;}
-    if(!selMask){err.textContent="Aucun thème coché. Coches-en au moins un dans l'onglet Thèmes.";return;}
+    var body;
+    if(mode==="undercover"){
+      if(!U.pool(selOff).length){err.textContent="Aucune paire en jeu. Coche au moins un univers dans l'onglet Thèmes.";return;}
+      body={action:"create",name:name,mode:"undercover",off:selOff};
+    }else{
+      if(!selMask){err.textContent="Aucun thème coché. Coches-en au moins un dans l'onglet Thèmes.";return;}
+      body={action:"create",name:name,mode:"spyfall",mask:selMask,weights:weights};
+    }
     err.textContent="";lock($("c-go"),true,"Création…");
-    api("POST",{action:"create",name:name,mask:selMask,weights:weights})
+    api("POST",body)
       .then(function(d){enter(d,name);})
       .catch(function(e){err.textContent=e.message;})
       .then(function(){lock($("c-go"),false,"Créer le salon");});
@@ -765,8 +934,15 @@ details summary::-webkit-details-marker{display:none}
     s.players.forEach(function(p){h+=seat(p,s);});
     for(var i=n;i<s.maxPlayers;i++)h+='<li class="seat empty">'+(i<s.minPlayers?"En attente d'un joueur":"Place libre")+'</li>';
     $("l-seats").innerHTML=h;
-    var fs=famsIn(s.mask),txt="Thèmes : "+themeLabel(s.mask)+", "+C.pool(s.mask).length+" capsules dans la machine.";
-    if(fs.length>1&&s.weights){var p=pct(s.mask,s.weights);txt+=" Chances : "+fs.map(function(f){return f.label+" "+p[f.k]+" %";}).join(", ")+".";}
+    var txt;
+    if(s.mode==="undercover"){
+      var off=U.cleanOff(s.off),pl=U.pool(off),nu=U.UNIVERS.filter(function(u){return off.indexOf(u.id)<0;}).length;
+      txt="Mode Undercover. "+plural(nu,"univers","univers")+", "+plural(pl.length,"paire","paires")+" dans la machine"+(off.indexOf(U.CROSSOVER)<0?", crossovers compris":", sans crossovers")+".";
+    }else{
+      var fs=famsIn(s.mask);
+      txt="Mode Spyfall. Thèmes : "+themeLabel(s.mask)+", "+C.pool(s.mask).length+" capsules dans la machine.";
+      if(fs.length>1&&s.weights){var p=pct(s.mask,s.weights);txt+=" Chances : "+fs.map(function(f){return f.label+" "+p[f.k]+" %";}).join(", ")+".";}
+    }
     $("l-anime").textContent=txt;
     $("l-start").hidden=!isHost;$("l-wait").hidden=isHost;
     $("l-start").disabled=n<s.minPlayers;
@@ -807,14 +983,16 @@ details summary::-webkit-details-marker{display:none}
       openRound=s.round;
       $("ticket").innerHTML=!card?"":card.spy
         ? '<span class="ticket-name">Tu es l\'espion</span><span class="ticket-sub"><span class="dot clear" aria-hidden="true"></span>Capsule vide</span><p class="ticket-note">Cette manche, c\'est '+spyHint(card,c)+'. Écoute, bluffe et devine '+(c.art==="une"?"laquelle":"lequel")+'.</p>'
-        : '<span class="ticket-name">'+esc(card.name)+'</span><span class="ticket-sub" data-cat="'+card.cat+'"><span class="dot" aria-hidden="true"></span>'+c.label+' · '+esc(card.anime)+'</span>';
+        : '<span class="ticket-name">'+esc(card.name)+'</span><span class="ticket-sub" data-cat="'+card.cat+'"><span class="dot" aria-hidden="true"></span>'+c.label+' · '+esc(card.anime)+'</span>'+(s.mode==="undercover"?'<p class="ticket-note">Un des joueurs a un personnage différent, et il ne le sait peut-être même pas : ça peut être toi.</p>':'');
       setOpen(false,card);
     }
+    var uc=s.mode==="undercover";
+    $("ph-1").textContent=uc?"Mots":"Discussion";
     var order={talk:1,vote:2,result:3}[s.phase];
     [1,2,3].forEach(function(i){var el=$("ph-"+i);el.className="phase"+(i===order?" on":(i<order?" done":""));if(i===order)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");});
-    $("p-talk").hidden=s.phase!=="talk";$("p-vote").hidden=s.phase!=="vote";$("p-result").hidden=s.phase!=="result";
+    $("p-talk").hidden=!(s.phase==="talk"&&!uc);$("p-words").hidden=!(s.phase==="talk"&&uc);$("p-vote").hidden=s.phase!=="vote";$("p-result").hidden=s.phase!=="result";
     $("g-lobby").hidden=!(s.me&&s.me.isHost);
-    if(s.phase==="talk")renderTalk(s);
+    if(s.phase==="talk")(uc?renderWords:renderTalk)(s);
     if(s.phase==="vote")renderVote(s);
     if(s.phase==="result")renderResult(s);
   }
@@ -854,6 +1032,51 @@ details summary::-webkit-details-marker{display:none}
     $("t-rule").textContent="On pose les questions dans cet ordre, chacun "+q+" fois, puis le vote s'ouvre tout seul ("+s.asks.length+"/"+total+"). Vous pouvez débattre en même temps.";
     $("t-log").innerHTML=qaLog(s);
   }
+  function wordLog(s){
+    var q=s.questionsPerPlayer||2,ids=s.players.map(function(p){return p.id;}),k=Math.max(0,ids.indexOf(s.first));
+    var ordered=s.players.slice(k).concat(s.players.slice(0,k)),per={};
+    (s.words||[]).forEach(function(w){(per[w[0]]=per[w[0]]||[]).push(w[1]);});
+    var me=s.me||{},cur=s.phase==="talk"?s.turn:null,head="",rows="",t;
+    for(t=1;t<=q;t++)head+='<th scope="col">Tour '+t+'</th>';
+    ordered.forEach(function(p){
+      var l=per[p.id]||[],cells="";
+      for(t=0;t<q;t++){
+        if(t<l.length)cells+=l[t]===""?'<td class="none">tour passé</td>':'<td>'+esc(l[t])+'</td>';
+        else if(p.id===cur&&t===l.length)cells+='<td class="now">'+(p.id===me.id?"à toi":"à lui")+'</td>';
+        else cells+='<td class="none">…</td>';
+      }
+      rows+='<tr><th scope="row">'+esc(p.name)+'</th>'+cells+'</tr>';
+    });
+    return '<table class="words"><caption>Les mots de la manche</caption><thead><tr><th scope="col">Joueur</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  var wKey=null;
+  function renderWords(s){
+    var me=s.me||{},mine=s.turn===me.id,nw=(s.words||[]).length;
+    $("w-who").textContent=mine?"C'est à toi de donner un mot.":(nw?"C'est au tour de "+nameOf(s.turn)+" de donner un mot.":"C'est à "+nameOf(s.turn)+" de donner le premier mot.");
+    $("w-form").hidden=!mine;
+    var key=s.round+"|"+nw;
+    if(wKey!==key){
+      wKey=key;$("w-word").value="";$("w-err").textContent="";
+      if(mine&&document.activeElement===document.body)$("w-word").focus();
+    }
+    var hostCan=!!me.isHost&&!mine;
+    $("w-host").hidden=!hostCan;
+    if(hostCan)$("w-host-hint").textContent="Si "+nameOf(s.turn)+" est bloqué, tu peux passer son tour (sans mot).";
+    var q=s.questionsPerPlayer||2,total=q*s.players.length;
+    var ids=s.players.map(function(p){return p.id;}),k=Math.max(0,ids.indexOf(s.first)),ordered=s.players.slice(k).concat(s.players.slice(0,k));
+    $("w-count").innerHTML=ordered.map(function(p){var n=s.questions[p.id]||0;return '<li class="'+(p.id===s.turn?"now":(n>=q?"done":""))+'"><span class="dot" aria-hidden="true"></span>'+esc(p.name)+' '+n+'/'+q+'</li>';}).join('<li class="sep" aria-hidden="true">→</li>');
+    $("w-rule").textContent="On donne les mots dans cet ordre, "+q+" tours chacun, puis le vote s'ouvre tout seul ("+nw+"/"+total+"). Vous pouvez débattre en vocal.";
+    $("w-log").innerHTML=wordLog(s);
+  }
+  $("w-form").onsubmit=function(e){
+    e.preventDefault();
+    var w=$("w-word").value.trim(),err=$("w-err");
+    if(!w){err.textContent="Écris ton mot.";$("w-word").focus();return;}
+    lock($("w-go"),true);
+    act("say",{word:w}).catch(function(){}).then(function(){$("w-go").disabled=false;});
+  };
+  $("w-skip").onclick=function(){act("skip").then(function(){$("w-host").open=false;}).catch(function(){});};
+  function qaOl(s){return '<ol class="qa" aria-label="Questions et réponses de la manche">'+qaLog(s)+'</ol>'}
   function qaLog(s){
     if(!s.asks.length)return '<li class="qa-empty">Aucune question pour l\'instant.</li>';
     return s.asks.map(function(a){
@@ -879,9 +1102,11 @@ details summary::-webkit-details-marker{display:none}
   function renderVote(s){
     var h="",mine=s.me&&s.me.vote;
     s.players.forEach(function(p){if(s.me&&p.id===s.me.id)return;h+='<button class="vote'+(mine===p.id?" chosen":"")+'" data-t="'+p.id+'" aria-pressed="'+(mine===p.id)+'">'+esc(p.name)+'</button>';});
-    h+='<button class="vote alt'+(mine==="none"?" chosen":"")+'" data-t="none" aria-pressed="'+(mine==="none")+'">Je ne sais pas</button>';
     $("vote-grid").innerHTML=h;
-    $("v-log").innerHTML=qaLog(s);
+    var uc=s.mode==="undercover";
+    $("v-hint").textContent=uc?"Tout le monde a donné ses 2 mots. Vote contre celui qui, pour toi, a l'autre personnage ; tu peux changer tant que tout le monde n'a pas voté. Celui qui a le plus de voix est accusé. Une égalité en tête sauve l'espion.":"Tout le monde a posé ses questions. Vote contre un autre joueur ; tu peux changer tant que tout le monde n'a pas voté. Celui qui a le plus de voix est accusé. Une égalité en tête sauve l'espion.";
+    if(uc){/* T5: journal des mots */ $("v-log-title").textContent="Les mots de la manche";$("v-log").innerHTML=wordLog(s);}
+    else{$("v-log-title").textContent="Questions et réponses de la manche";$("v-log").innerHTML=qaOl(s);}
     $("voted-list").innerHTML=s.players.map(function(p){var done=s.voted.indexOf(p.id)>=0;return '<li class="'+(done?"done":"")+'"><span class="dot" aria-hidden="true"></span>'+esc(p.name)+(done?" a voté":" réfléchit")+'</li>';}).join("");
   }
   $("vote-grid").onclick=function(e){var b=e.target.closest(".vote");if(!b)return;act("vote",{target:b.getAttribute("data-t")}).catch(function(){});};
@@ -893,9 +1118,18 @@ details summary::-webkit-details-marker{display:none}
   }
   function verdict(kind,big,text,cat){return '<div class="verdict">'+capsuleMini(kind,cat)+'<div class="col" style="gap:4px"><span class="verdict-big">'+big+'</span><p>'+text+'</p></div></div>';}
   function renderResult(s){
-    var r=s.result,me=s.me||{},spyName=esc(nameOf(r.spyId)),ans='La capsule était <em>'+esc(r.answer.name)+'</em> ('+esc(r.answer.anime)+').',box=$("result");
-    if(r.accusedId!==r.spyId){
-      box.innerHTML=verdict("spy","L'espion gagne",(r.accusedId?esc(nameOf(r.accusedId))+" a été accusé à tort.":"Pas de majorité.")+" L'espion était <b>"+spyName+"</b>. "+ans,r.answer.cat);
+    var r=s.result,me=s.me||{},uc=s.mode==="undercover",spyName=esc(nameOf(r.spyId)),box=$("result"),ans="";
+    if(!uc&&r.answer)ans='La capsule était <em>'+esc(r.answer.name)+'</em> ('+esc(r.answer.anime)+').';
+    if(uc){
+      var caught=r.accusedId===r.spyId,you=me.id===r.spyId?" C'était toi l'espion.":"",pr=r.pair||{agents:{},spy:{}};
+      box.innerHTML=(caught
+        ? verdict("agents","Les agents gagnent","<b>"+spyName+"</b> était l'espion, et vous l'avez démasqué."+you,"P")
+        : r.accusedId
+          ? verdict("spy","L'espion gagne",esc(nameOf(r.accusedId))+" a été accusé à tort. L'espion était <b>"+spyName+"</b>."+you,"P")
+          : verdict("spy","L'espion gagne","Égalité en tête : personne n'est accusé. L'espion était <b>"+spyName+"</b>."+you,"P"))
+        +'<dl class="pair"><div><dt>Les agents avaient</dt><dd><b class="pair-name">'+esc(pr.agents.name)+'</b><span>'+esc(pr.agents.univers)+'</span></dd></div><div><dt>L\'espion avait</dt><dd><b class="pair-name">'+esc(pr.spy.name)+'</b><span>'+esc(pr.spy.univers)+'</span></dd></div></dl>';
+    }else if(r.accusedId!==r.spyId){
+      box.innerHTML=verdict("spy","L'espion gagne",(r.accusedId?esc(nameOf(r.accusedId))+" a été accusé à tort.":"Égalité en tête : personne n'est accusé.")+" L'espion était <b>"+spyName+"</b>. "+ans,r.answer.cat);
     }else if(r.winner===null){
       box.innerHTML=me.id===r.spyId
         ? '<h2>Tu es démasqué</h2><p>Il te reste <b>une seule chance</b> : annonce à voix haute ce que tu penses que c\'est. Les autres diront si c\'est juste.</p>'
@@ -906,8 +1140,11 @@ details summary::-webkit-details-marker{display:none}
     }else{
       box.innerHTML=verdict("agents","Les agents gagnent",spyName+" a été démasqué et s'est trompé. "+ans,r.answer.cat);
     }
-    $("r-log").innerHTML=qaLog(s);
-    $("ballots").innerHTML=s.players.map(function(p){var t=r.votes[p.id];return '<li><b>'+esc(p.name)+'</b> → '+(t==="none"?"ne savait pas":'<span class="'+(t===r.accusedId?"accused":"")+'">'+esc(nameOf(t))+'</span>')+'</li>';}).join("");
+    if(uc){$("r-log-title").textContent="Les mots de la manche";$("r-log").innerHTML=wordLog(s);}
+    else{$("r-log-title").textContent="Questions et réponses de la manche";$("r-log").innerHTML=qaOl(s);}
+    var counts=r.counts||{};
+    $("tally").innerHTML=s.players.filter(function(p){return counts[p.id]>0;}).map(function(p){return '<li class="'+(p.id===r.accusedId?"now":"")+'">'+esc(p.name)+' · '+counts[p.id]+' voix</li>';}).join("");
+    $("ballots").innerHTML=s.players.map(function(p){var t=r.votes[p.id];return '<li><b>'+esc(p.name)+'</b> → '+(t===undefined||t===null?"n'a pas voté":t==="none"?"ne savait pas":'<span class="'+(t===r.accusedId?"accused":"")+'">'+esc(nameOf(t))+'</span>')+'</li>';}).join("");
     $("score").innerHTML='<span>Espion <b>'+s.score.spy+'</b></span><span>Agents <b>'+s.score.agents+'</b></span>';
     var done=r.winner!==null,isHost=me.isHost;
     $("g-next").hidden=!(done&&isHost);$("g-wait").hidden=!(done&&!isHost);
@@ -917,7 +1154,7 @@ details summary::-webkit-details-marker{display:none}
   $("g-quit").onclick=leaveLocal;
 
   // ---------- Démarrage ----------
-  renderAnime();
+  renderAnime();setMode(mode);
   if(session&&session.code){screen("lobby");startPolling();}
 })();
 </script>

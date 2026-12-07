@@ -63,7 +63,7 @@ async function handle(req) {
   if (action === "create") {
     for (let i = 0; i < 10; i++) {
       const code = game.randomCode();
-      const { room, player } = game.newRoom(code, body.name, body.mask, body.weights);
+      const { room, player } = game.newRoom(code, body.name, body.mask, body.weights, body.mode, body.off);
       room.updatedAt = Date.now();
       const ok = await cmd("SET", key(code), JSON.stringify(room), "NX", "EX", String(TTL));
       if (ok) return { id: player.id, secret: player.secret, state: game.view(room, player) };
@@ -91,9 +91,10 @@ async function handle(req) {
       case "setMask": return game.setMask(room, me, body.mask);
       case "start": return game.start(room, me);
       case "ask": return game.ask(room, me, String(body.target || ""), body.question);
+      case "say": return game.say(room, me, body.word);
       case "answer": return game.answer(room, me, body.yes === true);
       case "skip": return game.skip(room, me);
-      case "toVote": throw new game.GameError(409, "Le vote s'ouvre tout seul quand chacun a posé ses 2 questions.");
+      case "toVote": throw new game.GameError(409, "Le vote s'ouvre tout seul quand chacun a joué ses 2 tours.");
       case "vote": return game.vote(room, me, String(body.target || ""));
       case "guess": return game.guess(room, me, body.found);
       case "next": return game.next(room, me);

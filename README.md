@@ -9,12 +9,17 @@ Pas de compte, pas de serveur : les capsules sont calculées à partir du code d
 1. L'host choisit les thèmes dans l'onglet « Thèmes » (animés, League of Legends, personnalités françaises), entre son pseudo dans « Créer » et crée le salon. Il reçoit un code de 4 lettres.
 2. Il envoie le code à ses potes. Chacun va dans « Rejoindre », entre le code et son pseudo. De 3 à 5 joueurs.
 3. L'host lance la partie. Chacun ouvre sa capsule sur son propre appareil, sans partage d'écran.
-4. Discussion en vocal : chacun pose 2 questions, toujours dans le même ordre, à qui il veut (on écrit sa question sur la page, la personne interrogée répond oui ou non sur la sienne). Le vote s'ouvre tout seul ensuite, et la majorité se calcule toute seule.
-5. Si l'espion n'a pas la majorité, il gagne. S'il est démasqué, il annonce sa réponse à voix haute et les autres indiquent s'il a trouvé.
+4. Discussion en vocal : chacun pose 2 questions, toujours dans le même ordre, à qui il veut (on écrit sa question sur la page, la personne interrogée répond oui ou non sur la sienne). Le vote s'ouvre tout seul ensuite : chacun vote contre un autre joueur (pas de vote blanc), le joueur qui a le plus de voix est accusé, et une égalité en tête ne fait accuser personne.
+5. Si l'espion n'est pas l'accusé, il gagne. S'il est démasqué, il annonce sa réponse à voix haute et les autres indiquent s'il a trouvé.
+
+## Mode Undercover
+
+Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En Undercover (3 à 5 joueurs), tout le monde reçoit le même personnage sauf un joueur, qui en reçoit un très proche et ne sait pas qu'il est l'espion. Chacun donne un mot par tour, deux tours dans un ordre fixe (30 caractères maximum, l'host peut passer un tour bloqué), puis le vote s'ouvre tout seul avec la même règle que le Spyfall. Si l'accusé est l'espion, les agents gagnent, sinon l'espion gagne. Il n'y a pas de devinette, et les deux personnages sont révélés au résultat. Le mode et les univers (animés, jeux vidéo, crossovers) se choisissent à la création du salon et ne changent plus dans le lobby.
 
 ## Fonctionnement
 
 - `index.html` : la page du jeu. `cards.js` : les cartes, partagées entre la page et l'API.
+- `undercover.js` : les univers et les paires de personnages du mode Undercover, ainsi que la liste des univers décochés (`off`) et le tirage des paires. Chargé par la page et par l'API.
 - `api/room.js` : l'API des salons (fonction Vercel). Les salons sont stockés dans Upstash Redis (intégration Vercel, variables `KV_REST_API_URL` et `KV_REST_API_TOKEN`) et expirent 6 h après la dernière action.
 - Chaque joueur ne reçoit que sa propre carte ; l'espion n'est révélé qu'au résultat.
 
@@ -32,4 +37,8 @@ Mochiy Pop One et M PLUS Rounded 1c sont embarquées dans `fonts/` (sous-ensembl
 
 ## Modifier les cartes
 
-Les cartes sont dans `cards.js`, dans le tableau `ANIME` (`L` pour les lieux, `O` pour les objets, `G` pour les groupes, `P` pour les personnages, `C` pour les champions de League of Legends, `F` pour les personnalités). Les cartes sont dans `cards.js`. Ajouter, retirer ou réordonner des animés change le masque des salons : attends qu'aucune partie ne soit en cours.
+Les cartes sont dans `cards.js`, dans le tableau `ANIME` (`L` pour les lieux, `O` pour les objets, `G` pour les groupes, `P` pour les personnages, `C` pour les champions de League of Legends, `F` pour les personnalités). Ajouter, retirer ou réordonner des animés change le masque des salons : attends qu'aucune partie ne soit en cours.
+
+## Modifier les paires
+
+Les univers et les paires Undercover sont dans `undercover.js`. Réordonner ou modifier les données change le tirage des salons en cours : attends qu'aucune partie ne soit en cours.

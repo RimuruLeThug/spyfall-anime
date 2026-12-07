@@ -9,7 +9,9 @@ related_targets: []
 
 Scope: the single page of Spyfall Anime: home (Créer, Animés, Rejoindre) and the game screen. Visitor mode: Operate. Build path: code-led (no image generation).
 
-Audience and job: friends on a Discord call, each in their own Chrome tab on PC, no screen sharing. Host sets up in under a minute; players join with code + number, read their card, run the three phases, enter the majority vote, see the verdict, move on together.
+Audience and job: friends on a Discord call, each in their own Chrome tab on PC, no screen sharing. Host sets up in under a minute; players join with code + number, read their card, run the three phases, vote for another player (most votes is accused, a tie at the top saves the spy), see the verdict, move on together.
+
+In Undercover mode the talk phase is a words panel: one word per turn typed in the page, and a word log table (Tour 1, Tour 2) shared by everyone.
 
 Constraints: French copy, static HTML, card logic and the 92-card list are product truth and stay unchanged. No anime artwork.
 
