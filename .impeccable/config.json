@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T21:09:18.969Z",
+        "reason": "Claude: the 2px border-bottom is the drawn seam of the half-sphere capsule illustration (.half.top, radius = capsule size), not a card accent border"
+      }
+    ]
+  }
+}
