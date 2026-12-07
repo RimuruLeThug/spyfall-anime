@@ -74,7 +74,7 @@ var PAIRS = [
  P("naruto","Naruto Uzumaki","Sasuke Uchiha"), P("naruto","Sasuke Uchiha","Itachi Uchiha"), P("naruto","Kakashi Hatake","Itachi Uchiha"), P("naruto","Pain","Madara Uchiha"), P("naruto","Hinata Hyuga","Sakura Haruno"),
  P("op","Monkey D. Luffy","Roronoa Zoro"), P("op","Monkey D. Luffy","Portgas D. Ace"), P("op","Roronoa Zoro","Sanji"), P("op","Shanks","Barbe Blanche"), P("op","Trafalgar Law","Eustass Kid"),
  P("pkmn","Sacha","Pierre"), P("pkmn","Sacha","Ondine"), P("pkmn","Jessie","James"), P("pkmn","Mewtwo","Mew"), P("pkmn","Pikachu","Évoli"),
- P("dn","Light Yagami","L"), P("dn","Light Yagami","Ryuk"), P("dn","L","Near"), P("dn","Mello","Near"),
+ P("dn","Light Yagami","L Lawliet"), P("dn","Light Yagami","Ryuk"), P("dn","L Lawliet","Near"), P("dn","Mello","Near"),
  P("fma","Edward Elric","Alphonse Elric"), P("fma","Roy Mustang","Scar"), P("fma","Lust","Envy"),
  P("aot","Eren Jäger","Livaï Ackerman"), P("aot","Mikasa Ackerman","Annie Leonhart"), P("aot","Reiner Braun","Bertholdt Hoover"), P("aot","Eren Jäger","Zeke Jäger"),
  P("jjk","Yuji Itadori","Megumi Fushiguro"), P("jjk","Satoru Gojo","Suguru Geto"), P("jjk","Satoru Gojo","Ryomen Sukuna"), P("jjk","Maki Zen'in","Nobara Kugisaki"),
@@ -123,18 +123,18 @@ var PAIRS = [
  P("cr","Sorcier électrique","Sorcier de glace"), P("cr","Prince","Prince noir"),
  // ---------- Crossovers ----------
  P("naruto op","Naruto Uzumaki","Monkey D. Luffy"), P("db op","Son Goku","Monkey D. Luffy"), P("db sf","Son Goku","Ryu"), P("csm naruto","Denji","Naruto Uzumaki"),
- P("jjk naruto","Satoru Gojo","Kakashi Hatake"), P("dn geass","Light Yagami","Lelouch"), P("csm dn","Makima","Light Yagami"), P("aot dn","Armin Arlert","L"),
+ P("jjk naruto","Satoru Gojo","Kakashi Hatake"), P("dn geass","Light Yagami","Lelouch"), P("csm dn","Makima","Light Yagami"), 
  P("db naruto","Vegeta","Sasuke Uchiha"), P("mha db","Katsuki Bakugo","Vegeta"), P("naruto tekken","Sasuke Uchiha","Jin Kazama"), P("naruto ow","Sasuke Uchiha","Genji"),
  P("db op","Freezer","Doflamingo"), P("jojo ds","Dio Brando","Muzan Kibutsuji"), P("jjk op","Ryomen Sukuna","Kaido"), P("gow jjk","Kratos","Ryomen Sukuna"),
  P("ds mha","Tanjiro Kamado","Izuku Midoriya"), P("dandadan mha","Okarun","Izuku Midoriya"), P("jjk hxh","Yuji Itadori","Gon Freecss"), P("pkmn hxh","Sacha","Gon Freecss"),
  P("ds op","Kyojuro Rengoku","Portgas D. Ace"), P("ds valorant","Kyojuro Rengoku","Phoenix"),
- P("ds aot","Giyu Tomioka","Livaï Ackerman"), P("witcher aot","Geralt de Riv","Livaï Ackerman"), P("lol aot","Yasuo","Livaï Ackerman"), P("sxf aot","Yor Forger","Mikasa Ackerman"),
+ P("ds aot","Giyu Tomioka","Livaï Ackerman"), P("witcher aot","Geralt de Riv","Livaï Ackerman"), P("sxf aot","Yor Forger","Mikasa Ackerman"),
  P("jjk naruto","Megumi Fushiguro","Shikamaru Nara"), P("jjk naruto","Nobara Kugisaki","Sakura Haruno"), P("mha naruto","Shoto Todoroki","Gaara"), P("naruto op","Gaara","Crocodile"),
  P("naruto bleach","Itachi Uchiha","Sosuke Aizen"), P("ow naruto","Hanzo","Itachi Uchiha"), P("naruto ff7","Madara Uchiha","Sephiroth"), P("naruto hxh","Orochimaru","Hisoka"), P("sonic naruto","Docteur Robotnik","Orochimaru"),
  P("naruto op","Jiraiya","Silvers Rayleigh"), P("naruto ow","Tsunade","Mercy"), P("mha opm","All Might","Saitama"), P("fma opm","Edward Elric","Genos"),
- P("bleach op","Ichigo Kurosaki","Roronoa Zoro"), P("bleach ff7","Ichigo Kurosaki","Cloud"), P("bleach op","Byakuya Kuchiki","Dracule Mihawk"), P("lol bleach","Darius","Kenpachi Zaraki"),
+ P("bleach op","Ichigo Kurosaki","Roronoa Zoro"), P("bleach op","Byakuya Kuchiki","Dracule Mihawk"), P("lol bleach","Darius","Kenpachi Zaraki"),
  P("pkmn sonic","Pikachu","Sonic"), P("pkmn db","Mewtwo","Cell"), P("mario zelda","Mario","Link"), P("mario zelda","Bowser","Ganondorf"), P("zelda sao","Link","Kirito"),
- P("lol naruto","Ahri","Kurama"), P("csm lol","Power","Jinx"), P("valorant solo","Omen","Sung Jin-Woo"), P("sxf mgs","Loid Forger","Solid Snake"), P("tg aot","Ken Kaneki","Eren Jäger")
+ P("lol naruto","Ahri","Kurama"), P("csm lol","Power","Jinx"), P("tg aot","Ken Kaneki","Eren Jäger")
 ];
 
 var BY_ID = {};

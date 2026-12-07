@@ -9,18 +9,26 @@ Pas de compte, pas de serveur : les capsules sont calculées à partir du code d
 1. L'host choisit les thèmes dans l'onglet « Thèmes » (animés, League of Legends, personnalités françaises), entre son pseudo dans « Créer » et crée le salon. Il reçoit un code de 4 lettres.
 2. Il envoie le code à ses potes. Chacun va dans « Rejoindre », entre le code et son pseudo. De 3 à 5 joueurs.
 3. L'host lance la partie. Chacun ouvre sa capsule sur son propre appareil, sans partage d'écran.
-4. Discussion en vocal : chacun pose 2 questions, toujours dans le même ordre, à qui il veut (on écrit sa question sur la page, la personne interrogée répond oui ou non sur la sienne). Le vote s'ouvre tout seul ensuite : chacun vote contre un autre joueur (pas de vote blanc), le joueur qui a le plus de voix est accusé, et une égalité en tête ne fait accuser personne.
-5. Si l'espion n'est pas l'accusé, il gagne. S'il est démasqué, il annonce sa réponse à voix haute et les autres indiquent s'il a trouvé.
+4. Discussion en vocal : chacun pose 2 questions, toujours dans le même ordre, à qui il veut (on écrit sa question sur la page, la personne interrogée répond oui ou non sur la sienne). Le vote s'ouvre tout seul ensuite : chacun vote contre un autre joueur (pas de vote blanc), le joueur qui a le plus de voix est accusé, et une égalité en tête ne fait accuser personne (l'espion s'en sort).
+5. Si l'espion n'est pas l'accusé, il gagne. S'il est démasqué, il annonce sa réponse à voix haute et c'est l'host (ou le premier agent dans l'ordre du salon si l'host est l'espion) qui indique, avec confirmation, s'il a trouvé.
 
 ## Mode Undercover
 
-Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En Undercover (3 à 5 joueurs), tout le monde reçoit le même personnage sauf un joueur, qui en reçoit un très proche et ne sait pas qu'il est l'espion. Chacun donne un mot par tour, deux tours dans un ordre fixe (30 caractères maximum, l'host peut passer un tour bloqué), puis le vote s'ouvre tout seul avec la même règle que le Spyfall. Si l'accusé est l'espion, les agents gagnent, sinon l'espion gagne. Il n'y a pas de devinette, et les deux personnages sont révélés au résultat. Le mode et les univers (animés, jeux vidéo, crossovers) se choisissent à la création du salon et ne changent plus dans le lobby.
+Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En Undercover (3 à 5 joueurs), tout le monde reçoit le même personnage sauf un joueur, qui en reçoit un très proche et ne sait pas qu'il est l'espion. Chacun donne un mot par tour, deux tours dans un ordre fixe (un seul mot, sans espace, 30 caractères maximum, jamais deux fois le même mot ni le nom de son propre personnage ; l'host peut passer un tour bloqué), puis le vote s'ouvre tout seul avec la même règle que le Spyfall. Si l'accusé est l'espion, les agents gagnent, sinon l'espion gagne. Il n'y a pas de devinette, et les deux personnages sont révélés au résultat. Le mode et les univers (animés, jeux vidéo, crossovers) se choisissent à la création du salon, et l'host peut les changer depuis le lobby tant que la partie n'a pas commencé. Il y a 187 paires, sur 52 univers, dont 48 crossovers.
+
+## Scores, départs et présence
+
+- Les scores et l'historique des manches sont gardés par salon, y compris quand l'host ramène tout le monde au lobby. Ils ne repartent de zéro qu'avec un nouveau salon (ou à l'expiration de l'ancien).
+- Un joueur qui quitte ou perd la connexion revient avec le même code et le même pseudo. L'host peut retirer un joueur ; la manche est annulée (sans score) si l'espion part ou si moins de 3 joueurs restent.
+- Présence : un `GET` avec identifiants écrit l'heure de dernière activité du joueur au plus toutes les 5 s. Elle ne prolonge jamais le TTL de 6 h ni `updatedAt`. Un joueur est « hors ligne » après environ 15 s sans activité.
 
 ## Fonctionnement
 
 - `index.html` : la page du jeu. `cards.js` : les cartes, partagées entre la page et l'API.
 - `undercover.js` : les univers et les paires de personnages du mode Undercover, ainsi que la liste des univers décochés (`off`) et le tirage des paires. Chargé par la page et par l'API.
 - `api/room.js` : l'API des salons (fonction Vercel). Les salons sont stockés dans Upstash Redis (intégration Vercel, variables `KV_REST_API_URL` et `KV_REST_API_TOKEN`) et expirent 6 h après la dernière action.
+- Actions de l'API (`POST`) : `create`, `join`, `leave`, `kick`, `takeHost`, `setMode`, `setMask`, `setOff` (ces trois dernières, host et lobby seulement), `start`, `ask`, `say`, `answer`, `skip`, `vote`, `guess`, `next`, `lobby`.
+- `tests/` : tests de l'API des salons, à lancer avec `node tests/rooms.test.js`.
 - Chaque joueur ne reçoit que sa propre carte ; l'espion n'est révélé qu'au résultat.
 
 ## Déploiement

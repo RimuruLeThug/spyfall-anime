@@ -29,6 +29,19 @@ async function update(code, change) {
   throw new game.GameError(503, "Trop d'actions en même temps. Réessaie.");
 }
 
+// Présence : au plus une écriture toutes les 5 s par joueur, sans retry, sans toucher updatedAt
+// (le salon ne vit pas plus longtemps parce qu'on le regarde : la durée de vie restante est conservée).
+async function touch(raw, room, viewer) {
+  const now = Date.now();
+  if (viewer.seen && now - viewer.seen < 5000) return;
+  const ex = TTL - Math.floor((now - (room.updatedAt || room.createdAt || now)) / 1000);
+  viewer.seen = now;
+  if (ex <= 0) return;
+  try {
+    await cmd("EVAL", CAS, "1", key(room.code), raw, JSON.stringify(room), String(ex));
+  } catch (e) { /* au mieux */ }
+}
+
 async function readBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
   if (typeof req.body === "string") return JSON.parse(req.body || "{}");
@@ -50,9 +63,12 @@ async function handle(req) {
 
   if (req.method === "GET") {
     const q = new URL(req.url, "http://x").searchParams;
-    const { room } = await load(cleanCode(q.get("code")));
+    const { raw, room } = await load(cleanCode(q.get("code")));
     let viewer = null;
-    if (q.get("id")) viewer = game.findPlayer(room, q.get("id"), q.get("secret"));
+    if (q.get("id")) {
+      viewer = game.findPlayer(room, q.get("id"), q.get("secret"));
+      await touch(raw, room, viewer);
+    }
     return game.view(room, viewer);
   }
 
@@ -74,21 +90,29 @@ async function handle(req) {
   const code = cleanCode(body.code);
 
   if (action === "join") {
+    const now = Date.now();
     const { room, result: player } = await update(code, (room) => {
+      game.upgrade(room);
       if (body.id && body.secret) {
         const back = room.players.find((p) => p.id === body.id && p.secret === body.secret);
-        if (back) return back;
+        if (back) return game.comeBack(room, back, now);
       }
-      return game.join(room, body.name);
+      return game.join(room, body.name, now);
     });
     return { id: player.id, secret: player.secret, state: game.view(room, player) };
   }
 
   const { room } = await update(code, (room) => {
+    game.upgrade(room);
     const me = game.findPlayer(room, body.id, body.secret);
+    me.seen = Date.now();
     switch (action) {
       case "leave": return game.leave(room, me);
-      case "setMask": return game.setMask(room, me, body.mask);
+      case "kick": return game.kick(room, me, String(body.target || ""));
+      case "takeHost": return game.takeHost(room, me, Date.now());
+      case "setMode": return game.setMode(room, me, body.mode);
+      case "setMask": return game.setMask(room, me, body.mask, body.weights);
+      case "setOff": return game.setOff(room, me, body.off);
       case "start": return game.start(room, me);
       case "ask": return game.ask(room, me, String(body.target || ""), body.question);
       case "say": return game.say(room, me, body.word);

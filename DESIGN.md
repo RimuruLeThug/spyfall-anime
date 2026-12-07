@@ -7,7 +7,8 @@ colors:
   seam: "#3a3a3d"
   seam-hi: "#4a4a4e"
   ink: "#f5f3ee"
-  muted: "#adadb2"
+  muted: "#c0c0c5"
+  mark: "#8f8f96"
   paper: "#fbfaf7"
   paper-ink: "#1b1b1d"
   paper-muted: "#5d5d63"
@@ -134,7 +135,7 @@ components:
   capsule-game-desktop:
     size: "260px"
   capsule-game-phone:
-    size: "170px"
+    size: "58px"
   capsule-verdict:
     size: "60px"
   ticket:
@@ -239,7 +240,8 @@ A graphite body, three saturated capsule plastics, and a warm paper white.
 - **Seam** (`seam`): 1px borders on every panel, pill and well; ghost button outlines.
 - **Bright Seam** (`seam-hi`): hover border on inputs and anime tiles, the capsule label outline, the choice button stroke.
 - **Shell Ink** (`ink`): primary text on graphite.
-- **Shell Muted** (`muted`): secondary text, hints, upcoming phases, status pill labels.
+- **Shell Muted** (`muted`, #c0c0c5, about 8.5:1 on shell): secondary text, hints, upcoming phases, status pill labels, ballots. Raised from #adadb2 so every secondary text passes WCAG AA on the dark shell.
+- **Mark** (`mark`, #8f8f96): non-text marks only (order-chip number rings, pending dots, arrows); it is at least 3:1 against shell and is never used for text.
 - **Ticket Paper** (`paper`): the reading surface: ticket, verdict card, code box, dial knob.
 - **Paper Ink** (`paper-ink`): text on paper and on yellow.
 - **Paper Muted** (`paper-muted`): secondary text on paper (category line, notes).
@@ -278,9 +280,9 @@ A graphite body, three saturated capsule plastics, and a warm paper white.
 
 ## Layout
 
-A centered column of 1180px max, padded 28px 20px 72px. Below 900px everything stacks in one column with 24px gaps. From 900px the page splits into two work areas: a left track of 340 to 420px and a flexible right track; on the game screen the left track (the capsule machine) is sticky at 84px from the top so the card stays beside every phase. Inside a column, blocks stack at 20px; inside a panel, at 16px.
+A centered column of 1180px max, padded 28px 20px 72px. Below 900px the machine becomes a compact bar (see Compact Machine Bar) and everything stacks in one column with 24px gaps. From 900px the page splits into two work areas: a left track of 340 to 420px and a flexible right track; on the game screen the left track (the capsule machine) is sticky at 84px from the top so the card stays beside every phase. Inside a column, blocks stack at 20px; inside a panel, at 16px.
 
-The sticky top bar holds the wordmark and, during a game, three status pills (player, round, code). Below 520px the pills shorten their labels ("J", "M"), padding tightens to 20px 14px 56px and the game capsule shrinks to 170px. Below 640px the home capsule shelf goes from four columns to two and the how-to steps stack.
+The sticky top bar holds the wordmark, the sound toggle and, during a game, three status pills (player, round, code). The round pill ("Manche N") only shows while a round is running, never in the lobby, and keeps its full label on phones. Below 520px padding tightens to 20px 14px 56px and the game capsule stays in its 58px compact bar. Below 640px the home capsule shelf goes from four columns to two and the how-to steps stack.
 
 Spacing steps cluster on 4, 8, 12, 16, 20, 22 (panel padding), 24 and 28px.
 
@@ -301,7 +303,7 @@ Everything is rounded, nothing is square. Panels take a 14px radius, controls an
 ## Components
 
 ### Capsule (signature)
-A sized object (`--cs`, 200px default; 260px on the desktop game screen, 170px on phones, 104 to 118px on the home shelf, 60px in the verdict), 1.5 times as tall as it is wide.
+A sized object (`--cs`, 200px default; 190px on the desktop game screen during talk and vote, 58px below 900px, 104 to 118px on the home shelf, 60px in the verdict), 1.5 times as tall as it is wide.
 - **Category plastic:** clear tinted top (the category color at 30% over a white sheen, with a gloss dot and a 70% category rim), a solid category-colored bottom half, and a band in the category color at 80% brightness.
 - **Closed:** silver brushed gradient bottom, no category, a hidden "?".
 - **Spy (clear):** both halves near-transparent white with a 3px white outline and a white band; a pop-face "?" shows inside. On paper (the verdict) the outline and band switch to paper ink.
@@ -317,7 +319,7 @@ The white slip that comes out of the opened capsule. Paper surface, 12px radius,
 - **Primary:** yellow fill, paper ink text; hover goes to lit yellow; press nudges down 1px (0.15s).
 - **Ghost:** transparent with a seam border and ink text; hover brightens the border to muted and fills a hair lighter. On paper (code box) the border and hover lighten to match the paper.
 - **Small:** 8px 12px, 0.875rem, 10px radius; used for round navigation and bulk toggles.
-- **Choice:** a machine-tone well with a 2px bright-seam stroke that turns yellow on hover; used for the two-way "Il a trouvé / Il s'est trompé" call.
+- **Choice:** a machine-tone well with a 2px bright-seam stroke that turns yellow on hover; used for the two-way "Bonne réponse / Mauvaise réponse" call.
 - **Link:** yellow, 800, underlined with a 4px offset.
 - **Disabled:** 40% opacity, no press.
 
@@ -346,7 +348,34 @@ In the Undercover verdict, a two-column grid of paper tiles under the verdict ca
 On the Thèmes tab in Undercover mode: the same checkbox tiles as the anime themes (auto-fill, 200px minimum), grouped under "Animés" and "Jeux vidéo", each tile showing its pair count (or "crossovers seulement"). A single "Crossovers" tile in its own group carries the count of crossover pairs possible with the current selection. Unchecked tiles dim. "Tout" and "Rien" small ghost buttons sit by the title, and a live count of pairs in play closes the panel.
 
 ### Vote Count Chips
-At the result, the vote count is shown as small chips in the voted-list style (seam-bordered pills, "pseudo · n voix"); players with no vote are left out, and the accused is a yellow segment with paper ink.
+At the result, the vote count is shown as small chips in the voted-list style (seam-bordered pills, "pseudo · n voix"); every player is listed, including those with 0 voix, and the accused is a yellow segment with paper ink.
+
+### Compact Machine Bar
+Below 900px the machine panel becomes a thin row (6px 14px padding): the capsule at 58px beside its label, the ticket hidden. The action (word input, question form, Oui/Non) stays above the fold at 375x812. On desktop the capsule shrinks from 260px to 190px during talk and vote.
+
+### Card Memo
+A private reminder of your own card in the action column during talk and vote: a shell-tone row ("Ta carte") with a toggle, and a paper strip showing the name and universe (agents, Undercover) or the category hint (Spyfall spy). Hidden by default, wipes in when opened, wraps long names (`overflow-wrap:anywhere`).
+
+### Inline Confirmation
+Destructive or irreversible actions (leave, back to lobby, kick, skip a turn, the guess verdict) open a `.confirm` box in place of the button: a machine-tone well with a bright-seam border, one sentence saying what happens, a yellow confirm button and a ghost cancel. The box freezes re-rendering of its zone until it closes.
+
+### Order Chips
+The turn order is a wrap-friendly list of pills; each carries its own number in a ring (mark border; yellow once done, paper ink when current; dashed for a player who left), so no arrow can be orphaned at a line end on 375px.
+
+### Host Tools
+A collapsed "Outils de l'host" disclosure on every phase: skip the current turn (explains that it uses up that player's question or word), answer for the asked player, kick a player, back to the lobby. Each action asks for confirmation. "Retour au salon" and "Quitter la partie" are kept apart.
+
+### Presence Tag
+A small muted text tag after a name: "hors ligne" or "parti" (struck-through name). Always text, never color alone.
+
+### Scoreboard
+A compact table (caption hidden for screen readers; columns: player, parties, victoires, espion) with the round history list below it ("Manche n · mode · carte ou paire · espion · gagnant"). Shown in the result next to the verdict and in the lobby after a game. Numbers are tabular and right-aligned.
+
+### Result Reveal
+On entering the result phase the page scrolls to and focuses the verdict. The mini capsule closes to silver then reopens over 350ms to show the true answer (Spyfall) or both characters (Undercover); the headline pops. Score and "Manche suivante" sit right under the verdict, and the log folds into a collapsible below. Reduced motion shows the final state with no animation.
+
+### Sound Toggle
+An icon button in the top bar (`aria-pressed`, on by default, remembered in localStorage). When it becomes your turn the tab title flashes, the device vibrates if supported, the input takes focus and two soft notes play if sound is on.
 
 ### Inputs / Fields
 Machine-tone well, seam border, 10px radius, 11px 12px padding, 500 1rem. Hover brightens the border; focus turns it yellow with no outline. Labels sit 6px above in 800 0.875rem. The join code field is uppercase, 800, tracked +0.12em and tabular.

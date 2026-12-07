@@ -163,8 +163,27 @@ function pickCard(mask,seed,draw,weights){
   }
   var o=orders[fam];return o[(used[fam]-1)%o.length];
 }
+// Mots du mode Undercover : comparaison sans accents, casse ni ponctuation.
+function normWord(s){return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+// Message d'erreur (français) si le mot n'est pas valable, sinon null. givenWords : mots déjà donnés dans la manche. ownName : nom de TA carte.
+function wordProblem(word,givenWords,ownName){
+  var w=String(word==null?'':word);
+  if(!w)return 'Écris ton mot.';
+  if(w.length>30)return '30 caractères maximum.';
+  if(/\s/.test(w))return "Un seul mot, sans espace. Les tirets et les apostrophes passent (Super-Saiyan, l'épée).";
+  if(!/^[\p{L}\p{N}][\p{L}\p{N}'’-]*$/u.test(w))return "Un mot, c'est des lettres : seuls le tiret et l'apostrophe sont acceptés en plus.";
+  var n=normWord(w);
+  if(n&&(givenWords||[]).some(function(g){var x=normWord(g);return x&&x===n;}))return 'Ce mot a déjà été donné dans cette manche. Trouves-en un autre.';
+  if(ownName){
+    var names=[normWord(ownName)];
+    String(ownName).split(/[\s.\-'’]+/).forEach(function(t){if(t.length>=3)names.push(normWord(t));});
+    var parts=[n].concat(w.split(/[-'’]+/).map(normWord));
+    if(parts.some(function(p){return p&&names.indexOf(p)>=0;}))return 'Tu ne peux pas donner le nom de ton personnage. Trouve un mot qui y fait penser.';
+  }
+  return null;
+}
 function catOf(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return CATS[i];}
 
-var api={ANIME:ANIME,CATS:CATS,FULL:FULL,DEFAULT_MASK:DEFAULT_MASK,kindOf:kindOf,FAMILIES:FAMILIES,cleanWeights:cleanWeights,pickCard:pickCard,hash:hash,rng:rng,shuffle:shuffle,pool:pool,catOf:catOf};
+var api={ANIME:ANIME,CATS:CATS,FULL:FULL,DEFAULT_MASK:DEFAULT_MASK,kindOf:kindOf,FAMILIES:FAMILIES,cleanWeights:cleanWeights,pickCard:pickCard,hash:hash,rng:rng,shuffle:shuffle,pool:pool,catOf:catOf,normWord:normWord,wordProblem:wordProblem};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SpyfallCards=api;
 })(this);

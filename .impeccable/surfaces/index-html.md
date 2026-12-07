@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: the single page of Spyfall Anime: home (Créer, Animés, Rejoindre) and the game screen. Visitor mode: Operate. Build path: code-led (no image generation).
 
-Audience and job: friends on a Discord call, each in their own Chrome tab on PC, no screen sharing. Host sets up in under a minute; players join with code + number, read their card, run the three phases, vote for another player (most votes is accused, a tie at the top saves the spy), see the verdict, move on together.
+Audience and job: friends on a Discord call, each in their own Chrome tab on PC, no screen sharing. Host sets up in under a minute; players join with code + number, read their card, run the three phases, vote for another player (most votes is accused, a tie at the top saves the spy), see the verdict, move on together. The host can change the mode, themes and universes from the lobby.
 
 In Undercover mode the talk phase is a words panel: one word per turn typed in the page, and a word log table (Tour 1, Tour 2) shared by everyone.
 
@@ -23,7 +23,7 @@ OWN-WORLD: graphite machine-body ground; capsule plastics as the category system
 
 STORY: the visitor understands their role in one glance, trusts that everyone got the same pull, and always knows the one next action of the phase.
 
-FIRST VIEWPORT: top bar with name and the player, round, code status; left work area: closed silver capsule at about 260px (170px at 520px and below) labelled "Tourne pour ouvrir", right work area: the phase stepper and the phase panel holding the primary action, then round navigation.
+FIRST VIEWPORT: top bar with name, the sound toggle and, in a game, the player, round (only while a round runs) and code pills. Desktop: left work area with the capsule machine (260px in the lobby and result, 190px during talk and vote), right work area with the phase stepper, the card memo ("Ta carte") and the phase panel holding the primary action, then round navigation and the host tools. Below 900px the machine is a thin bar (capsule at 58px beside its label) so the action is visible without scrolling at 375x812. At the result the verdict, score and "Manche suivante" come first, the log folds below.
 
 FORM: candidate 6 of 7 (gachapon machine), seed:dc874e6ed7b6a682. Signature move: the capsule twist-open reveal, halves rotating apart.
 
