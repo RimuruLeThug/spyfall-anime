@@ -134,7 +134,7 @@ module.exports = async (req, res) => {
   try {
     send(res, 200, await handle(req));
   } catch (err) {
-    if (err instanceof game.GameError) return send(res, err.status, { error: err.message });
+    if (err instanceof game.GameError) return send(res, err.status, err.reason ? { error: err.message, reason: err.reason } : { error: err.message });
     if (err instanceof SyntaxError) return send(res, 400, { error: "Requête illisible." });
     console.error(err);
     send(res, 500, { error: "Le serveur a eu un problème. Réessaie dans un instant." });

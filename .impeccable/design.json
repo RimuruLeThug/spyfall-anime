@@ -430,7 +430,7 @@
       "name": "Verdict Card",
       "kind": "card",
       "refersTo": "verdict-card",
-      "description": "Paper card announcing the round's winner with a small capsule and the answer.",
+      "description": "Paper card announcing the round's winner with a small capsule and the answer; a cancelled round shows a neutral silver closed capsule instead, with no vote count.",
       "html": "<div class=\"ds-verdict\"><span class=\"ds-mini\"></span><div><span class=\"ds-big\">Les agents gagnent</span><p>Joueur 1 a été démasqué et s'est trompé. La capsule était <b>La planète Namek</b>.</p></div></div>",
       "css": ".ds-verdict{display:flex;gap:16px;align-items:center;background:var(--paper,#fbfaf7);color:var(--paper-ink,#1b1b1d);border-radius:12px;padding:18px;max-width:520px}.ds-mini{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,#4fb3ff 30%,#fbfaf7) 0 48%,#3d8fcc 48% 54%,#4fb3ff 54%)}.ds-big{font-family:'Mochiy Pop One','M PLUS Rounded 1c',system-ui,sans-serif;font-size:1.4rem;line-height:1.2}.ds-verdict p{margin:4px 0 0;color:var(--paper-muted,#5d5d63);font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:500}.ds-verdict b{color:var(--paper-ink,#1b1b1d);font-weight:800}"
     },
@@ -454,7 +454,7 @@
       "name": "Vote Tile",
       "kind": "chip",
       "refersTo": "vote-tile",
-      "description": "One tile per player in the vote grid; hover marks it yellow.",
+      "description": "One tile per player in the vote grid; hover marks it yellow, the chosen tile carries a small \"Ton vote\" caption, and the grid is a single full-width column on phones.",
       "html": "<button class=\"ds-vote\">Joueur 3<small>Sam</small></button>",
       "css": ".ds-vote{background:var(--machine,#1a1a1c);border:1px solid var(--seam,#3a3a3d);color:var(--ink,#f5f3ee);border-radius:12px;padding:12px 10px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;text-align:center;min-width:130px}.ds-vote small{display:block;font-weight:500;color:var(--muted,#adadb2);font-size:.8rem}.ds-vote:hover{border-color:var(--objet,#ffd23f)}.ds-vote:focus-visible{outline:3px solid var(--objet,#ffd23f);outline-offset:3px}"
     }

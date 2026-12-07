@@ -581,8 +581,8 @@ async function wordRules() {
   assert.strictEqual(wp("x".repeat(31), [], "X"), "30 caractères maximum.");
   assert.strictEqual(wp("x".repeat(30), [], "Zed"), null);
   assert.ok(wp("deux mots", [], "X").startsWith("Un seul mot"));
-  assert.ok(wp("a$b", [], "X").startsWith("Un mot, c'est des lettres"));
-  assert.ok(wp("a_b", [], "X").startsWith("Un mot, c'est des lettres"));
+  assert.ok(wp("a$b", [], "X").startsWith("Un mot contient au moins une lettre"));
+  assert.ok(wp("a_b", [], "X").startsWith("Un mot contient au moins une lettre"));
   assert.strictEqual(wp("Super-Saiyan", [], "Naruto Uzumaki"), null);
   assert.strictEqual(wp("l'épée", [], "Naruto Uzumaki"), null);
   assert.strictEqual(wp("l\u2019épée", [], "Naruto Uzumaki"), null);
@@ -593,6 +593,20 @@ async function wordRules() {
   assert.ok(wp("Naruto-kun", [], "Naruto Uzumaki").startsWith("Tu ne peux pas donner le nom"));
   assert.ok(wp("narutouzumaki", [], "Naruto Uzumaki").startsWith("Tu ne peux pas donner le nom"));
   assert.strictEqual(wp("ninja", [], "Naruto Uzumaki"), null);
+  for (const bad of ["123", "42", "a--", "a'", "---", "-a", "a-", "a''b"]) assert.ok(wp(bad, [], "X").startsWith("Un mot contient au moins une lettre"), bad);
+  for (const ok of ["C-17", "2B", "aujourd'hui", "Super-Saiyan"]) assert.strictEqual(wp(ok, [], "X"), null, ok);
+  assert.ok(wp("épées", ["épée"], "X").startsWith("Ce mot a déjà été donné"));
+  assert.ok(wp("l\u2019arme", ["arme"], "X").startsWith("Ce mot a déjà été donné"));
+  assert.ok(wp("arme", ["l\u2019arme"], "X").startsWith("Ce mot a déjà été donné"));
+  assert.ok(wp("d'armes", ["arme"], "X").startsWith("Ce mot a déjà été donné"));
+  assert.strictEqual(wp("bus", ["bu"], "X"), null);
+  assert.strictEqual(wp("chevaux", ["cheval"], "X"), null);
+  assert.ok(wp("Sasukes", [], "Sasuke Uchiha").startsWith("Tu ne peux pas donner le nom"));
+  assert.ok(wp("Gaar", [], "Gaara").startsWith("Tu ne peux pas donner le nom"));
+  assert.ok(wp("Luffys", [], "Monkey D. Luffy").startsWith("Tu ne peux pas donner le nom"));
+  assert.ok(wp("Ligh", [], "Light Yagami").startsWith("Tu ne peux pas donner le nom"));
+  assert.strictEqual(wp("night", [], "Light Yagami"), null);
+  assert.strictEqual(wp("lumiere", [], "Light Yagami"), null);
   // via l'API : un seul mot, doublon, nom de sa propre carte, messages identiques pour tous, rien sur les autres cartes
   const { code, ps } = await setup("undercover", 3, []);
   const r = await raw(code); const d = game.roundDeal(r);
@@ -604,10 +618,13 @@ async function wordRules() {
   const tok = mine.split(/[\s.]+/).filter((t) => t.length >= 3 && cards.wordProblem(t, [], null) === null).sort((x, y) => y.length - x.length)[0];
   const own = await e(tok); assert.strictEqual(own.status, 400); assert.ok(own.json.error.startsWith("Tu ne peux pas donner le nom"));
   assert.ok(!own.json.error.includes(theirs));
+  const ownS = await e(tok + "s"); assert.strictEqual(ownS.status, 400); assert.ok(ownS.json.error.startsWith("Tu ne peux pas donner le nom"));
+  const num = await e("123"); assert.strictEqual(num.status, 400); assert.ok(num.json.error.startsWith("Un mot contient au moins une lettre"));
   // le nom de l'AUTRE carte n'est pas filtré (ce serait révéler quelque chose)
   const other = await e("Épée"); assert.strictEqual(other.status, 200);
   const t2 = other.json.state.turn; const p2 = ps.find((p) => p.id === t2);
   const dup = await act(code, p2, "say", { word: "epee" }); assert.strictEqual(dup.status, 400); assert.ok(dup.json.error.startsWith("Ce mot a déjà été donné"));
+  const plur = await act(code, p2, "say", { word: "épées" }); assert.strictEqual(plur.status, 400); assert.ok(plur.json.error.startsWith("Ce mot a déjà été donné"));
   const nw = await act(code, p2, "say", { word: "Épée-bis" }); assert.strictEqual(nw.status, 200);
 }
 
@@ -1053,6 +1070,79 @@ async function legacyUpgradeMidRound() {
 }
 
 
+async function voteAvoidSpy(code, ps) {
+  const r = await raw(code), spy = game.roundDeal(r).spy;
+  const act_ = r.players.filter((p) => !p.gone).map((p) => byId(ps, p.id));
+  const safe = act_.filter((p) => p.id !== spy);
+  let last;
+  for (const p of act_) last = await okAct(code, p, "vote", { target: safe.find((o) => o.id !== p.id).id });
+  assert.strictEqual(last.phase, "result");
+}
+async function roundIdsView() {
+  for (const mode of ["spyfall", "undercover"]) {
+    const s = await setupUntil(mode, 5, (r, d) => r.players.find((p) => p.id !== r.hostId && p.id !== d.spy));
+    const { code, ps } = s, A = byId(ps, s.x.id);
+    const sorted = (a) => a.slice().sort();
+    let v = await view(code, ps[0]);
+    assert.strictEqual(v.roundIds.length, 5); assert.ok(v.roundIds.includes(A.id));
+    await okAct(code, ps[0], "kick", { target: A.id });
+    await finishTalk(code, ps, mode); await voteAvoidSpy(code, ps);
+    v = await okAct(code, ps[0], "next");
+    assert.strictEqual(v.round, 2);
+    assert.strictEqual(v.roundIds.length, 4); assert.ok(!v.roundIds.includes(A.id));
+    const r2 = await raw(code), spy2 = game.roundDeal(r2).spy;
+    const B = ps.find((p) => p.id !== ps[0].id && p.id !== spy2 && p.id !== A.id);
+    await okAct(code, ps[0], "kick", { target: B.id });
+    v = await view(code, ps[0]);
+    assert.ok(v.roundIds.includes(B.id) && !v.roundIds.includes(A.id), "parti pendant la manche reste dans roundIds");
+    assert.strictEqual(v.roundIds.length, 4);
+    assert.ok("roundIds" in (await view(code, byId(ps, spy2))), "espion et agent ont la meme cle");
+    await finishTalk(code, ps, mode); await voteAvoidSpy(code, ps);
+    v = await okAct(code, ps[0], "next");
+    assert.strictEqual(v.roundIds.length, 3); assert.ok(!v.roundIds.includes(A.id) && !v.roundIds.includes(B.id));
+    const r = await raw(code); delete r.deal.ids; await setRaw(code, r);
+    v = await view(code, ps[0]);
+    assert.deepStrictEqual(sorted(v.roundIds), sorted(r.players.map((p) => p.id)));
+    v = await okAct(code, ps[0], "lobby");
+    assert.ok(!("roundIds" in v), "pas de roundIds au salon");
+  }
+}
+
+async function reasons() {
+  const getR = (code, p) => call("GET", null, { code, id: p.id, secret: p.secret });
+  const g = await setupUntil("spyfall", 4, (r, d) => r.players.find((p) => p.id !== r.hostId && p.id !== d.spy));
+  const K = byId(g.ps, g.x.id), Kname = (await raw(g.code)).players.find((p) => p.id === K.id).name;
+  await okAct(g.code, g.ps[0], "kick", { target: K.id });
+  let r = await getR(g.code, K);
+  assert.strictEqual(r.status, 403); assert.strictEqual(r.json.reason, "kicked");
+  r = await post({ action: "join", code: g.code, name: Kname });
+  assert.strictEqual(r.status, 403); assert.strictEqual(r.json.reason, "kicked");
+  const L = g.ps.find((p) => p.id !== g.ps[0].id && p.id !== K.id);
+  await act(g.code, L, "leave");
+  r = await getR(g.code, L);
+  assert.strictEqual(r.status, 403); assert.strictEqual(r.json.reason, "left");
+  const online = g.ps.find((p) => p.id !== K.id && p.id !== L.id && p.id !== g.ps[0].id) || g.ps[0];
+  await view(g.code, online);
+  const oname = (await raw(g.code)).players.find((p) => p.id === online.id).name;
+  r = await post({ action: "join", code: g.code, name: oname });
+  assert.strictEqual(r.status, 409); assert.strictEqual(r.json.reason, "name-busy");
+  r = await call("GET", null, { code: g.code, id: "nope", secret: "x" });
+  assert.strictEqual(r.status, 403); assert.strictEqual(r.json.reason, "not-member");
+  await okAct(g.code, g.ps[0], "lobby");
+  r = await post({ action: "join", code: g.code, name: Kname });
+  assert.strictEqual(r.status, 200, "le retire peut revenir apres le retour au salon");
+  const l = await setup("spyfall", 4, [], false);
+  const P2 = l.ps[2];
+  await okAct(l.code, l.ps[0], "kick", { target: P2.id });
+  r = await getR(l.code, P2);
+  assert.strictEqual(r.status, 403); assert.strictEqual(r.json.reason, "not-member");
+  await view(l.code, l.ps[1]);
+  r = await post({ action: "join", code: l.code, name: (await raw(l.code)).players[1].name });
+  assert.strictEqual(r.status, 409); assert.strictEqual(r.json.reason, "name-busy");
+  r = await call("GET", null, { code: "ZZZZ", id: "a", secret: "b" });
+  assert.ok(r.status >= 400); assert.ok(!("reason" in r.json), JSON.stringify(r.json));
+}
+
 (async () => {
   for (const [name, fn] of global.__jobs) await section(name, fn);
   await section("undercover words/turns/skip", ucWords);
@@ -1083,6 +1173,8 @@ async function legacyUpgradeMidRound() {
   await section("pair-sharing avoidance + no repeat", pairSharing);
   await section("presence write keeps TTL", ttlNotExtended);
   await section("legacy mid-round upgrade keeps spy/card", legacyUpgradeMidRound);
+  await section("roundIds in view", roundIdsView);
+  await section("error reasons", reasons);
   console.log(failed ? "\n" + failed + " section(s) FAILED" : "\nALL GREEN");
   process.exit(failed ? 1 : 0);
 })();

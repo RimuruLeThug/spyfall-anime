@@ -14,7 +14,7 @@ Pas de compte, pas de serveur : les capsules sont calculées à partir du code d
 
 ## Mode Undercover
 
-Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En Undercover (3 à 5 joueurs), tout le monde reçoit le même personnage sauf un joueur, qui en reçoit un très proche et ne sait pas qu'il est l'espion. Chacun donne un mot par tour, deux tours dans un ordre fixe (un seul mot, sans espace, 30 caractères maximum, jamais deux fois le même mot ni le nom de son propre personnage ; l'host peut passer un tour bloqué), puis le vote s'ouvre tout seul avec la même règle que le Spyfall. Si l'accusé est l'espion, les agents gagnent, sinon l'espion gagne. Il n'y a pas de devinette, et les deux personnages sont révélés au résultat. Le mode et les univers (animés, jeux vidéo, crossovers) se choisissent à la création du salon, et l'host peut les changer depuis le lobby tant que la partie n'a pas commencé. Il y a 187 paires, sur 52 univers, dont 48 crossovers.
+Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En Undercover (3 à 5 joueurs), tout le monde reçoit le même personnage sauf un joueur, qui en reçoit un très proche et ne sait pas qu'il est l'espion. Chacun donne un mot par tour, deux tours dans un ordre fixe (un seul mot, sans espace, 30 caractères maximum, au moins une lettre, jamais deux fois le même mot (même au pluriel ou avec « l' ») ni le nom de son propre personnage, à une ou deux lettres près ; l'host peut passer un tour bloqué), puis le vote s'ouvre tout seul avec la même règle que le Spyfall. Si l'accusé est l'espion, les agents gagnent, sinon l'espion gagne. Il n'y a pas de devinette, et les deux personnages sont révélés au résultat. Le mode et les univers (animés, jeux vidéo, crossovers) se choisissent à la création du salon, et l'host peut les changer depuis le lobby tant que la partie n'a pas commencé. Il y a 187 paires, sur 52 univers, dont 48 crossovers.
 
 ## Scores, départs et présence
 
@@ -27,7 +27,7 @@ Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En
 - `index.html` : la page du jeu. `cards.js` : les cartes, partagées entre la page et l'API.
 - `undercover.js` : les univers et les paires de personnages du mode Undercover, ainsi que la liste des univers décochés (`off`) et le tirage des paires. Chargé par la page et par l'API.
 - `api/room.js` : l'API des salons (fonction Vercel). Les salons sont stockés dans Upstash Redis (intégration Vercel, variables `KV_REST_API_URL` et `KV_REST_API_TOKEN`) et expirent 6 h après la dernière action.
-- Actions de l'API (`POST`) : `create`, `join`, `leave`, `kick`, `takeHost`, `setMode`, `setMask`, `setOff` (ces trois dernières, host et lobby seulement), `start`, `ask`, `say`, `answer`, `skip`, `vote`, `guess`, `next`, `lobby`.
+- Actions de l'API (`POST`) : `create`, `join`, `leave`, `kick`, `takeHost`, `setMode`, `setMask`, `setOff` (ces trois dernières, host et lobby seulement), `start`, `ask`, `say`, `answer`, `skip`, `vote`, `guess`, `next`, `lobby`. Une erreur renvoie `{error}` et, quand c'est utile au client, un champ `reason` : `kicked` (retiré par l'host), `left` (parti de lui-même), `not-member` (inconnu du salon), `name-busy` (pseudo encore marqué en ligne). En partie, la vue du salon expose `roundIds` : les ids des joueurs de la manche en cours.
 - `tests/` : tests de l'API des salons, à lancer avec `node tests/rooms.test.js`.
 - Chaque joueur ne reçoit que sa propre carte ; l'espion n'est révélé qu'au résultat.
 

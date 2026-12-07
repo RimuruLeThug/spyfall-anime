@@ -330,10 +330,10 @@ The pull lever for the next round, used only for "Manche suivante". A yellow pil
 A machine-tone track (12px radius, 4px padding) split into three equal segments: Discussion, Vote, Résultat. The current phase is a yellow segment with paper ink; finished phases turn ink; upcoming phases stay muted. The current one carries `aria-current="step"`. On the home page the same phase names appear as small graphite pills above each how-to step.
 
 ### Verdict Card
-A paper card (12px radius, 18px padding) with a 60px capsule on the left and text on the right: the headline in the pop face, then a muted sentence with names and the answer set in paper ink 800. Agents winning shows the open capsule in the card's category; the spy winning shows the clear capsule drawn in paper ink. Below it, two score pills (Espion, Agents), then the coin dial.
+A paper card (12px radius, 18px padding) with a 60px capsule on the left and text on the right: the headline in the pop face, then a muted sentence with names and the answer set in paper ink 800. Agents winning shows the open capsule in the card's category; the spy winning shows the clear capsule drawn in paper ink; a cancelled round ("Manche annulée") shows a neutral silver closed capsule on the void, with no reveal animation, no vote count and no ballots. Below it, the score pills prefixed by the label "Manches gagnées" (Espion, Agents), then the coin dial with a ghost "Retour au salon" beside it once the round is finished. When fewer than 3 players remain, the dial is disabled with a visible line ("Il faut au moins 3 joueurs présents pour continuer.") and "Retour au salon" becomes the primary button; the others read that the host can bring everyone back to the lobby.
 
 ### Vote Tiles
-An auto-filling grid of machine-tone wells (minimum 130px, 8px gaps, 12px radius), one per player, with an optional caption line (pseudo, "toi"). Hover turns the border yellow.
+An auto-filling grid of machine-tone wells (minimum 130px, 8px gaps, 12px radius), one per player, with an optional caption line (pseudo, "toi"; a small "Ton vote" on the chosen tile). Hover turns the border yellow. At 520px and below the grid is a single full-width column.
 
 ### Mode Switch
 A two-option segmented control in a fieldset with the legend "Mode de jeu" (Spyfall, Undercover) on the Créer tab. Same track as the Tabs (machine-tone well, seam border, 12px radius, 4px padding); the options are visually hidden radio inputs with labels, the checked one is a shell-tone segment with ink text and the small shadow. A hint line below describes the chosen mode. Keyboard focus draws the yellow outline on the label.
@@ -345,31 +345,37 @@ A table of the round's words in the Undercover talk, vote and result panels: one
 In the Undercover verdict, a two-column grid of paper tiles under the verdict card ("Les agents avaient", "L'espion avait"). Each tile has a muted caption, the character in the pop face (1.25rem), and its universe in paper muted. Stacks to one column on phones.
 
 ### Universe Grid
-On the Thèmes tab in Undercover mode: the same checkbox tiles as the anime themes (auto-fill, 200px minimum), grouped under "Animés" and "Jeux vidéo", each tile showing its pair count (or "crossovers seulement"). A single "Crossovers" tile in its own group carries the count of crossover pairs possible with the current selection. Unchecked tiles dim. "Tout" and "Rien" small ghost buttons sit by the title, and a live count of pairs in play closes the panel.
+On the Thèmes tab in Undercover mode: the same checkbox tiles as the anime themes (auto-fill, 200px minimum), grouped under "Animés" and "Jeux vidéo", each tile showing its pair count (or "crossovers seulement"). A single "Crossovers" tile in its own group carries the count of crossover pairs possible with the current selection. Unchecked tiles dim. Small ghost shortcuts sit by the title: "Que les animés", "Que les jeux vidéo", "Tout" and "Rien" (the filters and "Rien" leave the Crossovers tile as it was). When no pair is in play, a red `.err` warning line ("Aucune paire en jeu : coche au moins un univers.") shows under the count and on the mobile strip, in lieu of colour alone; Spyfall themes get the equivalent capsule line. A live count of pairs in play closes the panel.
 
 ### Vote Count Chips
-At the result, the vote count is shown as small chips in the voted-list style (seam-bordered pills, "pseudo · n voix"); every player is listed, including those with 0 voix, and the accused is a yellow segment with paper ink.
+At the result, the vote count is shown as small chips in the voted-list style (seam-bordered pills, "pseudo · n voix"); every player is listed, including those with 0 voix, and the accused is a yellow segment with paper ink. On a tie at the top nobody is accused: the tied players carry a 2px bright-seam border and ink text ("ex aequo"), never the yellow reserved for the accused. A cancelled round shows no chips at all (the list is hidden and emptied).
 
 ### Compact Machine Bar
-Below 900px the machine panel becomes a thin row (6px 14px padding): the capsule at 58px beside its label, the ticket hidden. The action (word input, question form, Oui/Non) stays above the fold at 375x812. On desktop the capsule shrinks from 260px to 190px during talk and vote.
+Below 900px the machine panel becomes a thin row (6px 14px padding): the capsule at 58px beside its label, the ticket hidden; the capsule button is the only control for the card (the open card appears as the Card Memo strip right below the bar). The action (word input, question form, Oui/Non) stays above the fold at 375x812. On desktop the capsule shrinks from 260px to 190px during talk and vote.
 
 ### Card Memo
-A private reminder of your own card in the action column during talk and vote: a shell-tone row ("Ta carte") with a toggle, and a paper strip showing the name and universe (agents, Undercover) or the category hint (Spyfall spy). Hidden by default, wipes in when opened, wraps long names (`overflow-wrap:anywhere`).
+Phones only (below 900px), all phases including the result: a paper strip directly under the compact bar, inside the machine, showing the name and universe (agents, Undercover) or the category hint (Spyfall spy). It has no control of its own: the capsule bar toggles it (`aria-controls="ticket-wrap memo-card"`). Hidden by default, wipes in when opened, wraps long names (`overflow-wrap:anywhere`). From 900px it is not displayed, the capsule's ticket does the job.
+
+### Asked Card
+The pending question in Spyfall: a paper card with the who-line muted above and the question in the body face, weight 800, 1.15rem, line-height 1.4 (`text-wrap:pretty`, wraps anywhere). Never the display face: free player text is not a name or a title.
+
+### Host-offline Banner
+A shell-tone strip with a bright-seam border (12px radius) at the top of the game column, under the phase stepper and outside any zone re-rendered by `setHtml`. It reads "L'host (Ana) est hors ligne." (or "a quitté la partie"); after 45 seconds it adds a small "Devenir l'host" button in the same place. A toast announces each host change.
 
 ### Inline Confirmation
 Destructive or irreversible actions (leave, back to lobby, kick, skip a turn, the guess verdict) open a `.confirm` box in place of the button: a machine-tone well with a bright-seam border, one sentence saying what happens, a yellow confirm button and a ghost cancel. The box freezes re-rendering of its zone until it closes.
 
 ### Order Chips
-The turn order is a wrap-friendly list of pills; each carries its own number in a ring (mark border; yellow once done, paper ink when current; dashed for a player who left), so no arrow can be orphaned at a line end on 375px.
+The turn order is a wrap-friendly list of pills, labelled "Ordre de jeu et tours joués" with a count "(tours joués : n/total)" computed on the players still present (a skipped turn counts as played); only players who are present, or were in the round, are listed; your own pill reads "(toi)" and the host's reads "host" (text tags in the Presence Tag style); each carries its own number in a ring (mark border; yellow once done, paper ink when current; dashed for a player who left), so no arrow can be orphaned at a line end on 375px.
 
 ### Host Tools
-A collapsed "Outils de l'host" disclosure on every phase: skip the current turn (explains that it uses up that player's question or word), answer for the asked player, kick a player, back to the lobby. Each action asks for confirmation. "Retour au salon" and "Quitter la partie" are kept apart.
+A collapsed "Outils de l'host" disclosure on every phase: skip the current turn (explains that it uses up that player's question or word), answer for the asked player, kick a player, back to the lobby. Each action asks for confirmation (except the lobby shortcut at the result, where the round is over). When the host is offline, a host-offline banner (below) shows above the phase panels; the "Joueurs" list keeps everyone, including players who left. "Retour au salon" and "Quitter la partie" are kept apart.
 
 ### Presence Tag
-A small muted text tag after a name: "hors ligne" or "parti" (struck-through name). Always text, never color alone.
+A small muted text tag after a name: "hors ligne", "parti" (struck-through name), "host" or "(toi)". Always text, never color alone.
 
 ### Scoreboard
-A compact table (caption hidden for screen readers; columns: player, parties, victoires, espion) with the round history list below it ("Manche n · mode · carte ou paire · espion · gagnant"). Shown in the result next to the verdict and in the lobby after a game. Numbers are tabular and right-aligned.
+A compact table (named by its visible heading through `aria-labelledby`, no caption; columns: player, parties, victoires, espion) followed by a `.hint` legend line ("Victoires : manches gagnées par le joueur, comme agent ou comme espion."), then the round history list ("Manche n · mode · carte ou paire · espion · gagnant"). Shown in the result next to the verdict and in the lobby after a game. Numbers are tabular and right-aligned.
 
 ### Result Reveal
 On entering the result phase the page scrolls to and focuses the verdict. The mini capsule closes to silver then reopens over 350ms to show the true answer (Spyfall) or both characters (Undercover); the headline pops. Score and "Manche suivante" sit right under the verdict, and the log folds into a collapsible below. Reduced motion shows the final state with no animation.

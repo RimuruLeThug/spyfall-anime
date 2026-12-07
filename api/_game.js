@@ -9,7 +9,7 @@ const QUESTIONS = 2; // questions par joueur avant le vote
 const LETTERS = "ABCDEFGHJKLMNPRSTUVWXYZ";
 
 class GameError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
+  constructor(status, message, reason) { super(message); this.status = status; if (reason) this.reason = reason; }
 }
 
 function randomCode() {
@@ -59,9 +59,9 @@ function newRoom(code, name, mask, weights, mode, off) {
 
 function findPlayer(room, id, secret) {
   const p = room.players.find((x) => x.id === id);
-  if (!p || p.secret !== secret) throw new GameError(403, "Tu ne fais pas partie de ce salon.");
-  if (p.gone === "left") throw new GameError(403, LEFT_MSG);
-  if (p.gone === "kicked") throw new GameError(403, KICKED_MSG);
+  if (!p || p.secret !== secret) throw new GameError(403, "Tu ne fais pas partie de ce salon.", "not-member");
+  if (p.gone === "left") throw new GameError(403, LEFT_MSG, "left");
+  if (p.gone === "kicked") throw new GameError(403, KICKED_MSG, "kicked");
   return p;
 }
 
@@ -74,7 +74,7 @@ function isOffline(p, now, ms) { return p.seen == null || now - p.seen >= ms; }
 
 // Un joueur qui revient (même pseudo, ou même identifiants) reprend sa place.
 function comeBack(room, player, now) {
-  if (player.gone === "kicked") throw new GameError(403, KICKED_MSG);
+  if (player.gone === "kicked") throw new GameError(403, KICKED_MSG, "kicked");
   if (player.gone) delete player.gone;
   player.seen = now;
   if (room.status === "playing") settle(room);
@@ -87,7 +87,7 @@ function join(room, name, now) {
   const same = room.players.find((p) => p.name.toLowerCase() === clean.toLowerCase());
   if (room.status === "lobby") {
     if (same) {
-      if (!isOffline(same, now, OFFLINE_MS)) throw new GameError(409, "Ce pseudo est déjà pris dans ce salon.");
+      if (!isOffline(same, now, OFFLINE_MS)) throw new GameError(409, "Ce pseudo est déjà pris dans ce salon.", "name-busy");
       same.secret = token(16);
       same.seen = now;
       return same;
@@ -95,8 +95,8 @@ function join(room, name, now) {
     if (room.players.length >= MAX_PLAYERS) throw new GameError(409, "Le salon est plein (5 joueurs maximum).");
   } else {
     if (!same) throw new GameError(409, "La partie a déjà commencé. Si tu y étais, reprends exactement le même pseudo.");
-    if (same.gone === "kicked") throw new GameError(403, KICKED_MSG);
-    if (!same.gone && !isOffline(same, now, OFFLINE_MS)) throw new GameError(409, "Ce pseudo est déjà en jeu dans ce salon. Si c'est toi dans un autre onglet, ferme-le et réessaie dans quelques secondes.");
+    if (same.gone === "kicked") throw new GameError(403, KICKED_MSG, "kicked");
+    if (!same.gone && !isOffline(same, now, OFFLINE_MS)) throw new GameError(409, "Ce pseudo est déjà en jeu dans ce salon. Si c'est toi dans un autre onglet, ferme-le et réessaie dans quelques secondes.", "name-busy");
     same.secret = token(16);
     return comeBack(room, same, now);
   }
@@ -597,6 +597,7 @@ function view(room, viewer, now) {
 
   const uc = modeOf(room) === "undercover";
   const d = roundDeal(room);
+  pub.roundIds = (d.ids && d.ids.length) ? d.ids.slice() : room.players.map((p) => p.id);
   pub.first = d.first;
   pub.turn = room.turn || d.first;
   pub.lastAsker = room.lastAsker || null;

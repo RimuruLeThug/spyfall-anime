@@ -40,7 +40,7 @@
 @font-face{font-family:"Mochiy Pop One";src:url("/fonts/mochiy-pop-one-400.woff") format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"M PLUS Rounded 1c";src:url("/fonts/m-plus-rounded-1c-500.woff") format("woff");font-weight:400 500;font-display:swap}
 @font-face{font-family:"M PLUS Rounded 1c";src:url("/fonts/m-plus-rounded-1c-800.woff") format("woff");font-weight:800 900;font-display:swap}
-:root{--machine:#1a1a1c;--shell:#242426;--seam:#3a3a3d;--ink:#f5f3ee;--muted:#adadb2;--paper-ink:#1b1b1d;--lieu:#4fb3ff;--objet:#ffd23f;--groupe:#ff6159;--perso:#5fd8a4;--champion:#b893ff;--people:#ff9f43;--display:"Mochiy Pop One","M PLUS Rounded 1c",system-ui,sans-serif;--body:"M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:14px;color-scheme:dark}
+:root{--machine:#1a1a1c;--shell:#242426;--seam:#3a3a3d;--seam-hi:#4a4a4e;--ink:#f5f3ee;--muted:#adadb2;--paper-ink:#1b1b1d;--lieu:#4fb3ff;--objet:#ffd23f;--groupe:#ff6159;--perso:#5fd8a4;--champion:#b893ff;--people:#ff9f43;--display:"Mochiy Pop One","M PLUS Rounded 1c",system-ui,sans-serif;--body:"M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:14px;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--machine);color:var(--ink);font:500 16px/1.6 var(--body)}
@@ -60,6 +60,7 @@ strong{font-weight:800;color:var(--ink)}
 .btn.ghost{align-self:flex-start;background:transparent;color:var(--ink);border:1px solid var(--seam)}
 .btn.ghost:hover{border-color:var(--muted);background:#2c2c2f}
 .btn.small{padding:8px 12px;font-size:.875rem;border-radius:10px}
+main a:not(.btn){color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 main{max-width:760px;margin:0 auto;padding:32px 20px 48px;display:flex;flex-direction:column;gap:20px}
 .lead{color:var(--muted);font-size:1.05rem;max-width:62ch}
 .panel{background:var(--shell);border:1px solid var(--seam);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px}
@@ -69,6 +70,10 @@ main{max-width:760px;margin:0 auto;padding:32px 20px 48px;display:flex;flex-dire
 .cats{list-style:none;padding:0!important;display:flex;flex-direction:row!important;flex-wrap:wrap;gap:8px!important}
 .cats li{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--machine);border:1px solid var(--seam);color:var(--ink)!important;font-weight:800;font-size:.9rem}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+main .toc a{text-decoration:none}
+.toc a:hover{border-color:var(--seam-hi)}
+main section[id]{scroll-margin-top:76px}
 .end{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.85rem}
 footer a{color:var(--ink)}
@@ -89,7 +94,17 @@ footer a{color:var(--ink)}
   <h1>Les règles du Spyfall Anime</h1>
   <p class="lead">Tout le monde reçoit la même capsule, sauf l'espion qui tombe sur une capsule vide. Les agents doivent le démasquer sans lui donner la réponse. L'espion, lui, doit se fondre dans la masse et deviner ce qu'il y a dans la capsule. Il y a deux modes : le <strong>Spyfall</strong>, détaillé ci-dessous, et l'<strong>Undercover</strong>, où chacun donne un mot au lieu de poser des questions (<a href="#undercover">voir ses règles</a>).</p>
 
-  <section class="panel">
+  <nav class="toc" aria-label="Sommaire"><ul>
+    <li><a class="tag" href="#avant">Avant de jouer</a></li>
+    <li><a class="tag" href="#capsule">La capsule</a></li>
+    <li><a class="tag" href="#discussion">Deux questions chacun</a></li>
+    <li><a class="tag" href="#vote">Qui est l'espion ?</a></li>
+    <li><a class="tag" href="#resultat">Qui gagne ?</a></li>
+    <li><a class="tag" href="#partir">Partir et revenir</a></li>
+    <li><a class="tag" href="#undercover">Mode Undercover</a></li>
+  </ul></nav>
+
+  <section class="panel" id="avant">
     <h2>Avant de jouer</h2>
     <ul>
       <li>De <strong>3 à 5 joueurs</strong>, chacun sur son téléphone ou son PC. On parle en vocal, sur Discord par exemple. Personne ne partage son écran, sinon l'espion verrait la réponse.</li>
@@ -100,7 +115,7 @@ footer a{color:var(--ink)}
     </ul>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="capsule">
     <h2>La capsule</h2>
     <p>Chaque manche, une capsule est tirée au hasard. Elle contient une de ces catégories :</p>
     <ul class="cats">
@@ -115,7 +130,7 @@ footer a{color:var(--ink)}
     <p>Dans un même salon, une capsule ne retombe pas tant que les autres cartes de sa famille ne sont pas toutes sorties. L'espion change à chaque manche.</p>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="discussion">
     <span class="tag">1 · Discussion</span>
     <h2>Deux questions chacun</h2>
     <ul>
@@ -128,7 +143,7 @@ footer a{color:var(--ink)}
     <p>L'astuce : pose des questions qui prouvent que tu connais la capsule, sans être assez précis pour que l'espion la devine. Trop vague, on te soupçonne. Trop précis, tu aides l'espion.</p>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="vote">
     <span class="tag">2 · Vote</span>
     <h2>Qui est l'espion ?</h2>
     <ul>
@@ -139,7 +154,7 @@ footer a{color:var(--ink)}
     </ul>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="resultat">
     <span class="tag">3 · Résultat</span>
     <h2>Qui gagne ?</h2>
     <ul>
@@ -151,13 +166,14 @@ footer a{color:var(--ink)}
     <p>Les scores et l'historique des manches (qui était l'espion, qui a gagné, victoires par joueur) sont gardés tant que le salon existe, c'est-à-dire jusqu'à son expiration. Un retour au salon ne les efface pas. L'host lance la manche suivante, avec une nouvelle capsule et un nouvel espion.</p>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="partir">
     <h2>Partir, revenir, retirer un joueur</h2>
     <ul>
       <li>Si tu quittes la page ou la partie en pleine manche, ta place t'attend (au salon, elle est libérée) : reviens avec <strong>le même code et le même pseudo</strong> et tu reprends où tu en étais.</li>
       <li>Les joueurs sont marqués « hors ligne » quand leur page ne répond plus depuis quelques secondes.</li>
       <li>L'host peut retirer un joueur du salon ou de la partie, avec une confirmation. Un joueur retiré en pleine manche ne peut revenir qu'après le retour au salon.</li>
       <li>La manche est <strong>annulée</strong>, sans point pour personne, si l'espion part ou est retiré, ou s'il reste moins de 3 joueurs. Dans les autres cas, le tour et le vote continuent sans le joueur parti.</li>
+      <li>S'il reste moins de 3 joueurs à la fin d'une manche, l'host ramène tout le monde au salon.</li>
       <li>Un petit bouton de son (activé par défaut) te prévient, en haut de la page, quand c'est à toi de jouer.</li>
     </ul>
   </section>
@@ -167,7 +183,7 @@ footer a{color:var(--ink)}
     <ul>
       <li>De <strong>3 à 5 joueurs</strong>, même déroulé que le Spyfall : salon, code de 4 lettres, l'host lance la manche.</li>
       <li>Tout le monde reçoit le <strong>même personnage</strong>, sauf un joueur qui en reçoit un <strong>très proche</strong>. Celui-là ne sait pas qu'il est l'espion : ça peut être toi.</li>
-      <li>La discussion se fait en <strong>2 tours d'un mot chacun</strong>, toujours dans le même ordre. À ton tour, tu tapes <strong>un seul mot</strong> dans la page : pas d'espace, 30 caractères maximum, le trait d'union et l'apostrophe sont permis (Super-Saiyan, l'épée). Tu ne peux pas redonner un mot déjà dit dans la manche, ni écrire le nom de ton propre personnage (ou un morceau de son nom). Les mots s'affichent pour tout le monde. L'host peut passer un tour bloqué.</li>
+      <li>La discussion se fait en <strong>2 tours d'un mot chacun</strong>, toujours dans le même ordre. À ton tour, tu tapes <strong>un seul mot</strong> dans la page : pas d'espace, 30 caractères maximum, au moins une lettre ; les chiffres, le trait d'union et l'apostrophe sont permis (Super-Saiyan, l'épée, C-17). Tu ne peux pas redonner un mot déjà dit dans la manche, même au pluriel ou avec « l' » devant, ni écrire le nom de ton propre personnage (ou un morceau de son nom, même à une ou deux lettres près). Les mots s'affichent pour tout le monde. L'host peut passer un tour bloqué.</li>
       <li>Le vote s'ouvre tout seul quand tout le monde a donné ses 2 mots. Il suit la même règle que le Spyfall : le plus de voix est accusé, une égalité en tête ne fait accuser personne et sauve l'espion.</li>
       <li>Si l'accusé est l'espion, <strong>les agents gagnent</strong>. Sinon, <strong>l'espion gagne</strong>. Il n'y a pas de dernière chance.</li>
       <li>À la fin, la page révèle les deux personnages, celui des agents et celui de l'espion.</li>

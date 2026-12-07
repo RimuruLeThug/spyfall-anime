@@ -171,14 +171,30 @@ function wordProblem(word,givenWords,ownName){
   if(!w)return 'Écris ton mot.';
   if(w.length>30)return '30 caractères maximum.';
   if(/\s/.test(w))return "Un seul mot, sans espace. Les tirets et les apostrophes passent (Super-Saiyan, l'épée).";
-  if(!/^[\p{L}\p{N}][\p{L}\p{N}'’-]*$/u.test(w))return "Un mot, c'est des lettres : seuls le tiret et l'apostrophe sont acceptés en plus.";
-  var n=normWord(w);
-  if(n&&(givenWords||[]).some(function(g){var x=normWord(g);return x&&x===n;}))return 'Ce mot a déjà été donné dans cette manche. Trouves-en un autre.';
+  if(!/^[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*$/u.test(w)||!/\p{L}/u.test(w))return "Un mot contient au moins une lettre. Chiffres, tiret et apostrophe sont acceptés en plus.";
+  // Forme simplifiée : sans élision initiale (l', d', qu'), sans accents ni signes, sans s ou x final après 3 lettres.
+  function simple(s){
+    var t=String(s==null?'':s).replace(/^[\p{L}]{1,2}['’](?=.)/u,''),n=normWord(t);
+    if(!n)n=normWord(s);
+    return n.length>3&&/[sx]$/.test(n)?n.slice(0,-1):n;
+  }
+  function near(a,b){
+    if(!a||!b)return false;
+    if(a===b)return true;
+    var s=a.length<b.length?a:b,l=s===a?b:a;
+    return s.length>=4&&l.length-s.length<=2&&l.indexOf(s)===0;
+  }
+  var n=normWord(w),sw=simple(w);
+  if(sw&&(givenWords||[]).some(function(g){return g&&simple(g)===sw;}))return 'Ce mot a déjà été donné dans cette manche. Trouves-en un autre.';
   if(ownName){
-    var names=[normWord(ownName)];
-    String(ownName).split(/[\s.\-'’]+/).forEach(function(t){if(t.length>=3)names.push(normWord(t));});
-    var parts=[n].concat(w.split(/[-'’]+/).map(normWord));
-    if(parts.some(function(p){return p&&names.indexOf(p)>=0;}))return 'Tu ne peux pas donner le nom de ton personnage. Trouve un mot qui y fait penser.';
+    var full=normWord(ownName),toks=[];
+    String(ownName).split(/[\s.\-'’]+/).forEach(function(t){var x=normWord(t);if(x.length>=3)toks.push(x);});
+    var parts=[n,sw].concat(w.split(/[-'’]+/).map(normWord));
+    if(parts.some(function(p){
+      if(!p)return false;
+      if(p===full||toks.indexOf(p)>=0)return true;
+      return toks.some(function(t){return t.length>=4&&near(p,t);})||(full.length>=4&&near(p,full));
+    }))return 'Tu ne peux pas donner le nom de ton personnage. Trouve un mot qui y fait penser.';
   }
   return null;
 }

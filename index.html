@@ -203,10 +203,12 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 @media (min-width:900px){
   .machine .capsule{--cs:260px}
   #game[data-phase="talk"] .machine .capsule,#game[data-phase="vote"] .machine .capsule{--cs:190px}
+  .machine .memo-paper{display:none}
 }
 /* Sous 900px la machine devient une barre fine : l'action reste au-dessus de la ligne de flottaison. */
 @media (max-width:899.98px){
-  .machine{flex-direction:row;align-items:center;padding:6px 14px}
+  .machine{flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 14px}
+  .machine .memo-paper{flex:1 0 100%;margin:8px 0 6px}
   .machine .capsule{--cs:58px;height:calc(var(--cs)*1.12);margin-top:calc(var(--cs)*-.2)}
   .machine .capsule-btn{flex-direction:row;gap:14px;align-items:center;text-align:left}
   .machine .ticket-wrap{display:none}
@@ -231,9 +233,6 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 .phase.done{color:var(--ink)}
 .phase.on{background:var(--objet);color:var(--paper-ink)}
 .first{font-weight:800}
-.memo{display:flex;flex-direction:column;gap:8px;background:var(--shell);border:1px solid var(--seam);border-radius:12px;padding:8px 8px 8px 14px}
-.memo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.memo-t{font-weight:700;font-size:.9rem;color:var(--muted)}
 .memo-paper{background:var(--paper);color:var(--paper-ink);border-radius:10px;padding:10px 14px;font-weight:800;overflow-wrap:anywhere;min-width:0}
 .memo-paper b{font-weight:800}
 .memo-paper .dim{color:var(--paper-muted);font-weight:500}
@@ -265,6 +264,9 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 .score{display:flex;gap:8px;flex-wrap:wrap;font-size:.875rem;font-weight:700;color:var(--muted)}
 .score span{border:1px solid var(--seam);border-radius:999px;padding:4px 12px}
 .score b{color:var(--ink);font-variant-numeric:tabular-nums}
+.score{align-items:center}
+.score .score-l{border:0;padding:4px 0}
+.verdict .capsule.silver .half.top{box-shadow:inset 0 0 0 calc(var(--cs)*.03) var(--paper-muted)}
 
 /* Molette : manche suivante */
 .dial{display:inline-flex;align-items:center;gap:12px;background:var(--objet);color:var(--paper-ink);border:0;border-radius:999px;padding:8px 20px 8px 8px;font:800 1rem var(--body);cursor:pointer;align-self:flex-start}
@@ -323,12 +325,18 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 }
 @media (max-width:520px){
   main{padding:20px 14px 56px}
+  .vote-grid{grid-template-columns:minmax(0,1fr)}
   .top-in{padding:10px 14px}
   .brand{font-size:1.05rem}
   .brand svg{width:24px;height:24px}
   .status{gap:4px;font-size:.8rem}
   .status>span{padding:3px 8px}
   #s-name{display:inline-block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+  .top.in-room .brand-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .top.in-room .top-in{flex-wrap:nowrap}
+  .top.in-room .top-r,.top.in-room .status{flex-wrap:nowrap;min-width:0}
+  .top.in-room #s-name{max-width:8ch}
+  .top.in-room .snd{width:36px;height:36px}
   .panel,.showcase{padding:18px}
 }
 
@@ -364,6 +372,9 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 .ballots b{color:var(--ink);font-weight:800}
 .ballots .accused{color:var(--objet)}
 .wait{color:var(--muted);font-weight:700}
+.host-off{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--shell);border:1px solid var(--seam-hi);border-radius:12px;padding:10px 14px}
+.host-off[hidden]{display:none}
+.host-off .wait{margin:0}
 .qa{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .qa li,.qa-who,.qa-q,.qa-a{min-width:0}
 .qa li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--seam);border-radius:12px;padding:10px 12px;background:var(--machine)}
@@ -373,7 +384,6 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 .qa-a{color:var(--muted)}
 .qa-empty{color:var(--muted);font-size:.9rem}
 table.words{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--machine);border:1px solid var(--seam);border-radius:12px;overflow:hidden;font-size:.9rem}
-table.words caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 table.words th,table.words td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--seam);border-left:1px solid var(--seam)}
 table.words thead th{border-top:0;color:var(--muted);font-size:.8rem;font-weight:800}
 table.words tr>:first-child{border-left:0}
@@ -398,7 +408,7 @@ table.words td.now{color:var(--paper-ink);background:var(--objet)}
 .asked-card{display:flex;flex-direction:column;gap:6px;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:16px 18px}
 .asked-card .qa-who{color:var(--paper-muted)}
 .asked-card .qa-who b{color:var(--paper-ink)}
-.pend-q{font-family:var(--display);font-size:1.35rem;line-height:1.3;text-wrap:balance}
+.pend-q{font:800 1.15rem/1.4 var(--body);text-wrap:pretty}
 .btn.choice.yes{border-color:var(--objet)}
 details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
@@ -410,10 +420,12 @@ details summary::-webkit-details-marker{display:none}
 .confirm p{font-weight:700;overflow-wrap:anywhere}
 li.confirm{list-style:none}
 .pres{margin-left:6px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.voted-list li.now .pres,table.words td.now .pres{color:inherit}
 .rn{overflow-wrap:anywhere}
 .rn.gone{text-decoration:line-through}
 .dot.hollow,.voted-list li .dot.hollow,.voted-list li.done .dot.hollow{background:transparent;border:2px solid var(--muted)}
 .voted-list li.gone{color:var(--muted);border-style:dashed}
+.voted-list li.tie{border:2px solid var(--seam-hi);padding:2px 9px;color:var(--ink)}
 .ballots li.gone{color:var(--muted)}
 .field-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .field-foot .hint{font-size:.8rem;min-height:1.2em}
@@ -434,7 +446,7 @@ li.confirm{list-style:none}
 .vote-me{font-weight:700}
 .vote-me b{font-weight:800}
 .err{overflow-wrap:anywhere}
-.qa-q,.pend-q,.qa-who,.asked-card,.vote,.seat b,.ticket-name,.verdict,.voted-list li,.ballots,.toast,.status b,.tag,.memo-t,.memo-paper,.verdict-big,.log-sum span{overflow-wrap:anywhere}
+.qa-q,.pend-q,.qa-who,.asked-card,.vote,.seat b,.ticket-name,.verdict,.voted-list li,.ballots,.toast,.status b,.tag,.memo-paper,.verdict-big,.log-sum span{overflow-wrap:anywhere}
 .seat b,.seat .rn,.tag{min-width:0}
 .panel>*,.col>*{min-width:0}
 
@@ -446,7 +458,7 @@ details.log .chev{flex:none;transition:transform .2s var(--ease)}
 details.log[open] .chev{transform:rotate(90deg)}
 details.log>div{padding:0 12px 12px}
 #board:empty{display:none}
-.next-row{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+#g-actions:not(:has(>:not([hidden]))){display:none}
 /* Accueil par mode, onglets, sélection des thèmes, réglages du salon, scores, son */
 .top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .snd{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--machine);border:1px solid var(--seam);color:var(--ink);cursor:pointer;padding:0}
@@ -464,7 +476,6 @@ details.log>div{padding:0 12px 12px}
 #h-other .hint{margin-top:2px}
 @media (min-width:900px){.col.side-sticky.sel-on{top:calc(var(--top-h,60px) + 14px);max-height:calc(100vh - var(--top-h,60px) - 28px);overflow:auto;scrollbar-width:thin}}
 @media (max-width:520px){.sel-grids .anime-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.sel-strip .btn{white-space:nowrap}}
-table.board caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sel-panel{gap:14px}
 .sel-strip{position:sticky;top:var(--top-h,58px);z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--shell);border:1px solid var(--seam);border-radius:12px;padding:8px 8px 8px 14px;grid-column:1/-1}
 .sel-strip .count-line{font-weight:700;font-size:.9rem;overflow-wrap:anywhere;min-width:0}
@@ -488,6 +499,8 @@ table.board caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:
 .sum{display:flex;flex-direction:column;gap:10px}
 .sum p{font-size:.9rem}
 .sum .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+@media (max-width:899.98px){#lobby>.col{display:contents}#l-p-code{order:1}#l-p-players{order:2}#l-p-sum{order:3}#l-board{order:4}#l-settings{order:5}}
+#l-board:empty{display:none}
 .sum .chips li{border:1px solid var(--seam);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;overflow-wrap:anywhere}
 .board-t{font-weight:800;font-size:1rem}
 table.board{width:100%;border-collapse:separate;border-spacing:0;background:var(--machine);border:1px solid var(--seam);border-radius:12px;overflow:hidden;font-size:.9rem}
@@ -508,7 +521,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   <div class="top-in">
     <a class="brand" href="/" id="brand">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32a25 25 0 0 1 50 0z" fill="#5c5233" stroke="#ffe48a" stroke-width="2"/><path d="M6 32h52a26 26 0 0 1-52 0z" fill="#ffd23f"/><rect x="3" y="29" width="58" height="6" rx="3" fill="#e0b52f"/></svg>
-      Spyfall Anime
+      <span class="brand-t">Spyfall Anime</span>
     </a>
     <div class="top-r">
       <div class="status" id="status" hidden>
@@ -527,8 +540,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     <div class="sel-strip" id="sel-strip" hidden><span class="count-line" id="strip-count" aria-live="polite"></span><button class="btn small" type="button" id="strip-back">Retour à la création</button></div>
     <div class="col" id="home-left">
       <div class="panel" id="rejoin" hidden>
-        <p class="hint">Tu as quitté une partie en cours.</p>
-        <button class="btn" type="button" id="rejoin-go">Revenir dans le salon</button>
+        <p class="hint" id="rejoin-t" role="status"></p>
+        <div class="row"><button class="btn" type="button" id="rejoin-go">Revenir dans le salon</button><button class="btn small ghost" type="button" id="rejoin-close">Fermer</button></div>
         <p class="err" id="rejoin-err" role="alert"></p>
       </div>
       <div class="tabs" role="tablist" aria-label="Préparer la partie">
@@ -589,6 +602,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
             <div class="sel-count">
               <h2>Thèmes de la partie</h2>
               <p class="sel-n"><span class="count" id="a-count">0</span> <span id="a-count-t">capsules en jeu</span></p>
+              <p class="err" id="a-empty" aria-live="polite"></p>
             </div>
             <div class="bulk">
               <button class="btn small ghost" type="button" id="a-anime">Que les animés</button>
@@ -632,9 +646,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
             <div class="sel-count">
               <h2>Univers de la partie</h2>
               <p class="sel-n"><span class="count" id="u-count">0</span><span id="u-count-t"> paires en jeu</span> · <span id="u-univ-n"></span></p>
+              <p class="err" id="u-empty" aria-live="polite"></p>
             </div>
             <div class="anime-grid one" id="u-grid-cross"></div>
             <div class="bulk">
+              <button class="btn small ghost" type="button" id="u-anime">Que les animés</button>
+              <button class="btn small ghost" type="button" id="u-games">Que les jeux vidéo</button>
               <button class="btn small ghost" type="button" id="u-all">Tout</button>
               <button class="btn small ghost" type="button" id="u-none">Rien</button>
             </div>
@@ -699,19 +716,25 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   <!-- SALON D'ATTENTE -->
   <section id="lobby" class="grid" hidden>
     <div class="col">
-      <div class="panel">
-        <h2>Salon d'attente</h2>
+      <div class="panel" id="l-p-code">
+        <h2 id="l-h" tabindex="-1">Salon d'attente</h2>
         <div class="lobby-code">
           <span class="code" id="l-code">----</span>
           <button class="btn small ghost" id="l-copy">Copier le code</button>
         </div>
         <p class="hint">Envoie ce code à tes potes : ils vont dans « Rejoindre », entrent le code et leur pseudo.</p>
-        <div class="sum" id="l-sum" aria-live="polite"></div>
+      </div>
+      <div class="panel" id="l-p-sum">
+        <div class="sum" id="l-sum">
+          <p id="l-sum-t" aria-live="polite"></p>
+          <details class="log" id="l-sum-d"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span id="l-sum-l"></span></summary><div><ul class="chips" id="l-sum-chips"></ul></div></details>
+          <p class="hint" id="l-sum-w" hidden></p>
+        </div>
       </div>
       <div id="l-board"></div>
     </div>
     <div class="col">
-      <div class="panel">
+      <div class="panel" id="l-p-players">
         <div class="between">
           <h2 id="l-title">Joueurs</h2>
           <span class="net" id="l-net"></span>
@@ -742,11 +765,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   <section id="game" class="grid" hidden>
     <div class="col side-sticky">
       <div class="machine" id="machine">
-        <button class="capsule-btn" id="cap-btn" aria-expanded="false" aria-controls="ticket-wrap">
+        <button class="capsule-btn" id="cap-btn" aria-expanded="false" aria-controls="ticket-wrap memo-card">
           <span class="capsule silver" id="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span><span class="q">?</span></span>
           <span class="cap-label" id="cap-label">Tourne pour ouvrir</span>
         </button>
         <div class="ticket-wrap" id="ticket-wrap"><div><div class="ticket" id="ticket" aria-live="polite"></div></div></div>
+        <div class="memo-paper" id="memo-card" hidden></div>
       </div>
     </div>
 
@@ -756,14 +780,10 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         <span class="phase" id="ph-2">Vote</span>
         <span class="phase" id="ph-3">Résultat</span>
       </div>
-
-      <div class="memo" id="memo" hidden>
-        <div class="memo-bar"><span class="memo-t" id="memo-t">Ta carte est cachée</span><button class="btn small ghost" type="button" id="memo-btn" aria-expanded="false" aria-controls="memo-card">Afficher</button></div>
-        <div class="memo-paper" id="memo-card" hidden></div>
-      </div>
+      <div class="host-off" id="g-host-off" hidden><p class="wait" id="g-host-off-t" role="status"></p><button class="btn small" id="g-take-host" type="button" hidden>Devenir l'host</button></div>
 
       <div class="panel" id="p-talk">
-        <h2>Discussion en vocal</h2>
+        <h2 tabindex="-1">Discussion en vocal</h2>
         <p class="first" id="t-who">—</p>
 
         <form class="col" id="t-ask" style="gap:12px" hidden>
@@ -793,13 +813,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         </div>
 
 
-        <ol class="voted-list order" id="t-count" aria-label="Ordre de jeu et questions posées"></ol>
+        <ol class="voted-list order" id="t-count" aria-label="Ordre de jeu et tours joués"></ol>
         <p class="hint" id="t-rule"></p>
         <ol class="qa" id="t-log" aria-label="Questions et réponses de la manche"></ol>
       </div>
 
       <div class="panel" id="p-words" hidden>
-        <h2>Un mot chacun</h2>
+        <h2 tabindex="-1">Un mot chacun</h2>
         <p class="first" id="w-who">—</p>
 
         <form class="col" id="w-form" style="gap:12px" hidden>
@@ -807,20 +827,20 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
           <div class="field">
             <label for="w-word">Ton mot</label>
             <input id="w-word" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Un seul mot" aria-describedby="w-hint">
-            <p class="hint" id="w-hint">Un seul mot, 30 caractères max. Tirets et apostrophes acceptés.</p>
+            <p class="hint" id="w-hint">Un seul mot, 30 caractères max, avec au moins une lettre. Chiffres, tiret et apostrophe acceptés.</p>
           </div>
           <p class="err" id="w-err" role="alert"></p>
           <button class="btn" type="submit" id="w-go">Donner mon mot</button>
         </form>
 
 
-        <ol class="voted-list order" id="w-count" aria-label="Ordre de jeu et mots donnés"></ol>
+        <ol class="voted-list order" id="w-count" aria-label="Ordre de jeu et tours joués"></ol>
         <p class="hint" id="w-rule"></p>
         <div id="w-log"></div>
       </div>
 
       <div class="panel" id="p-vote" hidden>
-        <h2>Qui est l'espion ?</h2>
+        <h2 tabindex="-1">Qui est l'espion ?</h2>
         <p class="hint" id="v-hint"></p>
         <div class="vote-grid" id="vote-grid"></div>
         <p class="vote-me" id="v-mine" aria-live="polite"></p>
@@ -832,10 +852,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       <div class="panel" id="p-result" hidden>
         <div id="result" class="col" style="gap:14px"></div>
         <div class="score" id="score"></div>
-        <div class="next-row">
-          <button class="dial" id="g-next" hidden><span class="knob" aria-hidden="true"></span>Manche suivante</button>
-          <p class="wait" id="g-wait" hidden>L'host lance la manche suivante.</p>
+        <div class="row" id="g-actions">
+          <button class="dial" id="g-next" type="button" aria-describedby="g-few" hidden><span class="knob" aria-hidden="true"></span>Manche suivante</button>
+          <button class="btn ghost" id="g-lobby" type="button" hidden>Retour au salon</button>
         </div>
+        <p class="hint" id="g-few" hidden></p>
+        <p class="wait" id="g-wait" hidden></p>
         <ul class="voted-list" id="tally" aria-label="Nombre de voix"></ul>
         <ul class="ballots" id="ballots" aria-label="Les votes"></ul>
         <div id="board"></div>
@@ -851,7 +873,6 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         <p class="err" id="ht-err" role="alert"></p>
       </details>
 
-      <button class="btn small ghost" id="g-take-host" type="button" style="align-self:flex-start" hidden>L'host est hors ligne : devenir l'host</button>
       <p class="err" id="g-err" role="alert"></p>
       <div class="bottom-row">
         <button class="btn small ghost" id="g-quit" type="button">Quitter la partie</button>
@@ -874,7 +895,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
   var session=read("spyfall-session");   // {code,id,secret}
-  var state=null, busy=false, timer=null, openRound=null, hostOffSince=null, lastName=read("spyfall-name")||"";
+  var shownScreen="home", state=null, busy=false, timer=null, openRound=null, cardKey=null, hostOffSince=null, lastName=read("spyfall-name")||"";
   var selMask=read("spyfall-anime-mask");
   if(!(selMask>=1&&selMask<=FULL))selMask=C.DEFAULT_MASK;
   // Ancienne sélection « tous les animés » (avant JoJo et L'Attaque des Titans) : on y ajoute les nouveaux.
@@ -886,7 +907,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function bindName(input,hint,count){
     function upd(){
       var v=input.value;count.textContent=v.length+"/20";
-      hint.textContent=/[<>\u0000-\u001f\u007f]/.test(v)?"Les chevrons < et > seront retirés de ton pseudo.":"";
+      var clean=v.replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim().slice(0,20);
+      hint.textContent=/[<>\u0000-\u001f\u007f]/.test(v)?(clean?"Les chevrons < et > seront retirés. Ton pseudo sera : "+clean:"Les chevrons < et > seront retirés : il ne reste rien, choisis un autre pseudo."):"";
     }
     input.addEventListener("input",upd);upd();
   }
@@ -902,14 +924,14 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function api(method,body,query){
     var url="/api/room"+(query?"?"+query:"");
     return fetch(url,{method:method,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,cache:"no-store"})
-      .then(function(r){return r.json().catch(function(){return{error:"Réponse illisible du serveur."};}).then(function(d){if(!r.ok){var e=new Error(d.error||"Erreur réseau.");e.status=r.status;throw e;}return d;});});
+      .then(function(r){return r.json().catch(function(){return{error:"Réponse illisible du serveur."};}).then(function(d){if(!r.ok){var e=new Error(d.error||"Erreur réseau.");e.status=r.status;e.reason=d.reason;throw e;}return d;});});
   }
   // Action de jeu. Avec errEl, l'erreur s'affiche sur place (et s'efface au succès) ; sans, en toast.
-  function act(action,extra,errEl){
+  function act(action,extra,errEl,opt){
     if(!session)return Promise.reject(new Error("Pas de salon."));
     var body={action:action,code:session.code,id:session.id,secret:session.secret};
     for(var k in extra)body[k]=extra[k];
-    return api("POST",body).then(function(d){if(errEl)errEl.textContent="";if(d.state)apply(d.state);return d;}).catch(function(e){if(errEl)errEl.textContent=e.message;else toast(e.message);throw e;});
+    return api("POST",body).then(function(d){if(errEl)errEl.textContent="";if(d.state)apply(d.state);return d;}).catch(function(e){if(errEl)errEl.textContent=e.message;else if(!(opt&&opt.silent))toast(e.message);throw e;});
   }
   // Efface l'erreur d'un formulaire dès que le joueur retape quelque chose.
   function clearErrOnInput(input,errEl){input.addEventListener("input",function(){errEl.textContent="";});}
@@ -953,6 +975,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var tag=p.gone?'<span class="pres">parti</span>':(isOff(p)?'<span class="pres">hors ligne</span>':'');
     return '<span class="rn'+(p.gone?' gone':'')+'">'+esc(p.name)+'</span>'+tag;
   }
+  function gameName(p,s,noPres){
+    var me=s.me&&p.id===s.me.id,tag="";
+    if(me)tag+='<span class="pres">(toi)</span>';
+    if(p.id===s.hostId&&!p.gone)tag+='<span class="pres">host</span>';
+    if(!noPres)tag+=p.gone?'<span class="pres">parti</span>':(isOff(p)?'<span class="pres">hors ligne</span>':'');
+    return '<span class="rn'+(p.gone?' gone':'')+'">'+esc(p.name)+'</span>'+tag;
+  }
   function dotCls(p){return "dot"+(isOff(p)||p.gone?" hollow":"");}
   function poll(){
     if(!session||busy)return;
@@ -961,7 +990,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       .then(function(d){setNet("");apply(d);tickTitle();})
       .catch(function(e){
         if(e.status===404){toast(e.message);store("spyfall-left",null);leaveLocal();}
-        else if(e.status===403){toast(e.message);leaveLocal();}
+        else if(e.status===403){
+          var why={code:session.code,name:(state&&state.me&&state.me.name)||lastName,reason:e.reason||"not-member"},old=read("spyfall-left");
+          if(why.reason==="left"&&old&&old.code===why.code){why.id=old.id;why.secret=old.secret;}
+          store("spyfall-left",why);leaveLocal();
+        }
         else setNet("Connexion perdue, nouvelle tentative…");
       })
       .then(function(){busy=false;});
@@ -975,31 +1008,46 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function screen(name){
     $("home").hidden=name!=="home";$("lobby").hidden=name!=="lobby";$("game").hidden=name!=="game";
     $("status").hidden=name==="home";
+    document.querySelector(".top").classList.toggle("in-room",name!=="home");
     layoutThemes();setTopH();
   }
   // keep : on garde de quoi revenir (code, pseudo, identifiants) pour le bouton « Revenir dans le salon ».
+  function goLobby(errEl){return act("lobby",{},errEl);}
   function leaveLocal(keep){
     if(keep===true&&session&&state&&state.me)store("spyfall-left",{code:session.code,name:state.me.name,id:session.id,secret:session.secret});
-    session=null;state=null;openRound=null;hostOffSince=null;lobbyKey=null;lastKey=undefined;setAwaiting(false);store("spyfall-session",null);stopPolling();loadPrefs();tab("create");screen("home");showRejoin();
+    session=null;state=null;openRound=null;cardKey=null;hostOffSince=null;lobbyKey=null;lastKey=undefined;setAwaiting(false);store("spyfall-session",null);stopPolling();stopJoinRetry();loadPrefs();tab("create");shownScreen="home";screen("home");showRejoin();
+    $("l-sum-d").open=false;
   }
   function showRejoin(){
-    var l=read("spyfall-left"),b=$("rejoin-go");
-    if(!l||!l.code||!l.id||session){$("rejoin").hidden=true;return;}
-    $("rejoin").hidden=false;b.textContent="Revenir dans le salon "+l.code;
+    var l=read("spyfall-left"),b=$("rejoin-go"),t=$("rejoin-t");
+    if(!l||!l.code||!l.name||session){$("rejoin").hidden=true;return;}
+    var r=l.reason||"left";
+    if(r==="kicked"){t.textContent="L'host t'a retiré de la partie "+l.code+". Tu pourras revenir quand l'host aura ramené tout le monde au salon.";b.textContent="Rejoindre "+l.code;}
+    else if(r==="not-member"){t.textContent="Tu n'es plus dans le salon "+l.code+" : l'host t'a peut-être retiré. Tu peux le rejoindre de nouveau.";b.textContent="Rejoindre "+l.code;}
+    else{t.textContent="Tu as quitté une partie en cours.";b.textContent="Revenir dans le salon "+l.code;}
+    $("rejoin").hidden=false;
   }
   $("rejoin-go").onclick=function(){
     var l=read("spyfall-left"),err=$("rejoin-err");if(!l)return;
-    err.textContent="";lock(this,true);var b=this;
-    api("POST",{action:"join",code:l.code,name:l.name,id:l.id,secret:l.secret})
+    err.textContent="";var b=this;b.disabled=true;
+    var body={action:"join",code:l.code,name:l.name};
+    if(l.id&&l.secret){body.id=l.id;body.secret=l.secret;}
+    api("POST",body)
       .then(function(d){store("spyfall-left",null);$("rejoin").hidden=true;enter(d,l.name);})
-      .catch(function(e){err.textContent=e.message;if(e.status===404||e.status===403){store("spyfall-left",null);if(e.status===404)showRejoin();}})
+      .catch(function(e){
+        err.textContent=e.message;
+        if(e.status===404){store("spyfall-left",null);$("rejoin").hidden=true;}
+        else if(e.status===403){l.reason=e.reason||l.reason;store("spyfall-left",l);showRejoin();}
+      })
       .then(function(){b.disabled=false;});
   };
+  $("rejoin-close").onclick=function(){store("spyfall-left",null);$("rejoin").hidden=true;$("rejoin-err").textContent="";var t=$("tab-"+curTab);if(t)t.focus();};
 
   // ---------- Onglets ----------
   var TABS=["create","anime","join"],curTab="create";
   // Onglets ARIA : un seul est dans l'ordre de tabulation, flèches / Début / Fin déplacent et activent.
   function tab(which,focus){
+    stopJoinRetry();
     curTab=which;
     TABS.forEach(function(t){var on=t===which,b=$("tab-"+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(t).hidden=!on;});
     $("showcase").hidden=which==="anime";$("about").hidden=which==="anime";
@@ -1067,6 +1115,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function updateCounts(){
     var cards=C.pool(selMask).length;
     $("a-count").textContent=cards;$("a-count-t").textContent=cards>1?"capsules en jeu":"capsule en jeu";
+    $("a-empty").textContent=(cards||ctxLobby())?"":"Aucune capsule en jeu : coche au moins un thème.";
     renderSummary();updateStrip();
     if(typeof renderWeights==="function")renderWeights();
   }
@@ -1078,10 +1127,10 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     return{pool:pool,us:us,nu:Object.keys(us).length,cross:off.indexOf(U.CROSSOVER)<0&&pool.some(U.isCross)};
   }
   function updateStrip(){
-    var t;
-    if(mode==="undercover"){var i=ucInfo(selOff);t=plural(i.pool.length,"paire","paires")+" · "+plural(i.nu,"univers","univers");}
-    else t=plural(C.pool(selMask).length,"capsule","capsules")+" · "+plural(animeCount(selMask),"thème","thèmes");
-    $("strip-count").textContent=t;
+    var t,empty=false;
+    if(mode==="undercover"){var i=ucInfo(selOff);empty=!i.pool.length;t=empty?"Aucune paire en jeu : coche au moins un univers.":plural(i.pool.length,"paire","paires")+" · "+plural(i.nu,"univers","univers");}
+    else{var n=C.pool(selMask).length;empty=!n;t=empty?"Aucune capsule en jeu : coche au moins un thème.":plural(n,"capsule","capsules")+" · "+plural(animeCount(selMask),"thème","thèmes");}
+    $("strip-count").textContent=t;$("strip-count").classList.toggle("err",empty);
   }
   function renderSummary(){
     var el=$("c-summary");
@@ -1133,7 +1182,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   function uTexts(){
     var inf=ucInfo(selOff),n=inf.pool.length,c=uCrossCount(),xon=uIn(U.CROSSOVER);
-    $("u-count").textContent=n;$("u-count-t").textContent=n>1?" paires en jeu":" paire en jeu";$("u-univ-n").textContent=plural(inf.nu,"univers","univers");
+    $("u-count").textContent=n;$("u-empty").textContent=(n||ctxLobby())?"":"Aucune paire en jeu : coche au moins un univers.";$("u-count-t").textContent=n>1?" paires en jeu":" paire en jeu";$("u-univ-n").textContent=plural(inf.nu,"univers","univers");
     Array.prototype.forEach.call(document.querySelectorAll("#themes-undercover .anime.nopair,#ctl-undercover .anime.nopair"),function(l){
       l.classList.toggle("dim",!xon);var sm=l.querySelector("small");sm.textContent=xon?sm.getAttribute("data-t"):"aucune paire sans les crossovers";
     });
@@ -1154,7 +1203,9 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     uTexts();selChanged("off");
   }
   $("u-all").onclick=function(){setOff([]);};
-  $("u-none").onclick=function(){setOff(U.UNIVERS.map(function(u){return u.id;}).concat([U.CROSSOVER]));};
+  $("u-none").onclick=function(){setOff(U.UNIVERS.map(function(u){return u.id;}).concat(uIn(U.CROSSOVER)?[]:[U.CROSSOVER]));};
+  function onlyKind(k){return function(){setOff(U.UNIVERS.filter(function(u){return u.kind!==k;}).map(function(u){return u.id;}).concat(uIn(U.CROSSOVER)?[]:[U.CROSSOVER]));};}
+  $("u-anime").onclick=onlyKind("anime");$("u-games").onclick=onlyKind("jeu");
   renderUnivers();
 
   // ---------- Mode de jeu ----------
@@ -1226,6 +1277,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
 
   // ---------- Créer / Rejoindre ----------
   function enter(d,name){
+    stopJoinRetry();$("rejoin").hidden=true;
     session={code:d.state.code,id:d.id,secret:d.secret};
     store("spyfall-session",session);store("spyfall-name",name);store("spyfall-left",null);
     apply(d.state);startPolling();
@@ -1249,17 +1301,35 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       .catch(function(e){err.textContent=e.message;})
       .then(function(){lock($("c-go"),false,"Créer le salon");});
   };
+  var jr=null,jrSeq=0;
+  function stopJoinRetry(){if(jr&&jr.timer)clearTimeout(jr.timer);jr=null;jrSeq++;}
+  function tryJoin(code,name,manual){
+    var seq=jrSeq,err=$("j-err");
+    if(manual)lock($("j-go"),true,"Connexion…");
+    api("POST",{action:"join",code:code,name:name})
+      .then(function(d){stopJoinRetry();enter(d,name);})
+      .catch(function(e){
+        if(seq!==jrSeq)return;
+        if(e.reason==="name-busy"){
+          if(!jr)jr={timer:null,until:Date.now()+21000,msg:e.message};
+          if(Date.now()+3000<=jr.until){
+            err.textContent="Ce pseudo est encore marqué en ligne dans ce salon. Nouvelle tentative automatique…";
+            jr.timer=setTimeout(function(){tryJoin(code,name,false);},3000);
+          }else{var m=jr.msg;stopJoinRetry();err.textContent=m;}
+        }else{stopJoinRetry();err.textContent=e.message;}
+      })
+      .then(function(){if(manual)lock($("j-go"),false,"Rejoindre");});
+  }
   $("join").onsubmit=function(e){
     e.preventDefault();
+    stopJoinRetry();
     var code=$("j-code").value.toUpperCase().replace(/[^A-Z]/g,""),name=$("j-name").value.trim(),err=$("j-err");
     if(code.length!==4){err.textContent="Le code fait 4 lettres, par exemple NEKO.";$("j-code").focus();return;}
     if(!name){err.textContent="Choisis un pseudo.";$("j-name").focus();return;}
-    err.textContent="";lock($("j-go"),true,"Connexion…");
-    api("POST",{action:"join",code:code,name:name})
-      .then(function(d){enter(d,name);})
-      .catch(function(e){err.textContent=e.message;})
-      .then(function(){lock($("j-go"),false,"Rejoindre");});
+    err.textContent="";
+    tryJoin(code,name,true);
   };
+  $("j-code").addEventListener("input",stopJoinRetry);$("j-name").addEventListener("input",stopJoinRetry);
   $("j-code").oninput=function(){var v=this.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);if(v!==this.value)this.value=v;};
 
   // ---------- Rendu ----------
@@ -1268,8 +1338,14 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   var build=null;
   function apply(s){
     if(s.build){if(build&&build!==s.build){location.reload();return;}build=s.build;}
+    var prev=(state&&state.code===s.code)?state:null,msgs=[];
+    if(prev&&prev.status==="playing"&&s.status==="playing"&&prev.round===s.round&&s.me&&!s.me.isHost){
+      var skipped=function(x){var id=x.me.id;return (x.asks||[]).filter(function(a){return a[0]===id&&!a[1];}).length+(x.words||[]).filter(function(w){return w[0]===id&&w[1]==="";}).length;};
+      if(skipped(s)>skipped(prev))msgs.push("L'host a passé ton tour.");
+    }
+    if(prev&&prev.hostId!==s.hostId)msgs.push(s.me&&s.hostId===s.me.id?"Tu es maintenant l'host.":nameOf2(s,s.hostId)+" est maintenant l'host.");
     state=s;
-    if(s.status!=="playing"){openRound=null;revealKey=focusKey=resultRound=null;}
+    if(s.status!=="playing"){openRound=null;cardKey=null;revealKey=focusKey=resultRound=null;}
     if(s.status!=="lobby")lobbyKey=null;
     $("s-name").textContent=s.me?s.me.name:"";$("s-code").textContent=s.code;$("s-round").textContent=s.round;
     $("s-round-wrap").hidden=!(s.status==="playing"&&s.round>=1);
@@ -1277,20 +1353,42 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     if(s.status==="lobby"){screen("lobby");renderLobby(s);}
     else{screen("game");renderGame(s);}
     noteTurn(s);
+    var scr=s.status==="lobby"?"lobby":"game";
+    if(scr!==shownScreen){shownScreen=scr;focusScreen(s,scr);}
+    if(msgs.length)toast(msgs.join(" "));
   }
+  function focusScreen(s,scr){
+    var a=document.activeElement,live=a&&a!==document.body&&!a.closest("[hidden]");
+    if(live&&fieldBusy())return;
+    var h=null;
+    if(scr==="lobby")h=$("l-h");
+    else if(s.phase!=="result"){
+      var ps=["p-talk","p-words","p-vote"].map($).filter(function(p){return !p.hidden;});
+      h=ps.length?ps[0].querySelector("h2"):null;
+    }
+    if(h){h.focus({preventScroll:true});window.scrollTo(0,0);}
+  }
+  function nameOf2(s,id){var p=s.players.filter(function(x){return x.id===id;})[0];return p?p.name:"Un joueur";}
+  function roundPlayers(s){var ids=s.roundIds;return s.players.filter(function(p){return !p.gone||!ids||ids.indexOf(p.id)>=0;});}
+  function activeCount(s){return s.players.filter(function(p){return !p.gone;}).length;}
+  function turns(s,q){var act=s.players.filter(function(p){return !p.gone;}),done=0;act.forEach(function(p){done+=Math.min(s.questions[p.id]||0,q);});return{done:done,total:q*act.length};}
 
   // L'host peut reprendre la main si l'host est parti ou hors ligne depuis 45 s (le serveur vérifie aussi).
   function updateTakeHost(s){
-    var host=s.players.filter(function(p){return p.id===s.hostId;})[0],me=s.me,show=false;
+    var host=s.players.filter(function(p){return p.id===s.hostId;})[0],me=s.me,show=false,off=false;
     if(me&&!me.isHost){
+      off=!host||host.gone||!host.online;
       if(!host||host.gone)show=true;
       else if(!host.online){if(hostOffSince==null)hostOffSince=Date.now();show=Date.now()-hostOffSince>=45000;}
       else hostOffSince=null;
     }else hostOffSince=null;
-    $("l-take-host").hidden=!(show&&s.status==="lobby");$("g-take-host").hidden=!(show&&s.status==="playing");
+    var playing=s.status==="playing",box=$("g-host-off");
+    box.hidden=!(off&&playing);
+    if(off)$("g-host-off-t").textContent="L'host"+(host?" ("+host.name+")":"")+(!host||host.gone?" a quitté la partie.":" est hors ligne.");
+    $("l-take-host").hidden=!(show&&s.status==="lobby");$("g-take-host").hidden=!(show&&playing);
   }
   $("l-take-host").onclick=function(){act("takeHost",{},$("l-err")).catch(function(){});};
-  $("g-take-host").onclick=function(){act("takeHost",{},$("g-err")).catch(function(){});};
+  $("g-take-host").onclick=function(){act("takeHost",{}).catch(function(){});};
 
   function seat(p,s){
     var tags=[],me=s.me,off=isOff(p);
@@ -1305,25 +1403,23 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     confirmStep(li,"Retirer "+name+" du salon ? "+name+" pourra revenir avec le code.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-kick="'+id+'"]');
   };
   // Résumé en direct pour tout le monde : mode, nombres et liste de ce qui est en jeu.
-  function chipList(names,label){return '<ul class="chips" aria-label="'+label+'">'+names.map(function(n){return "<li>"+esc(n)+"</li>";}).join("")+"</ul>";}
-  function summaryHtml(s){
+  function summaryParts(s){
     if(s.mode==="undercover"){
       var inf=ucInfo(s.off),names=U.UNIVERS.filter(function(u){return inf.us[u.id];}).sort(byName).map(function(u){return u.name;});
       if(inf.cross)names.push("Crossovers");
-      return '<p><b>Mode Undercover</b> · '+plural(inf.nu,"univers","univers")+', '+plural(inf.pool.length,"paire","paires")+' dans la machine'+(inf.cross?", crossovers compris":", sans crossovers")+'.</p>'+chipList(names,"Univers en jeu");
+      return{t:'<b>Mode Undercover</b> · '+plural(inf.nu,"univers","univers")+', '+plural(inf.pool.length,"paire","paires")+' dans la machine'+(inf.cross?", crossovers compris":", sans crossovers")+'.',label:inf.nu>1?"Voir les "+inf.nu+" univers":"Voir l'univers",chips:names,aria:"Univers en jeu",w:""};
     }
-    var fs=famsIn(s.mask),th=ANIME.filter(function(a,i){return s.mask&(1<<i);}).sort(byName).map(function(a){return a.name;});
-    var h='<p><b>Mode Spyfall</b> · '+plural(C.pool(s.mask).length,"capsule","capsules")+' dans la machine.</p>'+chipList(th,"Thèmes en jeu");
-    if(fs.length>1&&s.weights){var p=pct(s.mask,s.weights);h+='<p class="hint">Chances de tirage : '+fs.map(function(x){return x.label+" "+p[x.k]+" %";}).join(", ")+'.</p>';}
-    return h;
+    var fs=famsIn(s.mask),th=ANIME.filter(function(a,i){return s.mask&(1<<i);}).sort(byName).map(function(a){return a.name;}),w="";
+    if(fs.length>1&&s.weights){var p=pct(s.mask,s.weights);w='Chances de tirage : '+fs.map(function(x){return x.label+" "+p[x.k]+" %";}).join(", ")+'.';}
+    return{t:'<b>Mode Spyfall</b> · '+plural(C.pool(s.mask).length,"capsule","capsules")+' dans la machine.',label:th.length>1?"Voir les "+th.length+" thèmes":"Voir le thème",chips:th,aria:"Thèmes en jeu",w:w};
   }
   // Scores de la salle et manches passées (depuis les données du serveur).
   var WIN={spy:"L'espion gagne",agents:"Les agents gagnent",void:"Manche annulée"};
-  function boardHtml(s){
+  function boardHtml(s,idp){
     var b=s.board||[],hs=(s.history||[]).slice().reverse(),h='<div class="board-box">';
     if(b.length){
-      h+='<h3 class="board-t">Scores de la salle</h3><table class="board"><caption>Scores de la salle</caption><thead><tr><th scope="col">Joueur</th><th scope="col">Victoires</th><th scope="col">Fois espion</th></tr></thead><tbody>'
-        +b.map(function(r){return '<tr><th scope="row">'+esc(r.name)+'</th><td>'+r.wins+'</td><td>'+r.spy+'</td></tr>';}).join("")+'</tbody></table>';
+      h+='<h3 class="board-t" id="'+idp+'-t">Scores de la salle</h3><table class="board" aria-labelledby="'+idp+'-t"><thead><tr><th scope="col">Joueur</th><th scope="col">Victoires</th><th scope="col">Fois espion</th></tr></thead><tbody>'
+        +b.map(function(r){return '<tr><th scope="row">'+esc(r.name)+'</th><td>'+r.wins+'</td><td>'+r.spy+'</td></tr>';}).join("")+'</tbody></table><p class="hint">Victoires : manches gagnées par le joueur, comme agent ou comme espion.</p>';
     }
     if(hs.length){
       h+='<details class="log"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>Manches passées ('+hs.length+')</span></summary><div><ol class="hist">'
@@ -1345,18 +1441,29 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var key=isHost?"h":"g";
     if(lobbyKey!==key){lobbyKey=key;if(isHost)syncFromRoom(s);}
     layoutThemes();
-    setHtml($("l-sum"),summaryHtml(s));
-    setHtml($("l-board"),(s.history&&s.history.length)||(s.board&&s.board.length)?'<div class="panel">'+boardHtml(s)+'</div>':"");
+    var sp=summaryParts(s);
+    setHtml($("l-sum-t"),sp.t);$("l-sum-l").textContent=sp.label;
+    setHtml($("l-sum-chips"),sp.chips.map(function(n){return "<li>"+esc(n)+"</li>";}).join(""));
+    $("l-sum-chips").setAttribute("aria-label",sp.aria);
+    $("l-sum-w").hidden=!sp.w;$("l-sum-w").textContent=sp.w;
+    setHtml($("l-board"),(s.history&&s.history.length)||(s.board&&s.board.length)?'<div class="panel">'+boardHtml(s,"lb")+'</div>':"");
     $("l-start").hidden=!isHost;$("l-wait").hidden=isHost;
     $("l-start").disabled=n<s.minPlayers;
     $("l-start").textContent=n<s.minPlayers?"Encore "+(s.minPlayers-n)+" joueur"+(s.minPlayers-n>1?"s":"")+" pour lancer":"Lancer la partie";
   }
   $("l-copy").onclick=function(){
     var b=this;
-    try{navigator.clipboard.writeText($("l-code").textContent).then(function(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier le code";},1500);},function(){b.textContent="Copie bloquée : recopie le code";});}catch(e){b.textContent="Copie bloquée : recopie le code";}
+    var fail=function(){toast("Copie bloquée : recopie le code à la main.");};
+    try{navigator.clipboard.writeText($("l-code").textContent).then(function(){b.textContent="Copié";toast("Code copié.");setTimeout(function(){b.textContent="Copier le code";},1500);},fail);}catch(e){fail();}
   };
   $("l-start").onclick=function(){lock(this,true);act("start",{},$("l-err")).catch(function(){}).then(function(){$("l-start").disabled=false;});};
-  $("l-leave").onclick=function(){act("leave").catch(function(){}).then(function(){leaveLocal(true);});};
+  $("l-leave").onclick=function(){
+    var leave=function(){return act("leave").catch(function(){}).then(function(){leaveLocal(true);});};
+    if(state&&state.me&&state.me.isHost&&state.players.length>1){
+      var nxt=state.players.filter(function(p){return p.id!==state.me.id;})[0];
+      confirmStep(this,"Quitter le salon ? "+nxt.name+" deviendra l'host.","Quitter le salon",leave,"#l-leave");
+    }else leave();
+  };
 
   function setOpen(open,card){
     var cap=$("capsule"),isSpy=!!(card&&card.spy);
@@ -1368,12 +1475,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     $("ticket").setAttribute("aria-hidden",!open);
     $("cap-btn").setAttribute("aria-expanded",open);
     $("cap-label").textContent=open?"Refermer ma capsule":"Tourne pour ouvrir";
-    var m=$("memo-btn");
-    m.setAttribute("aria-expanded",open);m.textContent=open?"Masquer":"Afficher";
-    $("memo-t").textContent=open?"Ta carte":"Ta carte est cachée";
     $("memo-card").hidden=!open;
   }
-  $("memo-btn").onclick=function(){if(state&&state.me&&state.me.card)setOpen(!$("capsule").classList.contains("open"),state.me.card);};
   $("cap-btn").onclick=function(){if(state&&state.me&&state.me.card)setOpen(!$("capsule").classList.contains("open"),state.me.card);};
 
   // Ce que l'espion sait : la catégorie et d'où vient la carte (un animé, League of Legends, les personnalités) ; pour un objet, rien que « un objet ».
@@ -1387,19 +1490,32 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   function renderGame(s){
     var card=s.me&&s.me.card,c=card?C.catOf(card.cat):null;
-    var ok=s.round+"|"+JSON.stringify(card||null);
+    var ok=s.round+"|"+JSON.stringify(card||null),res=s.phase==="result"?s.result:null;
+    var ck=ok+"|"+(!res?"":(res.winner===null&&!res.void?"p":"d"));
+    if(cardKey!==ck){
+      cardKey=ck;
+      var uc0=s.mode==="undercover",note="",memoDim="";
+      if(card&&card.spy){
+        if(!res)note="Cette manche, c'est "+spyHint(card,c)+". Écoute, bluffe et devine "+(c.art==="une"?"laquelle":"lequel")+".";
+        else if(res.winner===null&&!res.void)note="Cette manche, c'est "+spyHint(card,c)+".";
+        else note="Tu étais l'espion de cette manche.";
+        memoDim=(res&&(res.winner!==null||res.void))?"tu étais l'espion de cette manche":spyHint(card,c);
+      }else if(card&&uc0){
+        note=!res?"Un des joueurs a un personnage différent, et il ne le sait peut-être même pas : ça peut être toi.":(s.me.id===res.spyId?"Tu avais l'autre personnage : l'espion, c'était toi.":"Tu avais le personnage des agents.");
+        memoDim=res?note:"";
+      }
+      $("ticket").innerHTML=!card?"":card.spy
+        ? '<span class="ticket-name">Tu es l\'espion</span><span class="ticket-sub"><span class="dot clear" aria-hidden="true"></span>Capsule vide</span><p class="ticket-note">'+note+'</p>'
+        : '<span class="ticket-name">'+esc(card.name)+'</span><span class="ticket-sub" data-cat="'+card.cat+'"><span class="dot" aria-hidden="true"></span>'+c.label+' · '+esc(card.anime)+'</span>'+(note?'<p class="ticket-note">'+note+'</p>':"");
+      $("memo-card").innerHTML=!card?"":card.spy
+        ? 'Tu es l\'espion <span class="dim">·</span> <span class="dim">'+memoDim+'</span>'
+        : esc(card.name)+' <span class="dim">·</span> <span class="dim">'+(uc0?"":c.label+' · ')+esc(card.anime)+'</span>'+(memoDim?' <span class="dim">·</span> <span class="dim">'+memoDim+'</span>':"");
+    }
     if(openRound!==ok){
       openRound=ok;
-      $("ticket").innerHTML=!card?"":card.spy
-        ? '<span class="ticket-name">Tu es l\'espion</span><span class="ticket-sub"><span class="dot clear" aria-hidden="true"></span>Capsule vide</span><p class="ticket-note">Cette manche, c\'est '+spyHint(card,c)+'. Écoute, bluffe et devine '+(c.art==="une"?"laquelle":"lequel")+'.</p>'
-        : '<span class="ticket-name">'+esc(card.name)+'</span><span class="ticket-sub" data-cat="'+card.cat+'"><span class="dot" aria-hidden="true"></span>'+c.label+' · '+esc(card.anime)+'</span>'+(s.mode==="undercover"?'<p class="ticket-note">Un des joueurs a un personnage différent, et il ne le sait peut-être même pas : ça peut être toi.</p>':'');
-      $("memo-card").innerHTML=!card?"":card.spy
-        ? 'Tu es l\'espion <span class="dim">·</span> <span class="dim">'+spyHint(card,c)+'</span>'
-        : esc(card.name)+' <span class="dim">·</span> <span class="dim">'+(s.mode==="undercover"?"":c.label+' · ')+esc(card.anime)+'</span>';
       setOpen(false,card);
     }
     $("game").setAttribute("data-phase",s.phase);
-    $("memo").hidden=!(card&&(s.phase==="talk"||s.phase==="vote"));
     var uc=s.mode==="undercover";
     $("ph-1").textContent=uc?"Mots":"Discussion";
     var order={talk:1,vote:2,result:3}[s.phase];
@@ -1450,13 +1566,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       confirmStep(b.closest("li"),"Retirer "+name+" de la partie ? "+name+" ne pourra pas revenir avant le retour au salon. Si c'était l'espion, la manche est annulée.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-ht="'+k+'"]');
     }else if(k==="lobby"){
       var r=s.result,inRound=s.phase!=="result"||(r&&r.winner===null);
-      if(inRound)confirmStep(b,"Ramener tout le monde au salon ? La manche en cours est abandonnée. Le score est gardé.","Retour au salon",function(){return act("lobby",{},err);},'[data-ht="lobby"]');
-      else act("lobby",{},err).catch(function(){});
+      if(inRound)confirmStep(b,"Ramener tout le monde au salon ? La manche en cours est abandonnée. Le score est gardé.","Retour au salon",function(){return goLobby(err);},'[data-ht="lobby"]');
+      else goLobby(err).catch(function(){});
     }
   };
   $("g-quit").onclick=function(){
     var b=this,code=state?state.code:"";
-    confirmStep(b,"Quitter la partie ? Ta place reste réservée : reviens avec le code "+code+" et le même pseudo. Si tu pars en pleine manche, elle peut être annulée.","Quitter la partie",function(){
+    confirmStep(b,"Quitter la partie ? Ta place reste réservée : reviens avec le code "+code+" et le même pseudo. Si l'espion part en pleine manche, ou s'il reste moins de 3 joueurs, la manche est annulée pour tout le monde."+(state&&state.mode==="undercover"?" L'espion, c'est peut-être toi.":""),"Quitter la partie",function(){
       return act("leave").catch(function(){}).then(function(){leaveLocal(true);});
     },"#g-quit");
   };
@@ -1467,8 +1583,9 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   // Ordre de jeu : une pastille par joueur, avec sa présence.
   function orderChips(s,q){
-    var ids=s.players.map(function(p){return p.id;}),k=Math.max(0,ids.indexOf(s.first)),ordered=s.players.slice(k).concat(s.players.slice(0,k));
-    return ordered.map(function(p,i){var n=s.questions[p.id]||0;return '<li class="'+(p.gone?"gone":(p.id===s.turn?"now":(n>=q?"done":"")))+'"><span class="num" aria-hidden="true">'+(i+1)+'</span><span>'+rosterName(p)+' '+n+'/'+q+'</span></li>';}).join("");
+    var ids=s.players.map(function(p){return p.id;}),k=Math.max(0,ids.indexOf(s.first)),ordered=s.players.slice(k).concat(s.players.slice(0,k)),keep=roundPlayers(s);
+    ordered=ordered.filter(function(p){return keep.indexOf(p)>=0;});
+    return ordered.map(function(p,i){var n=s.questions[p.id]||0;return '<li class="'+(p.gone?"gone":(p.id===s.turn?"now":(n>=q?"done":"")))+'"><span class="num" aria-hidden="true">'+(i+1)+'</span><span>'+gameName(p,s)+' '+n+'/'+q+'</span></li>';}).join("");
   }
   function renderTalk(s){
     var me=s.me||{},pend=s.pending,mine=!pend&&s.turn===me.id,cur=esc(nameOf(s.turn));
@@ -1487,14 +1604,14 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       $("pend-buttons").hidden=!forMe;
       $("pend-wait").textContent=forMe?"":(pend.from===me.id?"En attente de sa réponse.":nameOf(pend.to)+" répond par oui ou par non.");
     }
-    var q=s.questionsPerPlayer,total=q*s.players.length;
+    var q=s.questionsPerPlayer,tn=turns(s,q);
     setHtml($("t-count"),orderChips(s,q));
-    $("t-rule").textContent="On pose les questions dans cet ordre, chacun "+q+" fois, puis le vote s'ouvre tout seul ("+s.asks.length+"/"+total+"). Vous pouvez débattre en même temps.";
-    $("t-log").innerHTML=qaLog(s);
+    $("t-rule").textContent="On pose les questions dans cet ordre, chacun "+q+" fois, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en même temps.";
+    $("t-log").innerHTML=qaLog(s);$("t-log").hidden=!s.asks.length&&!!s.pending;
   }
-  function wordLog(s){
+  function wordLog(s,labelId){
     var q=s.questionsPerPlayer||2,ids=s.players.map(function(p){return p.id;}),k=Math.max(0,ids.indexOf(s.first));
-    var ordered=s.players.slice(k).concat(s.players.slice(0,k)),per={};
+    var keepP=roundPlayers(s),ordered=s.players.slice(k).concat(s.players.slice(0,k)).filter(function(p){return keepP.indexOf(p)>=0;}),per={};
     (s.words||[]).forEach(function(w){(per[w[0]]=per[w[0]]||[]).push(w[1]);});
     var me=s.me||{},cur=s.phase==="talk"?s.turn:null,head="",rows="",t;
     for(t=1;t<=q;t++)head+='<th scope="col">Tour '+t+'</th>';
@@ -1505,9 +1622,9 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         else if(p.id===cur&&t===l.length)cells+='<td class="now">'+(p.id===me.id?"à toi":"son tour")+'</td>';
         else cells+='<td class="none">…</td>';
       }
-      rows+='<tr><th scope="row">'+rosterName(p)+'</th>'+cells+'</tr>';
+      rows+='<tr><th scope="row">'+gameName(p,s)+'</th>'+cells+'</tr>';
     });
-    return '<table class="words"><caption>Les mots de la manche</caption><thead><tr><th scope="col">Joueur</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>';
+    return '<table class="words" '+(labelId?'aria-labelledby="'+labelId+'"':'aria-label="Les mots de la manche"')+'><thead><tr><th scope="col">Joueur</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>';
   }
   var wKey=null;
   function renderWords(s){
@@ -1519,9 +1636,9 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       wKey=key;$("w-word").value="";$("w-err").textContent="";
       if(mine&&document.activeElement===document.body)$("w-word").focus();
     }
-    var q=s.questionsPerPlayer||2,total=q*s.players.length;
+    var q=s.questionsPerPlayer||2,tn=turns(s,q);
     setHtml($("w-count"),orderChips(s,q));
-    $("w-rule").textContent="On donne les mots dans cet ordre, "+q+" tours chacun, puis le vote s'ouvre tout seul ("+nw+"/"+total+"). Vous pouvez débattre en vocal.";
+    $("w-rule").textContent="On donne les mots dans cet ordre, "+q+" tours chacun, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en vocal.";
     setHtml($("w-log"),wordLog(s));
   }
   $("w-form").onsubmit=function(e){
@@ -1535,9 +1652,9 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     act("say",{word:w},err).catch(function(){}).then(function(){$("w-go").disabled=false;});
   };
   clearErrOnInput($("w-word"),$("w-err"));
-  function qaOl(s){return '<ol class="qa" aria-label="Questions et réponses de la manche">'+qaLog(s)+'</ol>'}
+  function qaOl(s,labelId){return '<ol class="qa" aria-labelledby="'+labelId+'">'+qaLog(s)+'</ol>'}
   function qaLog(s){
-    if(!s.asks.length)return '<li class="qa-empty">Aucune question pour l\'instant.</li>';
+    if(!s.asks.length)return s.pending?'':'<li class="qa-empty">Aucune question pour l\'instant.</li>';
     return s.asks.map(function(a){
       if(!a[1])return '<li><span class="qa-who"><b>'+esc(nameOf(a[0]))+'</b></span><span class="qa-a">Tour passé par l\'host</span></li>';
       var yes=a[3]==="oui";
@@ -1555,29 +1672,50 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     err.textContent="";lock($("ask-go"),true);
     act("ask",{target:askTarget,question:q},err).catch(function(){}).then(function(){$("ask-go").disabled=false;});
   };
-  function onAnswer(e){var b=e.target.closest("[data-yes]");if(!b)return;b.disabled=true;act("answer",{yes:b.getAttribute("data-yes")==="1"}).catch(function(){}).then(function(){b.disabled=false;});}
+  function onAnswer(e){
+    var b=e.target.closest("[data-yes]");if(!b||b.disabled)return;
+    var bs=$("pend-buttons").querySelectorAll("button");
+    bs.forEach(function(x){x.disabled=true;});
+    act("answer",{yes:b.getAttribute("data-yes")==="1"},null,{silent:true}).catch(function(err){
+      var gone=err.status===409&&(!state||!state.pending||!state.me||state.pending.to!==state.me.id);
+      if(!gone)toast(err.message);
+    }).then(function(){bs.forEach(function(x){x.disabled=false;});});
+  }
   $("pend-buttons").onclick=onAnswer;
 
   function renderVote(s){
     var h="",mine=s.me&&s.me.vote;
-    s.players.forEach(function(p){if((s.me&&p.id===s.me.id)||p.gone)return;h+='<button class="vote'+(mine===p.id?" chosen":"")+'" data-t="'+p.id+'" aria-pressed="'+(mine===p.id)+'">'+esc(p.name)+'</button>';});
+    s.players.forEach(function(p){if((s.me&&p.id===s.me.id)||p.gone)return;h+='<button class="vote'+(mine===p.id?" chosen":"")+'" data-t="'+p.id+'" aria-pressed="'+(mine===p.id)+'">'+esc(p.name)+(mine===p.id?'<small>Ton vote</small>':'')+'</button>';});
     setHtml($("vote-grid"),h);
     var uc=s.mode==="undercover";
-    $("v-hint").textContent=uc?"Tout le monde a donné ses 2 mots. Vote contre celui qui, pour toi, a l'autre personnage. Celui qui a le plus de voix est accusé. Une égalité en tête sauve l'espion.":"Tout le monde a posé ses questions. Vote contre un autre joueur. Celui qui a le plus de voix est accusé. Une égalité en tête sauve l'espion.";
+    $("v-hint").textContent=uc?"Vote contre le joueur qui, selon toi, n'a pas le même personnage. Le plus de voix est accusé ; égalité en tête : personne n'est accusé, l'espion gagne.":"Vote contre le joueur que tu crois espion. Le plus de voix est accusé ; égalité en tête : personne n'est accusé, l'espion gagne.";
     $("v-mine").innerHTML=mine?"Ton vote : <b>"+esc(nameOf(mine))+"</b>. Tu peux encore changer tant que tout le monde n'a pas voté.":"Tu n'as pas encore voté.";
-    if(uc){/* T5: journal des mots */ $("v-log-title").textContent="Les mots de la manche";setHtml($("v-log"),wordLog(s));}
-    else{$("v-log-title").textContent="Questions et réponses de la manche";setHtml($("v-log"),qaOl(s));}
-    setHtml($("voted-list"),s.players.map(function(p){
-      if(p.gone)return '<li class="gone"><span class="dot hollow" aria-hidden="true"></span>'+rosterName(p)+'</li>';
-      var done=s.voted.indexOf(p.id)>=0;return '<li class="'+(done?"done":"")+'"><span class="'+dotCls(p)+'" aria-hidden="true"></span>'+rosterName(p)+(done?" a voté":" réfléchit")+'</li>';
+    if(uc){/* T5: journal des mots */ $("v-log-title").textContent="Les mots de la manche";setHtml($("v-log"),wordLog(s,"v-log-title"));}
+    else{$("v-log-title").textContent="Questions et réponses de la manche";setHtml($("v-log"),qaOl(s,"v-log-title"));}
+    setHtml($("voted-list"),roundPlayers(s).map(function(p){
+      var done=s.voted.indexOf(p.id)>=0,isMe=s.me&&p.id===s.me.id,lab;
+      if(p.gone)return '<li class="gone"><span class="dot hollow" aria-hidden="true"></span>'+gameName(p,s)+'</li>';
+      if(isMe)lab=gameName(p,s)+(done?" a voté":" à toi de voter");
+      else if(isOff(p))lab=done?gameName(p,s,true)+" a voté":gameName(p,s);
+      else lab=gameName(p,s)+(done?" a voté":" réfléchit");
+      return '<li class="'+(done?"done":"")+'"><span class="'+dotCls(p)+'" aria-hidden="true"></span>'+lab+'</li>';
     }).join(""));
   }
-  $("vote-grid").onclick=function(e){var b=e.target.closest(".vote");if(!b)return;act("vote",{target:b.getAttribute("data-t")}).catch(function(){});};
+  var voting=false;
+  $("vote-grid").onclick=function(e){
+    var b=e.target.closest(".vote");if(!b||voting)return;
+    voting=true;
+    act("vote",{target:b.getAttribute("data-t")},null,{silent:true}).catch(function(err){
+      if(err.status===409&&(!state||state.phase!=="vote"))return;
+      toast(err.message);
+    }).then(function(){voting=false;});
+  };
 
   // Au résultat, la capsule du verdict part fermée et argentée, puis s'ouvre (voir reveal) ; si c'est déjà fait, elle est directement ouverte.
   var revealNow=false;
   function capsuleMini(kind,cat){
     var halves='<span class="half top"></span><span class="half bottom"></span>';
+    if(kind==="void")return '<span class="capsule silver" aria-hidden="true">'+halves+'</span>';
     return kind==="spy"
       ? '<span class="capsule clear" data-final="spy" aria-hidden="true">'+halves+'</span>'
       : '<span class="capsule open" data-final="'+kind+'" data-cat="'+cat+'" aria-hidden="true">'+halves+'</span>';
@@ -1597,6 +1735,10 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   function verdict(kind,big,text,cat){return '<div class="verdict">'+capsuleMini(kind,cat)+'<div class="col" style="gap:4px"><h2 class="verdict-big" tabindex="-1" data-vh>'+big+'</h2><p>'+text+'</p></div></div>';}
   // Textes du résultat : jamais de genre imposé, et on s'adresse à toi quand tu es le joueur concerné.
+  function listNames(arr,meId){
+    var n=arr.map(function(p){return "<b>"+(p.id===meId?"toi":esc(p.name))+"</b>";});
+    return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" et "+n[n.length-1];
+  }
   function renderResult(s){
     var r=s.result,me=s.me||{},uc=s.mode==="undercover",box=$("result");
     var iSpy=me.id===r.spyId,iAcc=me.id===r.accusedId;
@@ -1609,7 +1751,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       var why=r.void.reason==="spy-left"?(iSpy?"Tu as quitté la partie en pleine manche.":"L'espion, "+spyN+", a quitté la partie en pleine manche.")
         :r.void.reason==="spy-kicked"?(iSpy?"L'host t'a retiré de la partie en pleine manche.":"L'host a retiré l'espion, "+spyN+", de la partie.")
         :"Il ne reste pas assez de joueurs pour continuer la manche.";
-      h=verdict("agents","Manche annulée",why+" Personne ne marque."+ans,cat);
+      h=verdict("void","Manche annulée",why+" Personne ne marque."+ans,cat);
     }else if(r.winner===null){
       var judge=r.judgeId?"<b>"+esc(nameOf(r.judgeId))+"</b>":"";
       if(iSpy)h='<h2 tabindex="-1" data-vh>Les votes t\'ont trouvé</h2><p>Il te reste une seule chance : annonce à voix haute ce que tu penses qu\'il y a dans la capsule. '+(judge?judge+" dira si c'est juste.":"Les autres diront si c'est juste.")+'</p>';
@@ -1618,7 +1760,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     }else if(r.accusedId&&r.accusedId!==r.spyId){
       h=verdict("spy",iSpy?"Tu gagnes":"L'espion gagne",(iAcc?"Les votes sont tombés sur toi, à tort.":"Les votes sont tombés sur "+accN+", à tort.")+" "+(iSpy?"C'était toi l'espion.":"L'espion était "+spyN+".")+ans,cat);
     }else if(!r.accusedId){
-      h=verdict("spy",iSpy?"Tu gagnes":"L'espion gagne","Égalité en tête : les soupçons se sont dispersés, "+(iSpy?"tu t'en sors":"l'espion s'en sort")+". C'était "+(iSpy?"<b>toi</b>":spyN)+"."+ans,cat);
+      var cnt0=r.counts||{},max=0,tied;
+      Object.keys(cnt0).forEach(function(k){if(cnt0[k]>max)max=cnt0[k];});
+      tied=roundPlayers(s).filter(function(p){return max>0&&(cnt0[p.id]||0)===max;});
+      var tieTxt=tied.length>=2?"Égalité en tête entre "+listNames(tied,me.id)+" ("+max+" voix chacun) : personne n'est accusé, "+(iSpy?"tu t'en sors":"l'espion s'en sort")+". C'était "+(iSpy?"<b>toi</b>":spyN)+".":"Égalité en tête : les soupçons se sont dispersés, "+(iSpy?"tu t'en sors":"l'espion s'en sort")+". C'était "+(iSpy?"<b>toi</b>":spyN)+".";
+      h=verdict("spy",iSpy?"Tu gagnes":"L'espion gagne",tieTxt+ans,cat);
     }else if(uc){
       h=verdict("agents","Les agents gagnent",iSpy?"Les votes t'ont démasqué : c'était toi l'espion.":spyN+" était l'espion, et les votes l'ont démasqué.",cat);
     }else if(r.winner==="spy"){
@@ -1628,23 +1774,31 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     }
     if(uc){var pr=r.pair||{agents:{},spy:{}};h+='<dl class="pair"><div><dt>Les agents avaient</dt><dd><b class="pair-name">'+esc(pr.agents.name)+'</b><span>'+esc(pr.agents.univers)+'</span></dd></div><div><dt>L\'espion avait</dt><dd><b class="pair-name">'+esc(pr.spy.name)+'</b><span>'+esc(pr.spy.univers)+'</span></dd></div></dl>';}
     setHtml(box,h);
+    var isVoid=!!r.void;
+    $("tally").hidden=$("ballots").hidden=isVoid;
     if(resultRound!==s.round){resultRound=s.round;$("r-details").open=false;}
-    if(uc){$("r-log-title").textContent="Les mots de la manche";setHtml($("r-log"),wordLog(s));}
-    else{$("r-log-title").textContent="Questions et réponses de la manche ("+s.asks.length+")";setHtml($("r-log"),qaOl(s));}
+    if(uc){$("r-log-title").textContent="Les mots de la manche";setHtml($("r-log"),wordLog(s,"r-log-title"));}
+    else{$("r-log-title").textContent="Questions et réponses de la manche ("+s.asks.length+")";setHtml($("r-log"),qaOl(s,"r-log-title"));}
     var counts=r.counts||{};
-    setHtml($("tally"),s.players.map(function(p){
-      var n=counts[p.id]||0;
-      return '<li class="'+(p.id===r.accusedId?"now":(p.gone?"gone":""))+'">'+rosterName(p)+' · '+n+' voix</li>';
+    var tmax=0;Object.keys(counts).forEach(function(k){if(counts[k]>tmax)tmax=counts[k];});
+    setHtml($("tally"),isVoid?"":roundPlayers(s).map(function(p){
+      var n=counts[p.id]||0,tie=!r.accusedId&&tmax>0&&n===tmax;
+      return '<li class="'+(p.id===r.accusedId?"now":(tie?"tie":(p.gone?"gone":"")))+'">'+rosterName(p)+' · '+n+' voix'+(tie?" · ex aequo":"")+'</li>';
     }).join(""));
-    setHtml($("ballots"),s.players.map(function(p){
+    setHtml($("ballots"),isVoid?"":roundPlayers(s).map(function(p){
       var t=r.votes[p.id];
       if(p.gone||t===undefined||t===null||t==="none")return '<li class="'+(p.gone?"gone":"")+'"><b>'+rosterName(p)+"</b> → n'a pas voté</li>";
       return '<li><b>'+rosterName(p)+'</b> → <span class="'+(t===r.accusedId?"accused":"")+'">'+esc(nameOf(t))+'</span></li>';
     }).join(""));
-    setHtml($("board"),boardHtml(s));
-    $("score").innerHTML='<span>Espion <b>'+s.score.spy+'</b></span><span>Agents <b>'+s.score.agents+'</b></span>';
+    setHtml($("board"),boardHtml(s,"rb"));
+    $("score").innerHTML='<span class="score-l">Manches gagnées</span><span>Espion <b>'+s.score.spy+'</b></span><span>Agents <b>'+s.score.agents+'</b></span>';
     var done=r.winner!==null,isHost=me.isHost;
-    $("g-next").hidden=!(done&&isHost);$("g-wait").hidden=!(done&&!isHost);
+    var few=activeCount(s)<s.minPlayers;
+    $("g-next").hidden=!(done&&isHost);$("g-next").disabled=few;
+    $("g-lobby").hidden=!(done&&isHost);$("g-lobby").className=few?"btn":"btn ghost";
+    $("g-few").hidden=!(done&&isHost&&few);$("g-few").textContent="Il faut au moins "+s.minPlayers+" joueurs présents pour continuer.";
+    $("g-wait").hidden=!(done&&!isHost);
+    $("g-wait").textContent=few?"Pas assez de joueurs pour continuer : l'host peut ramener tout le monde au salon.":"L'host lance la manche suivante.";
     // Une fois par résultat (et une fois quand la tentative de l'espion est tranchée) : la capsule s'ouvre, le focus et la vue vont au verdict.
     var held=!!box.querySelector(".confirm");   // une confirmation ouverte fige le rendu : on attend qu'elle se ferme
     if(!held&&focusKey!==rkey){
@@ -1654,12 +1808,16 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     }
     if(!held&&revealNow){
       revealKey=rkey;
-      var cd=s.me&&s.me.card;
-      revealVerdict(box);
-      setTimeout(function(){if(cd&&!$("capsule").classList.contains("open"))setOpen(true,cd);},reduceMotion()?0:350);
+      if(!isVoid){
+        var cd=s.me&&s.me.card;
+        revealVerdict(box);
+        setTimeout(function(){if(cd&&!$("capsule").classList.contains("open"))setOpen(true,cd);},reduceMotion()?0:350);
+      }
     }
     revealNow=false;
   }
+  var lobbyBusy=false;
+  $("g-lobby").onclick=function(){if(lobbyBusy)return;lobbyBusy=true;goLobby($("g-err")).catch(function(){}).then(function(){lobbyBusy=false;});};
   var resultRound=null;
   // Verdict de la réponse de l'espion : seul le juge voit les boutons, et la décision se confirme.
   $("result").onclick=function(e){
