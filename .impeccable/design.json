@@ -1,254 +1,398 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-22T13:32:33+00:00",
-  "title": "Design System: Spyfall Anime",
+  "generatedAt": "2026-12-07T20:19:44+00:00",
+  "title": "Design System: Capsule Inc",
   "extensions": {
     "colorMeta": {
       "machine": {
         "role": "neutral",
-        "displayName": "Machine Graphite",
-        "canonical": "#1a1a1c",
-        "oklch": "oklch(21.9% 0.004 286.1)",
+        "displayName": "Lab Floor",
+        "canonical": "#eef2f7",
+        "oklch": "oklch(96.0% 0.008 253.9)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262627",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#aeaeb0",
-          "#d1d1d2",
-          "#eeeeef"
+          "#151618",
+          "#303337",
+          "#505357",
+          "#717579",
+          "#95999d",
+          "#babec3",
+          "#dcdee1",
+          "#f0f2f4"
         ]
       },
       "shell": {
         "role": "neutral",
-        "displayName": "Shell Graphite",
-        "canonical": "#242426",
-        "oklch": "oklch(26.1% 0.004 286.1)",
+        "displayName": "Enamel White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262627",
-          "#454546",
-          "#666668",
-          "#89898b",
-          "#aeaeb0",
-          "#d1d1d2",
-          "#eeeeef"
+          "#161616",
+          "#333333",
+          "#525252",
+          "#747474",
+          "#989898",
+          "#bebebe",
+          "#dedede",
+          "#f2f2f2"
         ]
       },
       "seam": {
         "role": "neutral",
-        "displayName": "Seam",
-        "canonical": "#3a3a3d",
-        "oklch": "oklch(35.0% 0.005 286.1)",
+        "displayName": "Seam Grey",
+        "canonical": "#d3dbe6",
+        "oklch": "oklch(88.9% 0.017 256.3)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262628",
-          "#454547",
-          "#666669",
-          "#89898c",
-          "#adadb1",
-          "#d1d1d3",
-          "#eeeef0"
+          "#13161a",
+          "#2d333c",
+          "#4c535c",
+          "#6e757f",
+          "#9199a3",
+          "#b7bec9",
+          "#dadee4",
+          "#eef2f8"
         ]
       },
       "seam-hi": {
         "role": "neutral",
-        "displayName": "Bright Seam",
-        "canonical": "#4a4a4e",
-        "oklch": "oklch(41.1% 0.007 286.1)",
+        "displayName": "Seam Steel",
+        "canonical": "#aab6c6",
+        "oklch": "oklch(77.2% 0.026 255.6)",
         "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454548",
-          "#66666a",
-          "#89898d",
-          "#adadb1",
-          "#d0d0d4",
-          "#eeeef0"
+          "#12161c",
+          "#2a3440",
+          "#495361",
+          "#6a7584",
+          "#8e99a9",
+          "#b3bfcf",
+          "#d8dfe7",
+          "#ecf2fb"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#8793a6",
+        "oklch": "oklch(66.0% 0.032 259.6)",
+        "tonalRamp": [
+          "#12161d",
+          "#293343",
+          "#485364",
+          "#6a7587",
+          "#8d99ac",
+          "#b2bfd3",
+          "#d8dee9",
+          "#ecf2fd"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Shell Ink",
-        "canonical": "#f5f3ee",
-        "oklch": "oklch(96.4% 0.007 88.6)",
+        "displayName": "Lab Ink",
+        "canonical": "#12203a",
+        "oklch": "oklch(24.6% 0.053 261.8)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#272625",
-          "#464542",
-          "#686662",
-          "#8b8984",
-          "#afaeaa",
-          "#d2d1ce",
-          "#efeeec"
+          "#0f1622",
+          "#24334e",
+          "#425370",
+          "#637594",
+          "#8699ba",
+          "#abbfe1",
+          "#d4dff0",
+          "#ebf2ff"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Shell Muted",
-        "canonical": "#adadb2",
-        "oklch": "oklch(74.9% 0.007 286.2)",
+        "displayName": "Spec Muted",
+        "canonical": "#4a5870",
+        "oklch": "oklch(45.8% 0.043 261.1)",
         "tonalRamp": [
-          "#0b0b0c",
-          "#262628",
-          "#454548",
-          "#66666a",
-          "#89898d",
-          "#adadb2",
-          "#d0d0d4",
-          "#eeeef0"
+          "#101620",
+          "#263349",
+          "#45536b",
+          "#66758e",
+          "#8a99b4",
+          "#aebfda",
+          "#d6dfed",
+          "#ebf2fe"
+        ]
+      },
+      "mark": {
+        "role": "neutral",
+        "displayName": "Printed Mark",
+        "canonical": "#77849a",
+        "oklch": "oklch(61.1% 0.037 261.0)",
+        "tonalRamp": [
+          "#11161f",
+          "#283346",
+          "#475367",
+          "#68758b",
+          "#8c99b0",
+          "#b1bfd6",
+          "#d7deeb",
+          "#ebf2ff"
+        ]
+      },
+      "off-ink": {
+        "role": "neutral",
+        "displayName": "Disabled Ink",
+        "canonical": "#5b677d",
+        "oklch": "oklch(51.2% 0.038 262.5)",
+        "tonalRamp": [
+          "#11161f",
+          "#283346",
+          "#475368",
+          "#69758b",
+          "#8c99b0",
+          "#b1bed7",
+          "#d7deeb",
+          "#ecf2fe"
         ]
       },
       "paper": {
         "role": "neutral",
-        "displayName": "Ticket Paper",
-        "canonical": "#fbfaf7",
-        "oklch": "oklch(98.5% 0.004 91.4)",
+        "displayName": "Label Plate Blue",
+        "canonical": "#e9f1ff",
+        "oklch": "oklch(95.6% 0.021 261.8)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#272625",
-          "#464543",
-          "#676663",
-          "#8a8986",
-          "#afaeab",
-          "#d1d1cf",
-          "#efeeed"
+          "#13161b",
+          "#2d333e",
+          "#4c535e",
+          "#6e7581",
+          "#9199a5",
+          "#b6becb",
+          "#dadee5",
+          "#eef2f9"
         ]
       },
       "paper-ink": {
         "role": "neutral",
-        "displayName": "Paper Ink",
-        "canonical": "#1b1b1d",
-        "oklch": "oklch(22.3% 0.004 286.1)",
+        "displayName": "Plate Ink",
+        "canonical": "#12203a",
+        "oklch": "oklch(24.6% 0.053 261.8)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262627",
-          "#454547",
-          "#666668",
-          "#89898b",
-          "#aeaeb0",
-          "#d1d1d2",
-          "#eeeeef"
+          "#0f1622",
+          "#24334e",
+          "#425370",
+          "#637594",
+          "#8699ba",
+          "#abbfe1",
+          "#d4dff0",
+          "#ebf2ff"
         ]
       },
       "paper-muted": {
         "role": "neutral",
-        "displayName": "Paper Muted",
-        "canonical": "#5d5d63",
-        "oklch": "oklch(48.0% 0.010 286.0)",
+        "displayName": "Plate Muted",
+        "canonical": "#465672",
+        "oklch": "oklch(45.1% 0.050 261.4)",
         "tonalRamp": [
-          "#0b0b0c",
-          "#262629",
-          "#444449",
-          "#65656b",
-          "#88888f",
-          "#adadb3",
-          "#d0d0d5",
-          "#eeeef1"
+          "#101622",
+          "#24334d",
+          "#43536f",
+          "#647593",
+          "#8799b8",
+          "#acbfdf",
+          "#d5dfef",
+          "#ebf2fe"
+        ]
+      },
+      "brand": {
+        "role": "primary",
+        "displayName": "Capsule Blue",
+        "canonical": "#1657d9",
+        "oklch": "oklch(50.4% 0.209 262.2)",
+        "tonalRamp": [
+          "#001040",
+          "#00287d",
+          "#0143c1",
+          "#2869ec",
+          "#5d94fe",
+          "#9bbefe",
+          "#cedffe",
+          "#ebf2ff"
+        ]
+      },
+      "brand-hi": {
+        "role": "primary",
+        "displayName": "Capsule Blue Deep",
+        "canonical": "#0f46b8",
+        "oklch": "oklch(44.0% 0.188 262.4)",
+        "tonalRamp": [
+          "#001040",
+          "#00277f",
+          "#0f46b8",
+          "#336ce1",
+          "#5e94ff",
+          "#9bbeff",
+          "#cddfff",
+          "#ebf2fe"
+        ]
+      },
+      "on-brand": {
+        "role": "primary",
+        "displayName": "On Blue White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#161616",
+          "#333333",
+          "#525252",
+          "#747474",
+          "#989898",
+          "#bebebe",
+          "#dedede",
+          "#f2f2f2"
+        ]
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e6efff",
+        "oklch": "oklch(95.0% 0.024 262.1)",
+        "tonalRamp": [
+          "#13161c",
+          "#2c333f",
+          "#4b5360",
+          "#6d7583",
+          "#9099a7",
+          "#b6becd",
+          "#dadee6",
+          "#edf2fa"
         ]
       },
       "lieu": {
         "role": "secondary",
-        "displayName": "Sky Plastic",
-        "canonical": "#4fb3ff",
-        "oklch": "oklch(74.0% 0.144 244.6)",
+        "displayName": "Lieu Teal",
+        "canonical": "#0ea5a8",
+        "oklch": "oklch(65.6% 0.110 197.1)",
         "tonalRamp": [
-          "#040c14",
-          "#012944",
-          "#00487c",
-          "#006baf",
-          "#2590d9",
-          "#61b6f9",
-          "#9bd8ff",
-          "#cff4ff"
+          "#011a1b",
+          "#013b3c",
+          "#045f61",
+          "#098587",
+          "#21adb0",
+          "#56d3d6",
+          "#b4eaeb",
+          "#c8feff"
         ]
       },
       "objet": {
-        "role": "primary",
-        "displayName": "Gacha Yellow",
-        "canonical": "#ffd23f",
-        "oklch": "oklch(87.9% 0.162 90.9)",
+        "role": "secondary",
+        "displayName": "Objet Amber",
+        "canonical": "#f4b400",
+        "oklch": "oklch(80.8% 0.166 82.7)",
         "tonalRamp": [
-          "#0f0b02",
-          "#342400",
-          "#5e3f00",
-          "#875f00",
-          "#ae8300",
-          "#d0a926",
-          "#ebcf7c",
-          "#feeebe"
-        ]
-      },
-      "objet-lit": {
-        "role": "primary",
-        "displayName": "Lit Yellow",
-        "canonical": "#ffdc66",
-        "oklch": "oklch(90.2% 0.141 92.8)",
-        "tonalRamp": [
-          "#0e0b03",
-          "#312500",
-          "#5a4100",
-          "#816200",
-          "#a78500",
-          "#c9ab44",
-          "#e6d088",
-          "#fbeec5"
+          "#1f1400",
+          "#432f02",
+          "#6b4d01",
+          "#956d04",
+          "#c28f09",
+          "#f1b203",
+          "#f9da9f",
+          "#fff0d5"
         ]
       },
       "groupe": {
         "role": "secondary",
-        "displayName": "Tomato Plastic",
-        "canonical": "#ff6159",
-        "oklch": "oklch(69.6% 0.194 26.3)",
+        "displayName": "Groupe Tomato",
+        "canonical": "#e5483f",
+        "oklch": "oklch(62.4% 0.195 27.5)",
         "tonalRamp": [
-          "#160605",
-          "#490d0c",
-          "#840a11",
-          "#b92224",
-          "#e74b45",
-          "#ff7c72",
-          "#ffafa4",
-          "#ffdcd4"
+          "#320001",
+          "#650105",
+          "#9e010b",
+          "#ce302b",
+          "#f95c50",
+          "#fea195",
+          "#ffd2cb",
+          "#ffedeb"
+        ]
+      },
+      "perso": {
+        "role": "secondary",
+        "displayName": "Perso Mint",
+        "canonical": "#2fae6b",
+        "oklch": "oklch(66.7% 0.148 155.2)",
+        "tonalRamp": [
+          "#001c0c",
+          "#023e21",
+          "#026337",
+          "#018b4f",
+          "#35b26f",
+          "#62d993",
+          "#b8edc9",
+          "#d2ffe0"
+        ]
+      },
+      "champion": {
+        "role": "secondary",
+        "displayName": "Champion Violet",
+        "canonical": "#8a5cf0",
+        "oklch": "oklch(60.0% 0.212 293.3)",
+        "tonalRamp": [
+          "#1b0240",
+          "#3d0082",
+          "#5e23b9",
+          "#7f4fe2",
+          "#9f7cfe",
+          "#c0b0fe",
+          "#dfd8fe",
+          "#f2f0fe"
+        ]
+      },
+      "people": {
+        "role": "secondary",
+        "displayName": "Personnalité Orange",
+        "canonical": "#f07f1c",
+        "oklch": "oklch(71.1% 0.169 54.2)",
+        "tonalRamp": [
+          "#270e00",
+          "#512501",
+          "#7f3e01",
+          "#b15902",
+          "#e57503",
+          "#ffa568",
+          "#fed4ba",
+          "#ffeee4"
         ]
       },
       "capsule-silver": {
-        "role": "secondary",
-        "displayName": "Closed Silver",
+        "role": "neutral",
+        "displayName": "Closed Capsule Silver",
         "canonical": "#c3c6cd",
         "oklch": "oklch(82.6% 0.010 267.3)",
         "tonalRamp": [
-          "#0b0b0c",
-          "#252629",
-          "#434549",
-          "#63666c",
-          "#868990",
-          "#abaeb4",
-          "#cfd1d6",
-          "#edeef1"
+          "#151618",
+          "#303338",
+          "#505258",
+          "#72747b",
+          "#95989f",
+          "#bbbec5",
+          "#dcdee1",
+          "#f0f2f5"
         ]
       },
-      "alert": {
-        "role": "neutral",
-        "displayName": "Soft Alert",
-        "canonical": "#ff958e",
-        "oklch": "oklch(78.0% 0.129 24.5)",
+      "danger": {
+        "role": "secondary",
+        "displayName": "Alert Red",
+        "canonical": "#c2271b",
+        "oklch": "oklch(52.9% 0.192 29.5)",
         "tonalRamp": [
-          "#120807",
-          "#3f1917",
-          "#712b29",
-          "#a14541",
-          "#cb6762",
-          "#ee908a",
-          "#ffbcb5",
-          "#ffe2de"
+          "#320000",
+          "#650100",
+          "#9e0501",
+          "#cd3326",
+          "#f85e4c",
+          "#ffa192",
+          "#ffd2ca",
+          "#feeeeb"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Home page headline only."
+        "purpose": "Home page headline (h1) in M PLUS Rounded 1c 800."
       },
       "ticket": {
         "displayName": "Ticket",
@@ -256,15 +400,15 @@
       },
       "code": {
         "displayName": "Game Code",
-        "purpose": "Generated game code in the paper code box; tabular, tracked +0.06em."
+        "purpose": "Generated room code on the label plate; tabular numerals."
       },
       "headline": {
         "displayName": "Verdict",
-        "purpose": "The verdict line on the paper verdict card."
+        "purpose": "The verdict line on the verdict plate."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Panel headings and the brand wordmark."
+        "purpose": "Panel headings (h2) and the wordmark."
       },
       "body": {
         "displayName": "Body",
@@ -278,6 +422,10 @@
         "displayName": "Label",
         "purpose": "Form labels, phase names, status values at 800."
       },
+      "spec": {
+        "displayName": "Spec Label",
+        "purpose": "Small uppercase printed tags (Fiche, Code salon, Unité de jeu, No. n), tracked +0.1em, tabular."
+      },
       "button": {
         "displayName": "Button",
         "purpose": "Every button and the coin dial at 800."
@@ -290,82 +438,82 @@
     "shadows": [
       {
         "name": "tab-lift",
-        "value": "0 1px 3px rgba(0,0,0,.4)",
-        "purpose": "Selected tab segment only; the one cast shadow in the system."
+        "value": "0 1px 2px rgba(18,32,58,.14)",
+        "purpose": "Selected tab and mode segment only: a hairline lift on the pill."
+      },
+      {
+        "name": "panel-edge",
+        "value": "0 1px 0 rgba(18,32,58,.04)",
+        "purpose": "Panels: a barely there bottom edge; separation comes from the 1px seam, not from shadow."
+      },
+      {
+        "name": "topbar-seam",
+        "value": "0 1px 0 #ffffff, 0 2px 0 #aab6c6",
+        "purpose": "Top bar under its 2px blue line: a stacked hairline, no blur."
+      },
+      {
+        "name": "field-halo",
+        "value": "0 0 0 3px color-mix(in srgb,#1657d9 25%,transparent)",
+        "purpose": "Focus halo on text inputs, with the blue border."
       },
       {
         "name": "capsule-rim",
-        "value": "inset 0 0 0 calc(var(--cs)*.012) color-mix(in srgb,var(--cat) 70%,#fff)",
-        "purpose": "Colored rim on the clear top half of a category capsule."
+        "value": "inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,#12203a)",
+        "purpose": "Inked rim on both capsule halves."
       },
       {
-        "name": "capsule-lip",
+        "name": "capsule-well",
         "value": "inset 0 calc(var(--cs)*.035) 0 rgba(0,0,0,.25)",
-        "purpose": "Shade at the lip of an opened capsule's bottom half."
+        "purpose": "Inner shade on the open bottom half."
       },
       {
         "name": "focus-ring",
-        "value": "outline: 3px solid #ffd23f; outline-offset: 3px; border-radius: 8px",
-        "purpose": "Keyboard focus on every control."
+        "value": "3px solid #1657d9, offset 3px",
+        "purpose": "Keyboard focus on every control (outline, not shadow)."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "The single ease for all mechanical motion: fast start, soft landing."
+        "purpose": "The single exponential ease-out for every mechanical motion."
       },
       {
-        "name": "capsule-open",
-        "value": "transform .7s cubic-bezier(.16,1,.3,1)",
-        "purpose": "Capsule halves rotate apart: top translate(-3%,-40%) rotate(-10deg), bottom translate(2%,10%) rotate(4deg)."
+        "name": "twist-open",
+        "value": ".7s ease",
+        "purpose": "The capsule halves rotate apart: the one authored moment."
       },
       {
-        "name": "capsule-hover-twist",
-        "value": "rotate(-5deg) over .7s",
-        "purpose": "Closed capsule's top half twists on hover to invite opening."
+        "name": "ticket-slide",
+        "value": ".6s ease",
+        "purpose": "The ticket clip-path wipes down from the capsule."
       },
       {
-        "name": "ticket-reveal",
-        "value": ".6s cubic-bezier(.16,1,.3,1)",
-        "purpose": "Ticket row grows 0fr to 1fr, clip-path wipes top to bottom, slip rises 14px into place."
-      },
-      {
-        "name": "dial-knob",
-        "value": "transform .6s cubic-bezier(.16,1,.3,1)",
-        "purpose": "Knob turns 90deg on dial hover."
-      },
-      {
-        "name": "spy-mark-fade",
-        "value": "opacity .4s .15s",
-        "purpose": "The ? inside the clear capsule fades in after the halves start moving."
-      },
-      {
-        "name": "control-feedback",
-        "value": ".15s",
-        "purpose": "Button color, border and 1px press."
+        "name": "press",
+        "value": ".15s ease",
+        "purpose": "Button press and hover color change."
       },
       {
         "name": "reduced-motion",
-        "value": "@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important}}",
-        "purpose": "All transitions removed; states switch instantly."
+        "value": "transition: none",
+        "purpose": "With prefers-reduced-motion: reduce, transitions are off and entrance animations never run."
       }
     ],
     "breakpoints": [
       {
         "name": "phone",
         "value": "520px",
-        "purpose": "max-width: short status labels, tighter padding, 170px game capsule."
+        "purpose": "Tightest layout: single column, thin machine bar, smaller padding."
       },
       {
         "name": "small",
         "value": "640px",
-        "purpose": "max-width: capsule shelf to two columns, how-to steps stack."
+        "purpose": "Showcase and plastic rows reflow."
       },
       {
         "name": "split",
         "value": "900px",
-        "purpose": "min-width: two work areas (340-420px left, flexible right), sticky capsule at 84px, 260px game capsule."
+        "purpose": "Two work areas: capsule machine left (sticky), round right; below it is a thin bar."
       }
     ]
   },
@@ -374,17 +522,17 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one yellow action of a phase panel: generate code, launch, join, go to vote.",
+      "description": "The one blue action of a phase panel: create the room, launch, join, go to vote. A full pill.",
       "html": "<button class=\"ds-btn\">Passer au vote</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:12px 18px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1rem;cursor:pointer;background:var(--objet,#ffd23f);color:var(--paper-ink,#1b1b1d);transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}.ds-btn:hover{background:#ffdc66}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--objet,#ffd23f);outline-offset:3px}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:12px 22px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1rem;cursor:pointer;background:#1657d9;color:#fff;transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}.ds-btn:hover{background:#0f46b8}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-btn:disabled{background:transparent;color:#5b677d;border:1px dashed #8793a6;cursor:not-allowed}"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
-      "refersTo": "button-ghost-small",
-      "description": "Secondary controls on graphite: previous round, quit, bulk toggles.",
+      "refersTo": "button-ghost",
+      "description": "Secondary controls: previous round, quit, bulk toggles. Outlined pill, blue wash on hover.",
       "html": "<button class=\"ds-btn-ghost\">Quitter la partie</button>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;border:1px solid var(--seam,#3a3a3d);border-radius:10px;padding:8px 12px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.875rem;cursor:pointer;background:transparent;color:var(--ink,#f5f3ee);transition:border-color .15s,background-color .15s}.ds-btn-ghost:hover{border-color:var(--muted,#adadb2);background:#2c2c2f}.ds-btn-ghost:focus-visible{outline:3px solid var(--objet,#ffd23f);outline-offset:3px}.ds-btn-ghost:disabled{opacity:.4;cursor:not-allowed}"
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;border:1px solid #d3dbe6;border-radius:999px;padding:8px 14px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.875rem;cursor:pointer;background:transparent;color:#12203a;transition:border-color .15s,background-color .15s}.ds-btn-ghost:hover{border-color:#1657d9;background:#e6efff}.ds-btn-ghost:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-btn-ghost:disabled{color:#5b677d;border:1px dashed #8793a6;cursor:not-allowed}"
     },
     {
       "name": "Coin Dial",
@@ -392,136 +540,131 @@
       "refersTo": "dial",
       "description": "The pull lever for the next round; the knob turns a quarter on hover. Used only for Manche suivante.",
       "html": "<button class=\"ds-dial\"><span class=\"ds-knob\" aria-hidden=\"true\"></span>Manche suivante</button>",
-      "css": ".ds-dial{display:inline-flex;align-items:center;gap:12px;background:var(--objet,#ffd23f);color:var(--paper-ink,#1b1b1d);border:0;border-radius:999px;padding:8px 20px 8px 8px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1rem;cursor:pointer}.ds-dial:hover{background:#ffdc66}.ds-dial:focus-visible{outline:3px solid var(--objet,#ffd23f);outline-offset:3px}.ds-knob{width:40px;height:40px;border-radius:50%;background:var(--paper,#fbfaf7);position:relative;flex:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-knob::after{content:'';position:absolute;left:8px;right:8px;top:17px;height:6px;border-radius:3px;background:var(--paper-ink,#1b1b1d)}.ds-dial:hover .ds-knob{transform:rotate(90deg)}"
+      "css": ".ds-dial{display:inline-flex;align-items:center;gap:12px;background:#1657d9;color:#fff;border:0;border-radius:999px;padding:8px 20px 8px 8px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1rem;cursor:pointer}.ds-dial:hover{background:#0f46b8}.ds-dial:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-knob{width:40px;height:40px;border-radius:50%;background:#e9f1ff;position:relative;flex:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-knob::after{content:'';position:absolute;left:8px;right:8px;top:17px;height:6px;border-radius:3px;background:#12203a}.ds-dial:hover .ds-knob{transform:rotate(90deg)}"
     },
     {
       "name": "Category Capsule",
       "kind": "custom",
       "refersTo": "capsule",
-      "description": "Signature object: clear tinted top, category-colored bottom. Lieu blue shown; hover twists it open.",
-      "html": "<span class=\"ds-capsule\" style=\"--cat:#4fb3ff\" tabindex=\"0\"><span class=\"ds-half ds-top\"></span><span class=\"ds-half ds-bottom\"></span></span>",
-      "css": ".ds-capsule{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-capsule .ds-half{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);transition:transform .7s cubic-bezier(.16,1,.3,1)}.ds-capsule .ds-top{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;transform-origin:50% 100%;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.75) 0 7%,transparent 8%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 60%),color-mix(in srgb,var(--cat) 30%,transparent);box-shadow:inset 0 0 0 calc(var(--cs)*.012) color-mix(in srgb,var(--cat) 70%,#fff)}.ds-capsule .ds-top::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:var(--cat);filter:brightness(.8)}.ds-capsule .ds-bottom{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);transform-origin:50% 0;background:radial-gradient(circle at 72% 38%,rgba(255,255,255,.6) 0 5%,transparent 6%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(255,255,255,.12)),var(--cat)}.ds-capsule:hover .ds-top,.ds-capsule:focus-visible .ds-top{transform:translate(-3%,-40%) rotate(-10deg)}.ds-capsule:hover .ds-bottom,.ds-capsule:focus-visible .ds-bottom{transform:translate(2%,10%) rotate(4deg)}.ds-capsule:focus-visible{outline:3px solid var(--objet,#ffd23f);outline-offset:3px;border-radius:8px}"
+      "description": "Signature object: clear tinted top half, category-plastic bottom half, a numbered No. plate. Lieu teal shown; hover twists it open.",
+      "html": "<span class=\"ds-capsule\" style=\"--cat:#0ea5a8\" tabindex=\"0\"><span class=\"ds-half ds-top\"></span><span class=\"ds-half ds-bottom\"></span></span>",
+      "css": ".ds-capsule{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-capsule .ds-half{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);transition:transform .7s cubic-bezier(.16,1,.3,1)}.ds-capsule .ds-top{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;transform-origin:50% 100%;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.75) 0 7%,transparent 8%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 60%),color-mix(in srgb,var(--cat) 30%,transparent);box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,#12203a)}.ds-capsule .ds-top::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:var(--cat);filter:brightness(.8)}.ds-capsule .ds-bottom{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);transform-origin:50% 0;background:radial-gradient(circle at 72% 38%,rgba(255,255,255,.6) 0 5%,transparent 6%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(255,255,255,.12)),var(--cat);box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,#12203a)}.ds-capsule .ds-bottom::after{content:'No. 1';position:absolute;left:50%;top:calc(var(--cs)*.22);transform:translateX(-50%);padding:.15em .7em;border-radius:99px;background:#e9f1ff;color:#12203a;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}.ds-capsule:hover .ds-top,.ds-capsule:focus-visible .ds-top{transform:translate(-3%,-40%) rotate(-10deg)}.ds-capsule:hover .ds-bottom,.ds-capsule:focus-visible .ds-bottom{transform:translate(2%,10%) rotate(4deg)}.ds-capsule:focus-visible{outline:3px solid #1657d9;outline-offset:3px;border-radius:8px}"
     },
     {
       "name": "Spy Capsule",
       "kind": "custom",
       "refersTo": "capsule",
-      "description": "The spy's empty capsule: clear plastic, white outline and band, a pop-face question mark inside.",
+      "description": "The spy's empty capsule: clear plastic with an ink outline and band, a question mark inside.",
       "html": "<span class=\"ds-spy\"><span class=\"ds-h ds-t\"></span><span class=\"ds-h ds-b\"></span><span class=\"ds-q\">?</span></span>",
-      "css": ".ds-spy{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-spy .ds-h{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);border:3px solid rgba(255,255,255,.78);box-sizing:border-box}.ds-spy .ds-t{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;border-bottom:0;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.55) 0 7%,transparent 8%),rgba(255,255,255,.07)}.ds-spy .ds-t::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:rgba(255,255,255,.78)}.ds-spy .ds-b{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);border-top:0;background:rgba(255,255,255,.05)}.ds-spy .ds-q{position:absolute;inset:calc(var(--cs)*.3) 0 calc(var(--cs)*.2);display:grid;place-items:center;font-family:'Mochiy Pop One','M PLUS Rounded 1c',system-ui,sans-serif;font-size:calc(var(--cs)*.32);color:rgba(255,255,255,.88)}"
+      "css": ".ds-spy{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-spy .ds-h{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);border:3px solid #12203a;box-sizing:border-box}.ds-spy .ds-t{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;border-bottom:0;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.8) 0 7%,transparent 8%),rgba(18,32,58,.05)}.ds-spy .ds-t::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:#12203a}.ds-spy .ds-b{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);border-top:0;background:rgba(18,32,58,.05)}.ds-spy .ds-q{position:absolute;inset:calc(var(--cs)*.3) 0 calc(var(--cs)*.2);display:grid;place-items:center;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:calc(var(--cs)*.32);color:#12203a}"
     },
     {
       "name": "Ticket",
       "kind": "card",
       "refersTo": "ticket",
-      "description": "The paper slip from the opened capsule: card name in the pop face, category dot and anime below.",
-      "html": "<div class=\"ds-ticket\"><span class=\"ds-ticket-name\">La planète Namek</span><span class=\"ds-ticket-sub\"><span class=\"ds-dot\"></span>Lieu · Dragon Ball</span></div>",
-      "css": ".ds-ticket{background:var(--paper,#fbfaf7);color:var(--paper-ink,#1b1b1d);border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:360px}.ds-ticket-name{font-family:'Mochiy Pop One','M PLUS Rounded 1c',system-ui,sans-serif;font-size:2.25rem;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}.ds-ticket-sub{display:inline-flex;align-items:center;gap:8px;color:var(--paper-muted,#5d5d63);font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800}.ds-dot{width:12px;height:12px;border-radius:50%;background:var(--lieu,#4fb3ff)}"
+      "description": "The label plate slipped out of the opened capsule: card name in the display face, category dot and universe below. Sample from another anime, neutral.",
+      "html": "<div class=\"ds-ticket\"><span class=\"ds-ticket-name\">Le Pays du Feu</span><span class=\"ds-ticket-sub\"><span class=\"ds-dot\"></span>Lieu · Naruto</span></div>",
+      "css": ".ds-ticket{background:#e9f1ff;color:#12203a;border:1.5px solid #1657d9;border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:360px}.ds-ticket::before{content:'Fiche';font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#465672}.ds-ticket-name{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:2.25rem;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}.ds-ticket-sub{display:inline-flex;align-items:center;gap:8px;color:#465672;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800}.ds-dot{width:12px;height:12px;border-radius:50%;background:#0ea5a8}"
     },
     {
       "name": "Phase Stepper",
       "kind": "nav",
       "refersTo": "phase-stepper",
-      "description": "Three-segment track for the round: current phase yellow, done phases ink, upcoming muted.",
+      "description": "Three-segment pill track for the round: current phase solid blue, done phases ink, upcoming muted.",
       "html": "<div class=\"ds-phases\"><span class=\"ds-phase ds-done\">Discussion</span><span class=\"ds-phase ds-on\" aria-current=\"step\">Vote</span><span class=\"ds-phase\">Résultat</span></div>",
-      "css": ".ds-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--machine,#1a1a1c);border:1px solid var(--seam,#3a3a3d);border-radius:12px;padding:4px;min-width:360px}.ds-phase{text-align:center;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.875rem;color:var(--muted,#adadb2);padding:8px 4px;border-radius:9px}.ds-phase.ds-done{color:var(--ink,#f5f3ee)}.ds-phase.ds-on{background:var(--objet,#ffd23f);color:var(--paper-ink,#1b1b1d)}"
+      "css": ".ds-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eef2f7;border:1px solid #d3dbe6;border-radius:12px;padding:4px;min-width:360px}.ds-phase{text-align:center;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.875rem;color:#4a5870;padding:8px 4px;border-radius:9px}.ds-phase.ds-done{color:#12203a}.ds-phase.ds-on{background:#1657d9;color:#fff}"
     },
     {
       "name": "Verdict Card",
       "kind": "card",
       "refersTo": "verdict-card",
-      "description": "Paper card announcing the round's winner with a small capsule and the answer; a cancelled round shows a neutral silver closed capsule instead, with no vote count.",
-      "html": "<div class=\"ds-verdict\"><span class=\"ds-mini\"></span><div><span class=\"ds-big\">Les agents gagnent</span><p>Joueur 1 a été démasqué et s'est trompé. La capsule était <b>La planète Namek</b>.</p></div></div>",
-      "css": ".ds-verdict{display:flex;gap:16px;align-items:center;background:var(--paper,#fbfaf7);color:var(--paper-ink,#1b1b1d);border-radius:12px;padding:18px;max-width:520px}.ds-mini{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,#4fb3ff 30%,#fbfaf7) 0 48%,#3d8fcc 48% 54%,#4fb3ff 54%)}.ds-big{font-family:'Mochiy Pop One','M PLUS Rounded 1c',system-ui,sans-serif;font-size:1.4rem;line-height:1.2}.ds-verdict p{margin:4px 0 0;color:var(--paper-muted,#5d5d63);font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:500}.ds-verdict b{color:var(--paper-ink,#1b1b1d);font-weight:800}"
+      "description": "Label plate announcing the round's winner with a small capsule and the answer; a cancelled round shows a neutral silver closed capsule and no vote count.",
+      "html": "<div class=\"ds-verdict\"><span class=\"ds-mini\"></span><div><span class=\"ds-big\">Les agents gagnent</span><p>Joueur 1 a été démasqué et s'est trompé. La capsule était <b>Le Pays du Feu</b>.</p></div></div>",
+      "css": ".ds-verdict{display:flex;gap:16px;align-items:center;background:#e9f1ff;color:#12203a;border:1.5px solid #1657d9;border-radius:12px;padding:18px;max-width:520px}.ds-mini{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,#0ea5a8 30%,#fff) 0 48%,#0b8386 48% 54%,#0ea5a8 54%);box-shadow:inset 0 0 0 2px #12203a}.ds-big{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}.ds-verdict p{margin:4px 0 0;color:#465672;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:500}.ds-verdict b{color:#12203a;font-weight:800}"
     },
     {
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Recessed graphite well; focus turns the border yellow.",
-      "html": "<label class=\"ds-field\"><span>Code de la partie</span><input class=\"ds-input\" placeholder=\"NEKO-05-CN3\"></label>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.875rem;color:var(--ink,#f5f3ee);max-width:320px}.ds-input{background:var(--machine,#1a1a1c);border:1px solid var(--seam,#3a3a3d);color:var(--ink,#f5f3ee);border-radius:10px;padding:11px 12px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:500;font-size:1rem}.ds-input::placeholder{color:#8c8c92}.ds-input:hover{border-color:var(--seam-hi,#4a4a4e)}.ds-input:focus{border-color:var(--objet,#ffd23f);outline:none}"
+      "description": "Pseudo and room-code input: lab-floor fill, 1px control edge, blue border and soft blue halo on focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Ton pseudo\" aria-label=\"Ton pseudo\">",
+      "css": ".ds-input{background:#eef2f7;border:1px solid #8793a6;color:#12203a;border-radius:14px;padding:11px 14px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:500;font-size:1rem;width:260px}.ds-input:hover{border-color:#4a5870}.ds-input:focus-visible{border-color:#1657d9;outline:3px solid #1657d9;outline-offset:2px}.ds-input::placeholder{color:#5b677d}"
     },
     {
       "name": "Tabs",
       "kind": "nav",
       "refersTo": "tabs",
-      "description": "Home setup tabs; the selected tab rises as a shell-tone segment.",
-      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Créer</button><button role=\"tab\" aria-selected=\"false\">Animés</button><button role=\"tab\" aria-selected=\"false\">Rejoindre</button></div>",
-      "css": ".ds-tabs{display:flex;gap:4px;background:var(--machine,#1a1a1c);border:1px solid var(--seam,#3a3a3d);border-radius:12px;padding:4px;min-width:360px}.ds-tabs button{flex:1;background:transparent;border:0;color:var(--muted,#adadb2);font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.95rem;padding:9px 8px;border-radius:9px;cursor:pointer}.ds-tabs button:hover{color:var(--ink,#f5f3ee)}.ds-tabs button:focus-visible{outline:3px solid var(--objet,#ffd23f);outline-offset:3px}.ds-tabs button[aria-selected=true]{background:var(--shell,#242426);color:var(--ink,#f5f3ee);box-shadow:0 1px 3px rgba(0,0,0,.4)}"
+      "description": "Pill-segmented switch (Créer, Rejoindre, Thèmes); the selected segment is an enamel white pill with a hairline lift.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Créer</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Rejoindre</button></div>",
+      "css": ".ds-tabs{display:flex;gap:4px;background:#eef2f7;border:1px solid #d3dbe6;border-radius:999px;padding:4px;width:300px}.ds-tab{flex:1;background:transparent;border:0;color:#4a5870;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.95rem;padding:9px 8px;border-radius:999px;cursor:pointer}.ds-tab:hover{color:#12203a}.ds-tab[aria-selected=true]{background:#fff;color:#12203a;box-shadow:0 1px 2px rgba(18,32,58,.14)}.ds-tab:focus-visible{outline:3px solid #1657d9;outline-offset:3px}"
     },
     {
       "name": "Vote Tile",
-      "kind": "chip",
+      "kind": "button",
       "refersTo": "vote-tile",
-      "description": "One tile per player in the vote grid; hover marks it yellow, the chosen tile carries a small \"Ton vote\" caption, and the grid is a single full-width column on phones.",
-      "html": "<button class=\"ds-vote\">Joueur 3<small>Sam</small></button>",
-      "css": ".ds-vote{background:var(--machine,#1a1a1c);border:1px solid var(--seam,#3a3a3d);color:var(--ink,#f5f3ee);border-radius:12px;padding:12px 10px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;text-align:center;min-width:130px}.ds-vote small{display:block;font-weight:500;color:var(--muted,#adadb2);font-size:.8rem}.ds-vote:hover{border-color:var(--objet,#ffd23f)}.ds-vote:focus-visible{outline:3px solid var(--objet,#ffd23f);outline-offset:3px}"
+      "description": "One tile per player in the vote grid; tabular numerals, blue border when chosen.",
+      "html": "<button class=\"ds-vote\" aria-pressed=\"false\">Joueur 2</button>",
+      "css": ".ds-vote{background:#eef2f7;border:1px solid #8793a6;color:#12203a;border-radius:14px;padding:12px 18px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}.ds-vote:hover{border-color:#1657d9;background:#e6efff}.ds-vote[aria-pressed=true]{border:2px solid #1657d9;background:#e6efff}.ds-vote:focus-visible{outline:3px solid #1657d9;outline-offset:3px}"
     }
   ],
   "narrative": {
-    "northStar": "The Capsule Machine",
-    "overview": "Every round is a pull from a gachapon machine. The page is the machine's body: a matte graphite shell with soft seams, and the only bright things on it are the plastic capsules and the one yellow lever you pull next. Your card is the capsule you got, twisted open in private: the two halves rotate apart and a white paper ticket slides out with the name on it. The spy pulls a clear, empty capsule.\n\nThe system is dark, rounded and calm, built for a tab sitting next to Discord for an hour. Density is moderate: two work areas on desktop (the capsule and its ticket on the left, the round's phase on the right), one column on a phone. Color carries meaning, never decoration: three capsule plastics name the three card categories, paper white marks the thing you read, yellow marks the thing you press. The game screen shows no list of possible answers; the capsule and its ticket are the only content about the card.",
+    "northStar": "The Capsule Lab",
+    "overview": "Capsule Inc is a clean research lab that hands each player one sealed, numbered capsule. The page is the lab: white enamel panels on an off-white floor, hairline seams, pill-shaped controls, and exactly one confident blue for everything you press. The bright things are the capsule plastics, which name the card categories, and the pale blue label plates, which carry what you read. Your card is the capsule you were handed, twisted open in private: the halves rotate apart and a label plate slides out with the name. The spy gets a clear, empty capsule.\n\nThe system is light, rounded and calm, made for a tab sitting next to Discord for an hour. Two work areas on desktop (the capsule on the left, the round on the right), one column on a phone. Color carries meaning: plastics for category, blue for action, plate blue for reading, ink for structure. Nothing is borrowed: the logo, the capsules and the type are original or free-licensed.",
     "keyCharacteristics": [
-      "Graphite machine body in two tones, separated by 1px seams rather than shadows.",
-      "Capsule plastics as the category system: sky blue Lieu, yellow Objet, tomato Groupe, clear for the spy, silver while still closed.",
-      "White paper surfaces with dark ink for everything that is read as an outcome: the ticket, the verdict, the game code.",
-      "A pop rounded display face for names and headings over a rounded workhorse body at 500 and 800.",
-      "One springy ease for every mechanical motion; nothing moves when reduced motion is requested."
+      "White enamel and lab-floor surfaces separated by 1px seams, not shadows.",
+      "One blue (#1657d9) for every action, the focus ring and the brand pill; nothing else is blue.",
+      "Capsule plastics as the category system: teal Lieu, amber Objet, tomato Groupe, mint Personnage, violet Champion, orange Personnalité, clear for the spy, silver while closed.",
+      "Pale blue label plates with dark ink for everything read as an outcome: ticket, verdict, game code.",
+      "M PLUS Rounded 1c at 500 and 800, one family, with tabular numerals and small uppercase spec tags."
     ],
     "rules": [
       {
-        "name": "The Plastic Means Category Rule",
-        "body": "Sky blue, yellow and tomato are capsule plastics and each one names a category (Lieu, Objet, Groupe). Blue and red never appear as interface chrome; a fourth category would need a fourth plastic, not a reuse.",
+        "name": "Blue Is The Only Button",
+        "body": "Everything pressable is blue or an outlined pill that turns blue on hover. Each phase panel has exactly one solid blue action. No yellow, no second action color.",
         "section": "colors"
       },
       {
-        "name": "The One Lever Rule",
-        "body": "Yellow is the only interactive color. Each phase panel has exactly one yellow action; everything else is ghost, well or link.",
+        "name": "Plastic Means Category",
+        "body": "Teal, amber, tomato, mint, violet and orange are capsule plastics and each names one card category. They never appear as interface chrome; a new category needs a new plastic.",
         "section": "colors"
       },
       {
-        "name": "The Paper Reads Rule",
-        "body": "What a player must read as the answer (their card, the verdict, the game code) sits on paper with dark ink. Everything else lives on graphite.",
+        "name": "The Label Plate Reads",
+        "body": "What a player must read as the answer (their card, the verdict, the game code) sits on a pale blue plate with a 1.5px blue border and dark ink. Everything else lives on white or lab floor.",
         "section": "colors"
       },
       {
-        "name": "The Pop Face Names Things Rule",
-        "body": "Mochiy Pop One is for names and headings only: the headline, panel titles, the card name, the verdict, the code, the wordmark, and the \"?\" inside the spy capsule. It never sets body copy, labels or buttons.",
-        "section": "typography"
-      },
-      {
-        "name": "The Two Weights Rule",
-        "body": "Body text runs at 500, emphasis and controls at 800. Numbers that change (player, round, score, code) are tabular.",
-        "section": "typography"
-      },
-      {
-        "name": "The Seam Not Shadow Rule",
-        "body": "Panels, tiles and cards separate by tone and a 1px seam, never by drop shadow. Gloss and sheen belong to capsule plastic only.",
+        "name": "Seam Not Shadow",
+        "body": "Panels, tiles and plates separate by tone and a 1px seam. The only cast shadow is the hairline lift under the selected tab. Gloss belongs to capsule plastic only.",
         "section": "elevation"
       },
       {
-        "name": "The Round Machine Rule",
-        "body": "If it can be touched or read, its corners are rounded. Sharp corners do not exist in this world.",
+        "name": "Everything Is A Pill Or A Rounded Panel",
+        "body": "Controls and chips are full pills; panels, plates and fields are rounded rectangles of 10 to 20px. Sharp corners do not exist.",
         "section": "shapes"
+      },
+      {
+        "name": "Numbers Are Printed",
+        "body": "Numbers that change (player, round, score, code, No. n) are tabular numerals; capsule numbers read as printed uppercase tags, never as decoration.",
+        "section": "typography"
       }
     ],
     "dos": [
-      "Do give every card category its plastic: Lieu sky blue, Objet yellow, Groupe tomato, and draw the spy as a clear capsule with a white outline.",
+      "Do give every card category its plastic and draw the spy as a clear capsule with an ink outline.",
       "Do keep the closed capsule silver until the player opens it; category color appears only after the twist.",
-      "Do put the card name, the verdict and the game code on paper with paper ink.",
-      "Do keep one yellow action per phase panel; round navigation and quit stay small ghost buttons.",
-      "Do use the coin dial for the next-round pull and nothing else.",
-      "Do run every mechanical motion on the one ease (`cubic-bezier(.16,1,.3,1)`) and honor reduced motion by dropping transitions.",
-      "Do separate surfaces by graphite tone and 1px seams."
+      "Do put the card name, the verdict and the game code on a label plate.",
+      "Do keep one solid blue action per phase panel; navigation and quit stay small ghost pills.",
+      "Do keep the 3px blue focus ring on every control and respect reduced motion.",
+      "Do keep text at 4.5:1 or better on its surface, secondary text tinted blue-grey, never neutral grey."
     ],
     "donts": [
-      "Don't show a list of possible answers on the game screen; the user removed it because it made the spy's guess too easy.",
-      "Don't draw or embed anime artwork, logos or characters; anime and card names are text only.",
-      "Don't use blue or red for buttons, links, focus or status; they are capsule plastics.",
-      "Don't add drop shadows to panels, tiles or cards.",
-      "Don't set body copy, labels or buttons in Mochiy Pop One.",
-      "Don't reveal a card's category color on the closed capsule."
+      "Don't use any third-party logo, lettering, character, star-ball motif or artwork; the logo and favicons are original drawings.",
+      "Don't write the names of the source franchise or its corporation in the brand, logo, title or SEO. Spyfall and Undercover are mode names only.",
+      "Don't use yellow, or any plastic color, as an action color.",
+      "Don't nest cards, add eyebrow labels, number sections 01/02/03, or use gradient text or one-sided border bars.",
+      "Don't separate surfaces with drop shadows, hard offset shadows or zero-offset colored halos.",
+      "Don't use emoji or Unicode glyphs as icons; icons are inline SVG.",
+      "Don't show a list of possible answers on the game screen."
     ]
   }
 }

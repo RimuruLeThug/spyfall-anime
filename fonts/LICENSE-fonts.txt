@@ -1,9 +1,8 @@
-Polices embarquées (sous-ensembles latins au format WOFF) :
+Police embarquée (sous-ensembles latins au format WOFF) :
 
-- Mochiy Pop One : Copyright 2020 The MochiyPop Project Authors (https://github.com/fontdasu/Mochiypop)
 - M PLUS Rounded 1c : Copyright 2016 The Rounded M+ Project Authors.
 
-Source : dépôt google/fonts (ofl/mochiypopone, ofl/mplusrounded1c). Les deux sont sous licence SIL Open Font License 1.1, reproduite ci-dessous.
+Source : dépôt google/fonts (ofl/mplusrounded1c). Elle est sous licence SIL Open Font License 1.1, reproduite ci-dessous.
 
 ----
 

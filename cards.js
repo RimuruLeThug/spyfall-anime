@@ -170,7 +170,7 @@ function wordProblem(word,givenWords,ownName){
   var w=String(word==null?'':word);
   if(!w)return 'Écris ton mot.';
   if(w.length>30)return '30 caractères maximum.';
-  if(/\s/.test(w))return "Un seul mot, sans espace. Les tirets et les apostrophes passent (Super-Saiyan, l'épée).";
+  if(/\s/.test(w))return "Un seul mot, sans espace. Les tirets et les apostrophes passent (arc-en-ciel, l'épée).";
   if(!/^[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*$/u.test(w)||!/\p{L}/u.test(w))return "Un mot contient au moins une lettre. Chiffres, tiret et apostrophe sont acceptés en plus.";
   // Forme simplifiée : sans élision initiale (l', d', qu'), sans accents ni signes, sans s ou x final après 3 lettres.
   function simple(s){

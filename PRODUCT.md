@@ -16,7 +16,7 @@ A group of 3 to 5 friends playing together on a Discord voice call. Every player
 
 ## Product Purpose
 
-Two game modes, chosen by the host when creating the room. **Spyfall** with anime content: each round, every player gets the same anime place, object, group or character, except the spy. The spy only knows which of the four categories it is. Players ask each other questions on voice, then vote. **Undercover**: everyone gets the same character except one player, who gets a close one and is not told; players give one word each, twice, then vote. The game is inspired by the Spyfall videos of the French YouTubers Sunroof Geeky and Reyd.
+Capsule Inc is the site that hosts two game modes, chosen by the host when creating the room. **Spyfall** with anime content: each round, every player gets the same anime place, object, group or character, except the spy. The spy only knows which of the four categories it is. Players ask each other questions on voice, then vote. **Undercover**: everyone gets the same character except one player, who gets a close one and is not told; players give one word each, twice, then vote. The game is inspired by the Spyfall videos of the French YouTubers Sunroof Geeky and Reyd.
 
 Success: the group plays round after round without friction, and nobody's card is exposed by accident.
 
@@ -53,11 +53,11 @@ No public Spyfall site offers anime cards with this round flow. No account: a 4-
 
 ## Brand Commitments
 
-Name: "Spyfall Anime". Voice: casual French between friends, tutoiement.
+Name: "Capsule Inc", a playful fan nod; the site is an unofficial tribute. Never use the source's name, logo, lettering, characters or artwork. Spyfall and Undercover are mode names only. Voice: casual French between friends, tutoiement.
 
 ## Evidence on Hand
 
-The card list in `index.html`, curated by the user. No screenshots, testimonials or other assets exist; none may be invented.
+The card list in `cards.js` and the pair list in `undercover.js`, curated by the user. The logo, the favicons and `og.png` are original, generated from code (SVG and HTML rendered with headless Chrome); no third-party imagery. No screenshots, testimonials or other assets exist; none may be invented.
 
 ## Product Principles
 
@@ -68,7 +68,7 @@ The card list in `index.html`, curated by the user. No screenshots, testimonials
 
 ## Accessibility & Inclusion
 
-Keyboard-operable controls and readable contrast. Played on desktop Chrome, should still work on a phone.
+Light theme only. AA contrast (4.5:1 for text, 3:1 for large text and non-text marks), keyboard-operable controls with a visible focus ring, and reduced motion respected. Played on desktop Chrome, should still work on a phone.
 
 ## Card repetition
 

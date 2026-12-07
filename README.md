@@ -1,8 +1,8 @@
-# Spyfall Anime
+# Capsule Inc
 
-Spyfall façon anime, à jouer entre potes sur Discord. Chaque manche, tout le monde tire la même capsule (un lieu, un objet, un groupe ou un personnage d'un animé), sauf l'espion, qui sait seulement de quelle catégorie il s'agit.
+Un site avec deux jeux d'espion à jouer entre potes sur Discord : Spyfall version anime et Undercover. Dans le Spyfall, chaque manche, tout le monde tire la même capsule (un lieu, un objet, un groupe ou un personnage d'un animé), sauf l'espion, qui sait seulement de quelle catégorie il s'agit.
 
-Pas de compte, pas de serveur : les capsules sont calculées à partir du code de la partie. Même code, même numéro et même manche donnent la même capsule sur tous les écrans.
+Pas de compte : un code de salon à 4 lettres et un pseudo suffisent. Les salons vivent côté serveur (Redis) et le serveur est la seule source de vérité : chaque joueur ne reçoit que sa propre carte.
 
 ## Jouer
 
@@ -35,13 +35,17 @@ Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En
 
 Le projet Vercel `spyfall-anime` est relié à ce dépôt : chaque push sur `main` redéploie https://spyfall-anime.vercel.app.
 
+## Marque
+
+Capsule Inc est un projet de fan, gratuit et non officiel : un petit clin d'œil, sans lien avec les auteurs ni les éditeurs des œuvres citées. Le logo (une capsule bleue et blanche), les favicons et `og.png` sont des créations originales dessinées pour le site, sans aucune illustration ni lettrage tiers ; seules des polices libres sont utilisées. Spyfall et Undercover sont uniquement les noms des deux modes de jeu.
+
 ## SEO
 
-Les balises de la page (titre, description, aperçu de partage `og.png`, données structurées), `robots.txt` et `sitemap.xml` pointent vers `https://spyfall-anime.vercel.app/`. Si Vercel donne une autre adresse, ou si tu branches un nom de domaine, remplace cette adresse dans `index.html`, `robots.txt` et `sitemap.xml`.
+Le nom du site pour Google est « Capsule Inc » (données structurées `WebSite`). Les balises de la page (titre, description, aperçu de partage `og.png`, données structurées), `robots.txt` et `sitemap.xml` pointent vers `https://spyfall-anime.vercel.app/`. Si Vercel donne une autre adresse, ou si tu branches un nom de domaine, remplace cette adresse dans `index.html`, `robots.txt` et `sitemap.xml`.
 
 ## Polices
 
-Mochiy Pop One et M PLUS Rounded 1c sont embarquées dans `fonts/` (sous-ensembles latins, licence SIL OFL 1.1, voir `fonts/LICENSE-fonts.txt`).
+M PLUS Rounded 1c est embarquée dans `fonts/` (sous-ensembles latins, licence SIL OFL 1.1, voir `fonts/LICENSE-fonts.txt`).
 
 ## Modifier les cartes
 

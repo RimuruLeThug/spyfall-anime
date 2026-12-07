@@ -3,39 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spyfall Anime : le jeu de l'espion version anime, en ligne et gratuit</title>
+<title>Capsule Inc : Spyfall et Undercover en ligne, les jeux d'espion gratuits entre potes</title>
 <meta name="google-site-verification" content="FXNucFOmjgJsSqCRxr1B4mwXIPBhR-nKRSwwFx9r3So">
-<meta name="description" content="Joue à Spyfall avec des lieux, objets, groupes et personnages d'anime (One Piece, Naruto, Jujutsu Kaisen, Demon Slayer…) ou les champions de League of Legends, entre potes sur Discord. Gratuit, sans compte, de 3 à 5 joueurs.">
+<meta name="description" content="Capsule Inc réunit deux jeux d'espion à jouer entre potes sur Discord : Spyfall version anime (lieux, objets, groupes, personnages d'animés, champions de League of Legends) et Undercover. Gratuit, sans compte, de 3 à 5 joueurs.">
 <link rel="canonical" href="https://spyfall-anime.vercel.app/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1a1a1c">
-<meta name="application-name" content="Spyfall Anime">
+<meta name="theme-color" content="#ffffff">
+<meta name="application-name" content="Capsule Inc">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="Spyfall Anime">
-<meta property="og:title" content="Spyfall Anime : le jeu de l'espion version anime">
-<meta property="og:description" content="Lieux, objets, groupes et personnages d'anime : trouve l'espion avant qu'il devine. Gratuit, sans compte, à jouer sur Discord.">
+<meta property="og:site_name" content="Capsule Inc">
+<meta property="og:title" content="Capsule Inc : Spyfall et Undercover entre potes">
+<meta property="og:description" content="Deux jeux d'espion à jouer entre potes : Spyfall version anime et Undercover. Gratuit, sans compte, à jouer sur Discord.">
 <meta property="og:url" content="https://spyfall-anime.vercel.app/">
 <meta property="og:image" content="https://spyfall-anime.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Spyfall Anime : trois capsules bleue, jaune et rouge et une capsule transparente pour l'espion">
+<meta property="og:image:alt" content="Capsule Inc : le logo en forme de capsule, le slogan et une rangée de capsules numérotées de couleurs">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Spyfall Anime : le jeu de l'espion version anime">
-<meta name="twitter:description" content="Lieux, objets, groupes et personnages d'anime : trouve l'espion avant qu'il devine. Gratuit, sans compte.">
+<meta name="twitter:title" content="Capsule Inc : Spyfall et Undercover entre potes">
+<meta name="twitter:description" content="Spyfall version anime et Undercover : deux jeux d'espion entre potes. Gratuit, sans compte.">
 <meta name="twitter:image" content="https://spyfall-anime.vercel.app/og.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/mochiy-pop-one-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/m-plus-rounded-1c-800.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/m-plus-rounded-1c-500.woff" as="font" type="font/woff" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Spyfall Anime",
-  "alternateName": ["Spyfall Animé", "Spyfall Anime en ligne"],
+  "name": "Capsule Inc",
   "url": "https://spyfall-anime.vercel.app/"
 }
 </script>
@@ -43,9 +42,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Spyfall Anime",
+  "name": "Capsule Inc",
   "url": "https://spyfall-anime.vercel.app/",
-  "description": "Spyfall avec des lieux, objets, groupes et personnages d'anime, à jouer entre amis sur Discord. Sans compte, de 3 à 5 joueurs. Deux modes : Spyfall et Undercover.",
+  "description": "Deux jeux d'espion à jouer entre amis sur Discord : Spyfall version anime et Undercover. Sans compte, de 3 à 5 joueurs.",
   "applicationCategory": "GameApplication",
   "genre": "Jeu de déduction sociale",
   "inLanguage": "fr",
@@ -55,46 +54,53 @@
 }
 </script>
 <style>
-@font-face{font-family:"Mochiy Pop One";src:url("/fonts/mochiy-pop-one-400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"M PLUS Rounded 1c";src:url("/fonts/m-plus-rounded-1c-500.woff") format("woff");font-weight:400 500;font-style:normal;font-display:swap}
 @font-face{font-family:"M PLUS Rounded 1c";src:url("/fonts/m-plus-rounded-1c-700.woff") format("woff");font-weight:600 700;font-style:normal;font-display:swap}
 @font-face{font-family:"M PLUS Rounded 1c";src:url("/fonts/m-plus-rounded-1c-800.woff") format("woff");font-weight:800 900;font-style:normal;font-display:swap}
 :root{
-  /* Machine à capsules : coque graphite, plastiques de capsule = système de catégories, papier blanc de l'encart pour lire. Deux zones de travail : la capsule à gauche, la manche à droite. */
-  --machine:#1a1a1c;
-  --shell:#242426;
-  --seam:#3a3a3d;
-  --seam-hi:#4a4a4e;
-  --ink:#f5f3ee;
-  --muted:#c0c0c5;
-  --mark:#8f8f96;
-  --off-ink:#a9a9af;
-  --paper:#fbfaf7;
-  --paper-ink:#1b1b1d;
-  --paper-muted:#5d5d63;
-  --lieu:#4fb3ff;
-  --objet:#ffd23f;
-  --groupe:#ff6159;
-  --perso:#5fd8a4;
-  --champion:#b893ff;
-  --people:#ff9f43;
+  /* Capsule Lab : surfaces émail blanc et gris bleuté, un seul bleu de marque (--brand) pour les actions et le focus, formes pilule, capsules numérotées, étiquettes de spec en petites capitales, plastiques de capsule = système de catégories, papier blanc de l'encart pour lire. Deux zones de travail : la capsule à gauche, la manche à droite. */
+  --machine:#eef2f7;
+  --shell:#ffffff;
+  --seam:#d3dbe6;
+  --seam-hi:#aab6c6;
+  --edge:#8793a6;
+  --ink:#12203a;
+  --muted:#4a5870;
+  --mark:#77849a;
+  --off-ink:#5b677d;
+  --paper:#e9f1ff;
+  --paper-ink:#12203a;
+  --paper-muted:#465672;
+  --lieu:#0ea5a8;
+  --objet:#f4b400;
+  --groupe:#e5483f;
+  --perso:#2fae6b;
+  --champion:#8a5cf0;
+  --people:#f07f1c;
   --cat:var(--objet);
-  --display:"Mochiy Pop One","M PLUS Rounded 1c",system-ui,sans-serif;
+  --display:"M PLUS Rounded 1c",system-ui,sans-serif;
   --body:"M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
-  --r:14px;
-  color-scheme:dark;
-  accent-color:var(--objet);
+  --r:20px;
+  --brand:#1657d9;
+  --brand-hi:#0f46b8;
+  --on-brand:#ffffff;
+  --brand-soft:#e6efff;
+  --danger:#c2271b;
+  color-scheme:light;
+  accent-color:var(--brand);
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--machine);color:var(--ink);font:500 16px/1.55 var(--body);caret-color:var(--objet);scrollbar-color:var(--seam) var(--machine)}
-::selection{background:var(--objet);color:var(--paper-ink)}
-:focus-visible{outline:3px solid var(--objet);outline-offset:3px;border-radius:8px}
+body{background:var(--machine);color:var(--ink);font:500 16px/1.55 var(--body);caret-color:var(--brand);scrollbar-color:var(--seam) var(--machine)}
+::selection{background:var(--brand);color:var(--on-brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
 p{margin:0}
 h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
-h1{font-family:var(--display);font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.02em}
-h2{font-family:var(--display);font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.02em}
+h2{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.25;letter-spacing:-.02em}
+/* Étiquette de spec : petit libellé industriel */
+.spec,.lobby-code::before,.code-box::before,.ticket::before,.machine::before,.plastic::before,.seat::before{font-weight:800;font-size:.72rem;line-height:1.2;text-transform:uppercase;letter-spacing:.1em;font-variant-numeric:tabular-nums;color:var(--muted)}
 h3{font-weight:800;font-size:1rem}
 [hidden]{display:none !important}
 [data-cat="L"]{--cat:var(--lieu)}
@@ -105,10 +111,11 @@ h3{font-weight:800;font-size:1rem}
 [data-cat="F"]{--cat:var(--people)}
 
 /* Barre du haut */
-.top{position:sticky;top:0;z-index:5;background:var(--shell);border-bottom:1px solid var(--seam)}
+.top{position:sticky;top:0;z-index:5;background:var(--shell);border-bottom:2px solid var(--brand);box-shadow:0 1px 0 var(--shell),0 2px 0 var(--seam-hi)}
 .top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.25rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .brand svg{flex:none}
+.brand-inc{display:inline-block;background:var(--brand);color:#fff;font-weight:800;font-size:.62em;letter-spacing:.02em;line-height:1;padding:.3em .6em;border-radius:999px;vertical-align:.18em;margin-left:.15em}
 .status{display:flex;gap:6px;flex-wrap:wrap;font-size:.875rem;font-weight:700;color:var(--muted)}
 .status>span{background:var(--machine);border:1px solid var(--seam);border-radius:999px;padding:4px 12px;white-space:nowrap}
 .status b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:800}
@@ -121,7 +128,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 20px 72px}
   .side-sticky{position:sticky;top:84px}
 }
 .col{display:flex;flex-direction:column;gap:20px;min-width:0}
-.panel{background:var(--shell);border:1px solid var(--seam);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--shell);border:1px solid var(--seam);box-shadow:0 1px 0 rgba(18,32,58,.04);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:16px}
 .hint{color:var(--muted);font-size:.875rem}
 
 /* Contrôles */
@@ -129,77 +136,83 @@ label,.label{font-weight:800;font-size:.875rem}
 .field{display:flex;flex-direction:column;gap:6px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-input[type=number],input[type=text],textarea{background:var(--machine);border:1px solid var(--seam);color:var(--ink);border-radius:10px;padding:11px 12px;font:500 1rem var(--body);width:100%}
-input:hover,textarea:hover{border-color:var(--seam-hi)}
-input:focus,textarea:focus{border-color:var(--objet);outline:none}
-input::placeholder,textarea::placeholder{color:#8c8c92}
+input[type=number],input[type=text],textarea{background:var(--machine);border:1px solid var(--edge);color:var(--ink);border-radius:14px;padding:11px 14px;font:500 1rem var(--body);width:100%}
+input:hover,textarea:hover{border-color:var(--muted)}
+input:focus,textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+input::placeholder,textarea::placeholder{color:var(--off-ink)}
 textarea{min-height:120px;resize:vertical}
 #j-code{text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:12px 18px;font:800 1rem var(--body);cursor:pointer;background:var(--objet);color:var(--paper-ink);transition:transform .15s var(--ease),background-color .15s,border-color .15s}
-.btn:hover{background:#ffdc66}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:12px 22px;font:800 1rem var(--body);cursor:pointer;background:var(--brand);color:var(--on-brand);transition:transform .15s var(--ease),background-color .15s,border-color .15s}
+.btn:hover{background:var(--brand-hi)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--seam)}
-.btn.ghost:hover{border-color:var(--muted);background:#2c2c2f}
-.btn.small{padding:8px 12px;font-size:.875rem;border-radius:10px}
-.btn.choice{flex:1 1 160px;background:var(--machine);color:var(--ink);border:2px solid var(--seam-hi)}
-.btn.choice:hover{border-color:var(--objet);background:var(--machine)}
-.btn:disabled,.btn:disabled:hover,.dial:disabled,.dial:disabled:hover{background:transparent;color:var(--off-ink);border:1px dashed var(--seam-hi);cursor:not-allowed;transform:none}
+.btn.ghost:hover{border-color:var(--brand);background:var(--brand-soft)}
+.btn.small{padding:8px 14px;font-size:.875rem;border-radius:999px}
+.btn.choice{flex:1 1 160px;background:var(--machine);color:var(--ink);border:2px solid var(--edge)}
+.btn.choice:hover{border-color:var(--brand);background:var(--brand-soft)}
+.btn:disabled,.btn:disabled:hover,.dial:disabled,.dial:disabled:hover{background:transparent;color:var(--off-ink);border:1px dashed var(--edge);cursor:not-allowed;transform:none}
 .dial:disabled .knob{background:var(--seam-hi)}
 .dial:disabled .knob::after{background:var(--machine)}
-.link{background:none;border:0;padding:0;color:var(--objet);font:800 .95rem var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.err{color:#ff958e;font-size:.875rem;font-weight:700}
+.link{background:none;border:0;padding:0;color:var(--brand);font:800 .95rem var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.err{color:var(--danger);font-size:.875rem;font-weight:700}
 .err:empty{display:none}
 
-.tabs{display:flex;gap:4px;background:var(--machine);border:1px solid var(--seam);border-radius:12px;padding:4px}
-.tabs button{flex:1;background:transparent;border:0;color:var(--muted);font:800 .95rem var(--body);padding:9px 8px;border-radius:9px;cursor:pointer}
+.tabs{display:flex;gap:4px;background:var(--machine);border:1px solid var(--seam);border-radius:999px;padding:4px}
+.tabs button{flex:1;background:transparent;border:0;color:var(--muted);font:800 .95rem var(--body);padding:9px 8px;border-radius:999px;cursor:pointer}
 .tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{background:var(--shell);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.tabs button[aria-selected="true"]{background:var(--shell);color:var(--ink);box-shadow:0 1px 2px rgba(18,32,58,.14)}
 
 .mode{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:6px}
 .mode legend{padding:0;margin-bottom:6px}
 #themes-spyfall,#themes-undercover{display:flex;flex-direction:column;gap:16px}
-.mode .seg{position:relative;display:flex;gap:4px;background:var(--machine);border:1px solid var(--seam);border-radius:12px;padding:4px}
+.mode .seg{position:relative;display:flex;gap:4px;background:var(--machine);border:1px solid var(--seam);border-radius:999px;padding:4px}
 .mode .seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.mode .seg label{flex:1;text-align:center;color:var(--muted);font:800 .95rem var(--body);padding:9px 8px;border-radius:9px;cursor:pointer}
+.mode .seg label{flex:1;text-align:center;color:var(--muted);font:800 .95rem var(--body);padding:9px 8px;border-radius:999px;cursor:pointer}
 .mode .seg label:hover{color:var(--ink)}
-.mode .seg input:checked+label{background:var(--shell);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.mode .seg input:focus-visible+label{outline:3px solid var(--objet);outline-offset:3px;border-radius:8px}
+.mode .seg input:checked+label{background:var(--shell);color:var(--ink);box-shadow:0 1px 2px rgba(18,32,58,.14)}
+.mode .seg input:focus-visible+label{outline:3px solid var(--brand);outline-offset:3px;border-radius:999px}
 .mode .hint{margin:0}
 .anime-grid.one{grid-template-columns:1fr}
-.code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 16px}
-.code{font-family:var(--display);font-size:1.75rem;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.code-box .btn.ghost{color:var(--paper-ink);border-color:#cfcfd4}
-.code-box .btn.ghost:hover{background:#efeee9}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--brand);border-radius:12px;padding:14px 16px}
+.code-box::before{content:"Code salon";flex:0 0 100%;color:var(--paper-muted)}
+.code{font-family:var(--display);font-weight:800;font-size:1.75rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.code-box .btn.ghost,.lobby-code .btn.ghost{color:var(--paper-ink);border-color:var(--brand)}
+.code-box .btn.ghost:hover,.lobby-code .btn.ghost:hover{background:var(--shell)}
 ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
-ol.steps li::marker{font-weight:800;color:var(--objet)}
+ol.steps li::marker{font-weight:800;color:var(--brand)}
 
 /* Capsule : le composant signature */
 .capsule{--cs:200px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5);flex:none}
 .half{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
 .half.top{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;transform-origin:50% 100%;
   background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.75) 0 7%,transparent 8%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 60%),color-mix(in srgb,var(--cat) 30%,transparent);
-  box-shadow:inset 0 0 0 calc(var(--cs)*.012) color-mix(in srgb,var(--cat) 70%,#fff)}
+  box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,var(--ink))}
 .half.top::after{content:"";position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:var(--cat);filter:brightness(.8)}
 .half.bottom{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);transform-origin:50% 0;
-  background:radial-gradient(circle at 72% 38%,rgba(255,255,255,.6) 0 5%,transparent 6%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(255,255,255,.12)),var(--cat)}
+  background:radial-gradient(circle at 72% 38%,rgba(255,255,255,.6) 0 5%,transparent 6%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(255,255,255,.12)),var(--cat);
+  box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,var(--ink))}
 .capsule.silver{--cat:#c3c6cd}
 .capsule.silver .half.bottom{background:radial-gradient(circle at 72% 38%,#fff 0 5%,transparent 6%),linear-gradient(160deg,#eef0f3 0%,#b3b7c0 46%,#dde0e5 60%,#9fa3ad 100%)}
-.capsule.clear .half.top,.capsule.clear .half.bottom{background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.55) 0 7%,transparent 8%),rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.78)}
+.capsule.clear .half.top,.capsule.clear .half.bottom{background:color-mix(in srgb,var(--ink) 5%,transparent);border:3px solid var(--ink);box-shadow:none}
 .capsule.clear .half.top{border-bottom:0}
-.capsule.clear .half.bottom{border-top:0;background:rgba(255,255,255,.05)}
-.capsule.clear .half.top::after{background:rgba(255,255,255,.78);filter:none}
-.capsule .q{position:absolute;inset:calc(var(--cs)*.3) 0 calc(var(--cs)*.2);display:grid;place-items:center;font-family:var(--display);font-size:calc(var(--cs)*.32);color:rgba(255,255,255,.88);opacity:0;transition:opacity .4s .15s}
+.capsule.clear .half.bottom{border-top:0}
+.capsule.clear .half.top::after{background:var(--ink);filter:none}
+.capsule .q{position:absolute;inset:calc(var(--cs)*.3) 0 calc(var(--cs)*.2);display:grid;place-items:center;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:calc(var(--cs)*.32);color:var(--ink);opacity:0;transition:opacity .4s .15s}
 .capsule.clear .q{opacity:1}
 .capsule.open .half.top{transform:translate(-3%,-40%) rotate(-10deg)}
-.capsule.open .half.bottom{transform:translate(2%,10%) rotate(4deg);box-shadow:inset 0 calc(var(--cs)*.035) 0 rgba(0,0,0,.25)}
+.capsule.open .half.bottom{transform:translate(2%,10%) rotate(4deg);box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,var(--ink)),inset 0 calc(var(--cs)*.035) 0 rgba(0,0,0,.25)}
+.capsule.clear.open .half.bottom{box-shadow:inset 0 calc(var(--cs)*.035) 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.machine .half.bottom::after{content:var(--no,"No. 1");position:absolute;left:50%;top:calc(var(--cs)*.22);transform:translateX(-50%);width:max-content;padding:.15em .7em;border-radius:99px;background:var(--paper);color:var(--paper-ink);font:800 max(11px,calc(var(--cs)*.05)) var(--body);letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+@media (max-width:899.98px){.machine .half.bottom::after{display:none}}
 .capsule-btn{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);font:800 1rem var(--body)}
 .capsule-btn:hover .capsule:not(.open) .half.top{transform:rotate(-5deg)}
 .cap-label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--seam-hi);border-radius:999px;padding:6px 14px}
-.capsule-btn:hover .cap-label{border-color:var(--objet)}
+.capsule-btn:hover .cap-label{border-color:var(--brand)}
 
 
 /* Machine de jeu : capsule + ticket */
 .machine{background:var(--shell);border:1px solid var(--seam);border-radius:var(--r);padding:16px 22px 22px;display:flex;flex-direction:column;align-items:center}
+@media (min-width:900px){.machine::before{content:"Unité de jeu";align-self:flex-start;margin-bottom:4px}}
 @media (min-width:900px){
   .machine .capsule{--cs:260px}
   #game[data-phase="talk"] .machine .capsule,#game[data-phase="vote"] .machine .capsule{--cs:190px}
@@ -211,15 +224,17 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
   .machine .memo-paper{flex:1 0 100%;margin:8px 0 6px}
   .machine .capsule{--cs:58px;height:calc(var(--cs)*1.12);margin-top:calc(var(--cs)*-.2)}
   .machine .capsule-btn{flex-direction:row;gap:14px;align-items:center;text-align:left}
+  .machine .capsule.open .half.top{transform:translate(-3%,-14%) rotate(-10deg)}
   .machine .ticket-wrap{display:none}
 }
 .ticket-wrap{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .6s var(--ease)}
 .ticket-wrap.open{grid-template-rows:1fr}
 .ticket-wrap>div{overflow:hidden;min-height:0}
-.ticket{margin-top:18px;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;clip-path:inset(0 0 100% 0 round 12px);transform:translateY(-14px);transition:clip-path .6s var(--ease),transform .6s var(--ease)}
+.ticket{margin-top:18px;background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--brand);border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;clip-path:inset(0 0 100% 0 round 12px);transform:translateY(-14px);transition:clip-path .6s var(--ease),transform .6s var(--ease)}
+.ticket::before{content:"Fiche";color:var(--paper-muted)}
 .ticket-wrap.open .ticket{clip-path:inset(0 0 0 0 round 12px);transform:none}
 .ticket-name,.ticket-sub,.ticket-note{overflow-wrap:anywhere}
-.ticket-name{font-family:var(--display);font-size:clamp(1.75rem,3.6vw,2.75rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.ticket-name{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,3.6vw,2.75rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .ticket-sub{display:inline-flex;align-items:center;gap:8px;color:var(--paper-muted);font-weight:800}
 .ticket-sub .dot{width:12px;height:12px}
 .ticket-note{color:var(--paper-muted);font-weight:500;max-width:34ch}
@@ -231,9 +246,9 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--machine);border:1px solid var(--seam);border-radius:12px;padding:4px}
 .phase{text-align:center;font-weight:800;font-size:.875rem;color:var(--muted);padding:8px 4px;border-radius:9px}
 .phase.done{color:var(--ink)}
-.phase.on{background:var(--objet);color:var(--paper-ink)}
+.phase.on{background:var(--brand);color:var(--on-brand)}
 .first{font-weight:800}
-.memo-paper{background:var(--paper);color:var(--paper-ink);border-radius:10px;padding:10px 14px;font-weight:800;overflow-wrap:anywhere;min-width:0}
+.memo-paper{background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--brand);border-radius:10px;padding:10px 14px;font-weight:800;overflow-wrap:anywhere;min-width:0}
 .memo-paper b{font-weight:800}
 .memo-paper .dim{color:var(--paper-muted);font-weight:500}
 @keyframes wipe-in{from{clip-path:inset(0 100% 0 0 round 10px)}to{clip-path:inset(0 0 0 0 round 10px)}}
@@ -245,19 +260,17 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
   .verdict-big.pop{animation:pop-up .5s var(--ease) both}
 }
 .vote-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.vote{background:var(--machine);border:1px solid var(--seam);color:var(--ink);border-radius:12px;padding:12px 10px;font:800 .95rem var(--body);cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}
-.vote:hover{border-color:var(--objet)}
+.vote{background:var(--machine);border:1px solid var(--edge);color:var(--ink);border-radius:14px;padding:12px 10px;font:800 .95rem var(--body);cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}
+.vote:hover{border-color:var(--brand)}
 .vote small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
 
 /* Verdict */
-.verdict{display:flex;gap:16px;align-items:center;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:18px}
+.verdict{display:flex;gap:16px;align-items:center;background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--brand);border-radius:12px;padding:18px}
 .verdict .capsule{--cs:60px}
 .verdict>.col{min-width:0}
-.verdict .capsule.clear .half{border-color:var(--paper-ink);background:transparent}
-.verdict .capsule.clear .half.top::after{background:var(--paper-ink)}
-.verdict-big{font-family:var(--display);font-size:1.4rem;line-height:1.2;font-weight:400;scroll-margin-top:calc(var(--top-h,60px) + 44px)}
+.verdict-big{font-family:var(--display);font-size:1.4rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;scroll-margin-top:calc(var(--top-h,60px) + 44px)}
 .verdict-big:focus{outline:none}
-.verdict-big:focus-visible{outline:3px solid var(--objet);outline-offset:3px}
+.verdict-big:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 #p-result h2[tabindex]{scroll-margin-top:calc(var(--top-h,60px) + 24px)}
 .verdict p{color:var(--paper-muted);font-weight:500}
 .verdict p b,.verdict p em{color:var(--paper-ink);font-style:normal;font-weight:800}
@@ -269,8 +282,8 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 .verdict .capsule.silver .half.top{box-shadow:inset 0 0 0 calc(var(--cs)*.03) var(--paper-muted)}
 
 /* Molette : manche suivante */
-.dial{display:inline-flex;align-items:center;gap:12px;background:var(--objet);color:var(--paper-ink);border:0;border-radius:999px;padding:8px 20px 8px 8px;font:800 1rem var(--body);cursor:pointer;align-self:flex-start}
-.dial:hover{background:#ffdc66}
+.dial{display:inline-flex;align-items:center;gap:12px;background:var(--brand);color:var(--on-brand);border:0;border-radius:999px;padding:8px 20px 8px 8px;font:800 1rem var(--body);cursor:pointer;align-self:flex-start}
+.dial:hover{background:var(--brand-hi)}
 .knob{width:40px;height:40px;border-radius:50%;background:var(--paper);position:relative;flex:none;transition:transform .6s var(--ease)}
 .knob::after{content:"";position:absolute;left:8px;right:8px;top:17px;height:6px;border-radius:3px;background:var(--paper-ink)}
 .dial:hover .knob{transform:rotate(90deg)}
@@ -280,7 +293,9 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 .lead{color:var(--muted);font-size:1.05rem;max-width:60ch}
 .lead strong{color:var(--ink);font-weight:800}
 .plastics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:var(--machine);border:1px solid var(--seam);border-radius:12px;padding:6px 12px 16px}
-.plastic{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+.plastics{counter-reset:cap}
+.plastic{counter-increment:cap;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+.plastic::before{content:"No. " counter(cap);margin-bottom:-.35rem}
 .plastic .capsule{--cs:min(100px,14vw)}
 .plastic b{font-weight:800}
 .plastic small{color:var(--muted);font-size:.8rem;line-height:1.35}
@@ -313,7 +328,7 @@ ol.steps li::marker{font-weight:800;color:var(--objet)}
 .anime:has(input:not(:checked)) b{color:var(--muted)}
 .weight-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,2fr) 56px;gap:12px;align-items:center}
 .weight-row label{font-weight:800}
-.weight-row input[type=range]{width:100%;accent-color:var(--objet)}
+.weight-row input[type=range]{width:100%;accent-color:var(--brand)}
 .weight-row output{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
 .count{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 
@@ -328,7 +343,7 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
   .vote-grid{grid-template-columns:minmax(0,1fr)}
   .top-in{padding:10px 14px}
   .brand{font-size:1.05rem}
-  .brand svg{width:24px;height:24px}
+  .brand svg{width:28px;height:28px}
   .status{gap:4px;font-size:.8rem}
   .status>span{padding:3px 8px}
   #s-name{display:inline-block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
@@ -341,36 +356,36 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 }
 
 /* Salon d'attente */
-.lobby-code{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:16px 18px}
+.lobby-code{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--brand);border-radius:12px;padding:16px 18px}
+.lobby-code::before{content:"Code salon";flex:0 0 100%;color:var(--paper-muted)}
 .lobby-code .code{font-size:2.6rem;letter-spacing:.12em}
-.lobby-code .btn.ghost{color:var(--paper-ink);border-color:#cfcfd4}
-.lobby-code .btn.ghost:hover{background:#efeee9}
-.seats{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.seat{display:flex;align-items:center;gap:12px;border:1px solid var(--seam);border-radius:12px;padding:10px 14px;background:var(--machine);min-height:52px}
+.seats{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:seat}
+.seat::before{content:"No. " counter(seat);flex:none;min-width:3.4em}
+.seat{counter-increment:seat;display:flex;align-items:center;gap:12px;border:1px solid var(--seam);border-radius:12px;padding:10px 14px;background:var(--machine);min-height:52px}
 .seat .capsule{--cs:28px;margin:-4px 0}
 .seat.empty{border-style:dashed;color:var(--muted)}
 .seat b{font-weight:800}
 .tag{margin-left:auto;font-size:.8rem;font-weight:800;color:var(--muted);border:1px solid var(--seam-hi);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.tag.you{color:var(--paper-ink);background:var(--objet);border-color:var(--objet)}
+.tag.you{color:var(--on-brand);background:var(--brand);border-color:var(--brand)}
 .tags{margin-left:auto;display:flex;gap:6px}
 .tags .tag{margin-left:0}
-.vote.chosen{border-color:var(--objet);background:color-mix(in srgb,var(--objet) 14%,var(--machine))}
+.vote.chosen{border-color:var(--brand);background:var(--brand-soft)}
 .voted-list{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .voted-list li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--seam);border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:700;color:var(--muted)}
 .voted-list li.done{color:var(--ink);border-color:var(--seam-hi)}
 .voted-list li .dot{background:var(--mark)}
-.voted-list li.done .dot{background:var(--objet)}
-.voted-list li.now{color:var(--paper-ink);background:var(--objet);border-color:var(--objet)}
-.voted-list li.now .dot{background:var(--paper-ink)}
+.voted-list li.done .dot{background:var(--brand)}
+.voted-list li.now{color:var(--on-brand);background:var(--brand);border-color:var(--brand)}
+.voted-list li.now .dot{background:var(--on-brand)}
 .voted-list li{max-width:100%;min-width:0}
 .order li{gap:8px;padding:3px 10px 3px 4px}
 .order .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--mark);font-size:.75rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);flex:none}
-.order li.done .num{background:var(--objet);border-color:var(--objet);color:var(--paper-ink)}
-.order li.now .num{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--objet)}
+.order li.done .num{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.order li.now .num{background:var(--ink);border-color:var(--ink);color:#fff}
 .order li.gone .num{border-style:dashed}
 .ballots{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:.9rem;color:var(--muted)}
 .ballots b{color:var(--ink);font-weight:800}
-.ballots .accused{color:var(--objet)}
+.ballots .accused{color:var(--brand)}
 .wait{color:var(--muted);font-weight:700}
 .host-off{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--shell);border:1px solid var(--seam-hi);border-radius:12px;padding:10px 14px}
 .host-off[hidden]{display:none}
@@ -391,28 +406,28 @@ table.words thead th:first-child{width:34%}
 table.words tbody th{font-weight:800;color:var(--ink);overflow-wrap:anywhere}
 table.words td{font-weight:800;overflow-wrap:anywhere}
 table.words td.none{color:var(--muted);font-weight:500}
-table.words td.now{color:var(--paper-ink);background:var(--objet)}
+table.words td.now{color:var(--on-brand);background:var(--brand)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
-.pair>div{background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pair>div{background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--brand);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .pair dt{color:var(--paper-muted);font-size:.8rem;font-weight:500;line-height:1.35}
 .pair dd{margin:0;display:flex;flex-direction:column;gap:2px;min-width:0}
-.pair-name{font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
+.pair-name{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
 .pair dd span{color:var(--paper-muted);font-size:.875rem;font-weight:500}
 @media (max-width:520px){
   table.words th,table.words td{padding:8px 8px;font-size:.85rem}
   .pair{grid-template-columns:minmax(0,1fr)}
 }
 .ans{align-self:flex-start;font-weight:800;font-size:.85rem;border-radius:999px;padding:2px 12px}
-.ans.yes{background:var(--objet);color:var(--paper-ink)}
+.ans.yes{background:var(--brand);color:var(--on-brand)}
 .ans.no{background:var(--seam-hi);color:var(--ink)}
-.asked-card{display:flex;flex-direction:column;gap:6px;background:var(--paper);color:var(--paper-ink);border-radius:12px;padding:16px 18px}
+.asked-card{display:flex;flex-direction:column;gap:6px;background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--brand);border-radius:12px;padding:16px 18px}
 .asked-card .qa-who{color:var(--paper-muted)}
 .asked-card .qa-who b{color:var(--paper-ink)}
 .pend-q{font:800 1.15rem/1.4 var(--body);text-wrap:pretty}
-.btn.choice.yes{border-color:var(--objet)}
+.btn.choice.yes{border-color:var(--brand)}
 details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--paper);color:var(--paper-ink);font-weight:800;border-radius:12px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:20;max-width:min(92vw,480px);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:12px 20px;box-shadow:0 8px 24px rgba(18,32,58,.18);z-index:20;max-width:min(92vw,480px);text-align:center}
 .net{font-size:.8rem;color:var(--muted)}
 
 /* Confirmation sur place, présence, outils de l'host */
@@ -453,7 +468,7 @@ li.confirm{list-style:none}
 /* Journal de la manche : repliable au résultat */
 details.log{border:1px solid var(--seam);border-radius:12px;background:var(--machine)}
 details.log>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800;cursor:pointer;border-radius:12px}
-details.log>summary:hover{color:var(--objet)}
+details.log>summary:hover{color:var(--brand)}
 details.log .chev{flex:none;transition:transform .2s var(--ease)}
 details.log[open] .chev{transform:rotate(90deg)}
 details.log>div{padding:0 12px 12px}
@@ -462,12 +477,12 @@ details.log>div{padding:0 12px 12px}
 /* Accueil par mode, onglets, sélection des thèmes, réglages du salon, scores, son */
 .top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .snd{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--machine);border:1px solid var(--seam);color:var(--ink);cursor:pointer;padding:0}
-.snd:hover{border-color:var(--seam-hi)}
+.snd:hover{border-color:var(--edge)}
 .snd[aria-pressed="true"] .s-off,.snd[aria-pressed="false"] .s-on{display:none}
 .snd[aria-pressed="false"]{color:var(--muted)}
 .tabs button:focus-visible{outline-offset:-2px}
 #create{border-color:var(--seam-hi)}
-.btn.big{width:100%;padding:16px 20px;font-size:1.15rem;border-radius:14px}
+.btn.big{width:100%;padding:16px 20px;font-size:1.15rem;border-radius:999px}
 .plastics.uc{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;padding-bottom:12px}
 .plastics.uc .plastic .capsule{--cs:min(104px,24vw)}
 .plastics-cap{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.9rem;font-weight:700}
@@ -484,7 +499,7 @@ details.log>div{padding:0 12px 12px}
 .sel-ctl{display:flex;flex-direction:column;gap:14px}
 .sel-count{display:flex;flex-direction:column;gap:2px}
 .sel-n{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
-.sel-n .count{font-family:var(--display);font-weight:400;font-size:1.5rem;letter-spacing:-.01em}
+.sel-n .count{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
 .bulk{display:flex;flex-wrap:wrap;gap:8px}
 .sel-grids{display:flex;flex-direction:column;gap:12px}
 .anime.cross-tile{background:var(--machine);border-color:var(--seam-hi)}
@@ -520,8 +535,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/" id="brand">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32a25 25 0 0 1 50 0z" fill="#5c5233" stroke="#ffe48a" stroke-width="2"/><path d="M6 32h52a26 26 0 0 1-52 0z" fill="#ffd23f"/><rect x="3" y="29" width="58" height="6" rx="3" fill="#e0b52f"/></svg>
-      <span class="brand-t">Spyfall Anime</span>
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-24 32 32)"><rect x="4" y="21" width="56" height="22" rx="11" fill="#fff"/><path d="M32 21H15a11 11 0 0 0 0 22h17z" fill="#1657d9"/><rect x="4" y="21" width="56" height="22" rx="11" fill="none" stroke="#12203a" stroke-width="3"/><rect x="28.5" y="20" width="7" height="24" fill="#12203a"/><circle cx="16" cy="28.5" r="2.4" fill="#fff" opacity=".9"/></g></svg>
+      <span class="brand-t">Capsule <span class="brand-inc">Inc</span></span>
     </a>
     <div class="top-r">
       <div class="status" id="status" hidden>
@@ -667,9 +682,10 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       </div>
 
       <div class="showcase" id="showcase">
-        <h1>Spyfall Anime, le jeu de l'espion version anime</h1>
+        <p class="spec">Deux modes : Spyfall · Undercover</p>
+        <h1>Capsule Inc, les jeux d'espion entre potes</h1>
         <p class="lead" id="h-lead">Chaque manche, tout le monde tire la même capsule : un <strong>lieu</strong>, un <strong>objet</strong>, un <strong>groupe</strong> ou un <strong>personnage</strong> tiré d'un animé. Sauf l'<strong>espion</strong>, qui tombe sur une capsule vide. Il y a aussi des thèmes <strong>League of Legends</strong>, <strong>personnalités</strong> et <strong>objets du quotidien</strong>.</p>
-        <div class="plastics" id="h-plastics" aria-label="Les capsules de la machine">
+        <div class="plastics" id="h-plastics" aria-label="Les capsules du labo">
           <div class="plastic" data-cat="L"><span class="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>Lieu</b><small>Un endroit d'un animé</small></div>
           <div class="plastic" data-cat="O"><span class="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>Objet</b><small>Un objet culte</small></div>
           <div class="plastic" data-cat="G"><span class="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>Groupe</b><small>Une équipe, un clan</small></div>
@@ -690,7 +706,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       </div>
 
       <div class="panel" id="about">
-        <h2>Les thèmes dans la machine</h2>
+        <h2>Les thèmes dans le labo</h2>
         <h3>Animés</h3>
         <ul class="anime-names" id="anime-names"></ul>
         <h3>Jeux vidéo</h3>
@@ -704,10 +720,10 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         <dl class="faq">
           <div><dt>Combien de joueurs ?</dt><dd>De 3 à 5, chacun sur son téléphone ou son PC, en vocal sur Discord ou ailleurs. Pas besoin de partager son écran.</dd></div>
           <div><dt>Faut-il un compte ?</dt><dd>Non. Un pseudo suffit. Le salon et les pseudos sont effacés quelques heures après la dernière partie.</dd></div>
-          <div><dt>Pas assez de joueurs ?</dt><dd>Rejoins le <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord Spyfall Anime</a> : poste ton code dans #cherche-joueurs et retrouve les autres dans un vocal Partie 1, 2 ou 3.</dd></div>
+          <div><dt>Pas assez de joueurs ?</dt><dd>Rejoins le <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord de Capsule Inc</a> : poste ton code dans #cherche-joueurs et retrouve les autres dans un vocal Partie 1, 2 ou 3.</dd></div>
           <div><dt>Comment marche le vote ?</dt><dd>Chacun vote contre un autre joueur. Celui qui a le plus de voix est accusé. S'il y a égalité en tête, personne n'est accusé et l'espion gagne.</dd></div>
           <div><dt>C'est quoi le mode Undercover ?</dt><dd>Un deuxième mode de jeu : tout le monde a le même personnage, sauf un joueur qui en a un autre sans le savoir. Chacun donne deux mots, puis on vote. Tu le choisis en créant le salon.</dd></div>
-          <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et aux champions de League of Legends) et inspiré des parties de Sunroof Geeky et Reyd.</dd></div>
+          <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et aux champions de League of Legends) et inspiré des parties de Sunroof Geeky et Reyd. Le nom Capsule Inc est un clin d'œil de fan à un manga culte, et le site reste non officiel.</dd></div>
         </dl>
       </div>
     </div>
@@ -882,7 +898,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   </section>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
-<footer>Spyfall Anime · fan game gratuit inspiré de Spyfall et des parties de Sunroof Geeky et Reyd · <a href="/regles">règles du jeu</a> · <a href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord</a> · les noms d'animés et de jeux appartiennent à leurs auteurs.</footer>
+<footer>Capsule Inc · jeux gratuits faits par un fan, inspirés de Spyfall, d'Undercover et des parties de Sunroof Geeky et Reyd · site hommage non officiel, sans lien avec les auteurs ni les éditeurs des œuvres citées · <a href="/regles">règles du jeu</a> · <a href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord</a> · les noms d'animés et de jeux appartiennent à leurs auteurs.</footer>
 
 <script src="/cards.js"></script>
 <script src="/undercover.js"></script>
@@ -1136,9 +1152,9 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var el=$("c-summary");
     if(mode==="undercover"){
       var inf=ucInfo(selOff),pool=inf.pool,nu=inf.nu,cross=inf.cross;
-      el.innerHTML='<span class="count">'+plural(nu,"univers","univers")+'</span> · <span class="count">'+plural(pool.length,"paire","paires")+'</span> dans la machine'+(cross?", crossovers compris":"");
+      el.innerHTML='<span class="count">'+plural(nu,"univers","univers")+'</span> · <span class="count">'+plural(pool.length,"paire","paires")+'</span> dans le labo'+(cross?", crossovers compris":"");
     }else{
-      el.innerHTML='<span class="count">'+esc(themeLabel(selMask))+'</span> · <span class="count">'+C.pool(selMask).length+'</span> capsules dans la machine';
+      el.innerHTML='<span class="count">'+esc(themeLabel(selMask))+'</span> · <span class="count">'+C.pool(selMask).length+'</span> capsules dans le labo';
     }
   }
   function onTheme(e){
@@ -1239,7 +1255,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var h=HOME[mode]||HOME.spyfall;
     $("h-lead").innerHTML=h.lead;$("h-plastics").innerHTML=h.plastics;$("h-howto").innerHTML=h.how;$("h-other").innerHTML=h.other;
     $("h-plastics").className="plastics"+(h.uc?" uc":"");
-    $("h-plastics").setAttribute("aria-label",h.uc?"Les deux capsules de la machine":"Les capsules de la machine");
+    $("h-plastics").setAttribute("aria-label",h.uc?"Les deux capsules du labo":"Les capsules du labo");
   }
 
   // ---------- Réglages de la partie depuis le salon (host) ----------
@@ -1347,7 +1363,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     state=s;
     if(s.status!=="playing"){openRound=null;cardKey=null;revealKey=focusKey=resultRound=null;}
     if(s.status!=="lobby")lobbyKey=null;
-    $("s-name").textContent=s.me?s.me.name:"";$("s-code").textContent=s.code;$("s-round").textContent=s.round;
+    $("s-name").textContent=s.me?s.me.name:"";$("s-code").textContent=s.code;$("s-round").textContent=s.round;$("machine").style.setProperty("--no","\"No. "+s.round+"\"");
     $("s-round-wrap").hidden=!(s.status==="playing"&&s.round>=1);
     updateTakeHost(s);
     if(s.status==="lobby"){screen("lobby");renderLobby(s);}
@@ -1407,11 +1423,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     if(s.mode==="undercover"){
       var inf=ucInfo(s.off),names=U.UNIVERS.filter(function(u){return inf.us[u.id];}).sort(byName).map(function(u){return u.name;});
       if(inf.cross)names.push("Crossovers");
-      return{t:'<b>Mode Undercover</b> · '+plural(inf.nu,"univers","univers")+', '+plural(inf.pool.length,"paire","paires")+' dans la machine'+(inf.cross?", crossovers compris":", sans crossovers")+'.',label:inf.nu>1?"Voir les "+inf.nu+" univers":"Voir l'univers",chips:names,aria:"Univers en jeu",w:""};
+      return{t:'<b>Mode Undercover</b> · '+plural(inf.nu,"univers","univers")+', '+plural(inf.pool.length,"paire","paires")+' dans le labo'+(inf.cross?", crossovers compris":", sans crossovers")+'.',label:inf.nu>1?"Voir les "+inf.nu+" univers":"Voir l'univers",chips:names,aria:"Univers en jeu",w:""};
     }
     var fs=famsIn(s.mask),th=ANIME.filter(function(a,i){return s.mask&(1<<i);}).sort(byName).map(function(a){return a.name;}),w="";
     if(fs.length>1&&s.weights){var p=pct(s.mask,s.weights);w='Chances de tirage : '+fs.map(function(x){return x.label+" "+p[x.k]+" %";}).join(", ")+'.';}
-    return{t:'<b>Mode Spyfall</b> · '+plural(C.pool(s.mask).length,"capsule","capsules")+' dans la machine.',label:th.length>1?"Voir les "+th.length+" thèmes":"Voir le thème",chips:th,aria:"Thèmes en jeu",w:w};
+    return{t:'<b>Mode Spyfall</b> · '+plural(C.pool(s.mask).length,"capsule","capsules")+' dans le labo.',label:th.length>1?"Voir les "+th.length+" thèmes":"Voir le thème",chips:th,aria:"Thèmes en jeu",w:w};
   }
   // Scores de la salle et manches passées (depuis les données du serveur).
   var WIN={spy:"L'espion gagne",agents:"Les agents gagnent",void:"Manche annulée"};
@@ -1828,7 +1844,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   $("g-next").onclick=function(){act("next").then(function(){window.scrollTo(0,0);}).catch(function(){});};
 
   // ---------- C'est ton tour : titre, vibration, focus, petit son ----------
-  var baseTitle=document.title,AWAIT="(!) À toi — Spyfall Anime",lastKey,awaiting=false,altTick=false;
+  var baseTitle=document.title,AWAIT="(!) À toi — Capsule Inc",lastKey,awaiting=false,altTick=false;
   var soundOn=read("spyfall-sound")!=="off",actx=null;
   function setSound(on,save){soundOn=on;$("snd").setAttribute("aria-pressed",on);if(save)store("spyfall-sound",on?"on":"off");}
   function audio(){
