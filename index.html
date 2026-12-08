@@ -389,10 +389,12 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
   .status{gap:4px;font-size:.8rem}
   .status>span{padding:4px 8px 2px}
   #s-name{display:inline-block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
-  .top.in-room .brand-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .top.in-room .top-in{flex-wrap:nowrap}
-  .top.in-room .top-r,.top.in-room .status{flex-wrap:nowrap;min-width:0}
-  .top.in-room #s-name{max-width:6ch}
+  .top.in-room .top-in{row-gap:8px;padding-bottom:8px}
+  .top.in-room .top-r{display:contents}
+  .top.in-room .tools{margin-left:auto}
+  .top.in-room .status{order:3;flex:1 0 100%;flex-wrap:nowrap;min-width:0}
+  .top.in-room .status>span:first-child{min-width:0;flex:0 1 auto}
+  .top.in-room #s-name{max-width:100%}
   .top.in-room .snd{width:36px;height:36px}
   .panel,.showcase{padding:18px}
   .panel{padding-top:26px}
