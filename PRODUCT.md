@@ -68,7 +68,7 @@ The card list in `cards.js` and the pair list in `undercover.js`, curated by the
 
 ## Accessibility & Inclusion
 
-Light theme only. AA contrast (4.5:1 for text, 3:1 for large text and non-text marks), keyboard-operable controls with a visible focus ring, and reduced motion respected. Played on desktop Chrome, should still work on a phone.
+Light and dark themes: the default follows the system setting, a toggle in the header switches it and the choice is saved. AA contrast in both themes (4.5:1 for text, 3:1 for large text and non-text marks), keyboard-operable controls with a visible focus ring, and reduced motion respected. Played on desktop Chrome, should still work on a phone.
 
 ## Card repetition
 

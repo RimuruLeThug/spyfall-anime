@@ -10,7 +10,7 @@ colors:
   ink: "#12203a"
   muted: "#4a5870"
   mark: "#77849a"
-  off-ink: "#5b677d"
+  off-ink: "#525e75"
   paper: "#e9f1ff"
   paper-ink: "#12203a"
   paper-muted: "#465672"
@@ -25,67 +25,135 @@ colors:
   champion: "#8a5cf0"
   people: "#f07f1c"
   capsule-silver: "#c3c6cd"
-  danger: "#c2271b"
+  lip: "#c3cedd"
+  brand-lip: "#0c3a9a"
+  plate: "#f6f9fd"
+  rivet: "#b6c2d3"
+  grid-dot: "#cfd9e8"
+  grid-line: "#dde5f0"
+  stripe-b: "#cfe0ff"
+  danger: "#b02218"
+  on-ink: "#ffffff"
+  raise: "#ffffff"
+  rivet-hi: "#ffffff"
+  stripe-a: "#1657d9"
+  band-a: "#8fb0ea"
+  band-b: "#e6efff"
+  brand-ink: "#1657d9"
+  plate-line: "#1657d9"
+  toast-bg: "#12203a"
+  toast-ink: "#ffffff"
+  knob: "#e9f1ff"
+  knob-mark: "#12203a"
+  cap-rim: "#12203a"
+  logo-fill: "#ffffff"
+  logo-line: "#12203a"
+  machine-dark: "#121b2e"
+  shell-dark: "#1c2841"
+  raise-dark: "#2e3d5e"
+  plate-dark: "#253352"
+  lip-dark: "#070b15"
+  seam-dark: "#33435f"
+  seam-hi-dark: "#475a80"
+  edge-dark: "#7a8cb0"
+  ink-dark: "#e9effc"
+  muted-dark: "#aab8d4"
+  mark-dark: "#8291b2"
+  off-ink-dark: "#a3b1cc"
+  on-ink-dark: "#121b2e"
+  paper-dark: "#13295a"
+  paper-ink-dark: "#edf3ff"
+  paper-muted-dark: "#b7c7e8"
+  brand-dark: "#336aeb"
+  brand-hi-dark: "#2859d0"
+  brand-lip-dark: "#153585"
+  brand-ink-dark: "#8db4ff"
+  brand-soft-dark: "#21376b"
+  on-brand-dark: "#ffffff"
+  plate-line-dark: "#4a80f5"
+  danger-dark: "#ff9486"
+  lieu-dark: "#19b8bb"
+  objet-dark: "#f4b400"
+  groupe-dark: "#f0564c"
+  perso-dark: "#36bd75"
+  champion-dark: "#9d78f5"
+  people-dark: "#f58a2a"
+  grid-dot-dark: "#22304c"
+  grid-line-dark: "#19243b"
+  rivet-dark: "#3f4f72"
+  rivet-hi-dark: "#7486ab"
+  stripe-a-dark: "#3b70e4"
+  stripe-b-dark: "#1a2e5c"
+  band-a-dark: "#34539a"
+  band-b-dark: "#1f2f55"
+  toast-bg-dark: "#33446a"
+  toast-ink-dark: "#e9effc"
+  toast-edge-dark: "#475a80"
+  knob-dark: "#edf3ff"
+  knob-mark-dark: "#13295a"
+  cap-rim-dark: "#0a101c"
+  logo-fill-dark: "#e9effc"
+  logo-line-dark: "#0b1322"
 typography:
   display:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 3.4vw, 2.6rem)"
     fontWeight: 800
     lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.01em"
   ticket:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)"
     fontWeight: 800
     lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.01em"
   code:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 800
-    letterSpacing: "-0.02em"
+    letterSpacing: "0"
     fontFeature: "tnum"
   headline:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "1.4rem"
     fontWeight: 800
     lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    letterSpacing: "0"
   title:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 800
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: "0"
   body:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Nunito, Baloo 2, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "16px"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.55
   body-small:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Nunito, Baloo 2, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.55
   label:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Nunito, Baloo 2, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 800
   spec:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "0.72rem"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "0.1em"
     fontFeature: "tnum"
   button:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 800
   caption:
-    fontFamily: "M PLUS Rounded 1c, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Nunito, Baloo 2, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "0.8rem"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.35
 rounded:
   inset: "9px"
@@ -110,6 +178,8 @@ components:
     padding: "12px 22px"
   button-primary-hover:
     backgroundColor: "{colors.brand-hi}"
+  button-primary-lip:
+    backgroundColor: "{colors.brand-lip}"
   button-ghost:
     backgroundColor: "{colors.shell}"
     textColor: "{colors.ink}"
@@ -169,6 +239,18 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.panel}"
     padding: "22px"
+  code-plate:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.paper-ink}"
+    typography: "{typography.code}"
+    rounded: "{rounded.plate}"
+    padding: "10px 12px"
+  number-plate:
+    backgroundColor: "{colors.plate}"
+    textColor: "{colors.muted}"
+    typography: "{typography.spec}"
+    rounded: "6px"
+    padding: "3px 10px"
 ---
 
 # Design System: Capsule Inc
@@ -177,17 +259,19 @@ components:
 
 **Creative North Star: "The Capsule Lab"**
 
-Capsule Inc is a clean research lab that hands each player one sealed, numbered capsule. The page is the lab: white enamel panels on an off-white floor, hairline seams, pill-shaped controls, and exactly one confident blue for everything you press. The bright things are the capsule plastics, which name the card categories, and the pale blue label plates, which carry what you read. Your card is the capsule you were handed, twisted open in private: the two halves rotate apart and a label plate slides out with the name on it. The spy is handed a clear, empty capsule.
+Capsule Inc is a clean research lab that hands each player one sealed, numbered capsule. The page is the lab, in two themes: by day, riveted white enamel panels with a solid lip under them, standing on an off-white blueprint floor; by night, the same lab with the lights down, raised blue-slate enamel on a deep slate floor. The theme follows the system by default, a header toggle switches it and the choice is saved. Both themes have with blue hazard frames on the things you must not miss, pill-shaped controls, and exactly one confident blue for everything you press. The bright things are the capsule plastics, which name the card categories, and the pale blue label plates, which carry what you read. Your card is the capsule you were handed, twisted open in private: the two halves rotate apart and a label plate slides out with the name on it. The spy is handed a clear, empty capsule.
 
-The system is light, rounded and calm, built for a tab sitting next to Discord for an hour. Density is moderate: two work areas on desktop (the capsule on the left, the round on the right), one column on a phone. The game screen shows no list of possible answers; the capsule and its plate are the only content about the card.
+The system is rounded, chunky and playful, built for a tab sitting next to Discord for an hour. It carries ornament on purpose (the owner asked for motifs, not flat minimalist surfaces), but the ornament lives on surfaces, frames and bands, never under the text you read. Density is moderate: two work areas on desktop (the capsule on the left, the round on the right), one column on a phone. The game screen shows no list of possible answers; the capsule and its plate are the only content about the card.
 
 **Key Characteristics:**
-- White enamel and lab-floor surfaces separated by 1px seams, not shadows.
+- White enamel panels with rivets and a solid 3px lip, on a blueprint-grid floor; seams, lips and rivets, never blurred shadows.
+- Blue hazard stripes on frames and bands (top bar, game-code plates, host tools), halftone and capsule-pattern bands on the showcase.
 - One blue for every action, the focus ring and the brand pill.
 - Capsule plastics as the category system, clear for the spy, silver while closed.
 - Pale blue label plates with dark ink for everything read as an outcome.
-- One rounded family, M PLUS Rounded 1c, at 500 and 800, with small uppercase spec tags and tabular numerals.
-- Light theme only, AA contrast, 3px focus ring, reduced motion respected.
+- Two bold rounded families: Baloo 2 (800) for display and Nunito (600 body, 800 emphasis) for reading, with small uppercase spec tags and tabular numerals.
+- Two themes, light and dark: the system setting by default, a header toggle (aria-pressed sun/moon button) and a saved choice; every colour is a token with a light and a dark value.
+- AA contrast in both themes, 3px focus ring, reduced motion respected.
 
 ## Colors
 
@@ -201,7 +285,7 @@ A cool, bluish neutral base, one brand blue, and six capsule plastics.
 
 ### Secondary
 - **Lieu Teal** (`#0ea5a8`), **Objet Amber** (`#f4b400`), **Groupe Tomato** (`#e5483f`), **Perso Mint** (`#2fae6b`), **Champion Violet** (`#8a5cf0`), **Personnalité Orange** (`#f07f1c`): capsule plastics, one per card category.
-- **Alert Red** (`#c2271b`): errors and destructive confirmations only; AA on white.
+- **Alert Red** (`#b02218`): errors and destructive confirmations only; AA on white (`#ff9486` in dark, 6.88:1 on the dark shell).
 
 ### Neutral
 - **Lab Floor** (`#eef2f7`): page background, field and segmented-track fill.
@@ -209,38 +293,64 @@ A cool, bluish neutral base, one brand blue, and six capsule plastics.
 - **Seam Grey** (`#d3dbe6`) and **Seam Steel** (`#aab6c6`): 1px seams and the top bar hairline.
 - **Control Edge** (`#8793a6`): borders of inputs and choice tiles.
 - **Lab Ink** (`#12203a`): all primary text and the capsule outlines.
-- **Spec Muted** (`#4a5870`): secondary text, tinted from the blue hue, 4.5:1 or better on white and lab floor.
-- **Printed Mark** (`#77849a`) and **Disabled Ink** (`#5b677d`): non-text marks and disabled labels. Disabled Ink is also the placeholder colour; it reads 5.70:1 on white and 5.07:1 on the lab floor (`--machine`).
+- **Spec Muted** (`#4a5870`): secondary text, tinted from the blue hue, 4.5:1 or better on white and lab floor. (Light values listed here; the dark values are in Themes.)
+- **Printed Mark** (`#77849a`) and **Disabled Ink** (`#525e75`): non-text marks and disabled labels. Disabled Ink is also the placeholder colour; it reads 6.53:1 on white and 5.81:1 on the lab floor (`--machine`).
 - **Label Plate Blue** (`#e9f1ff`), **Plate Ink** (`#12203a`), **Plate Muted** (`#465672`): the reading plate and its text.
 - **Closed Capsule Silver** (`#c3c6cd`): the sealed capsule before it is opened.
+- **Panel Lip** (`#c3cedd`) and **Button Lip** (`#0c3a9a`, the deep blue under solid buttons): the solid 3px lips; **Number Plate** (`#f6f9fd`): fill of the small printed tags.
+- **Rivet** (`#b6c2d3`), **Grid Dot** (`#cfd9e8`), **Grid Line** (`#dde5f0`) and **Stripe Wash** (`#cfe0ff`, the pale partner of Capsule Blue in hazard stripes): pattern colours only, never used for text or fills of controls.
 
 ### Named Rules
 **The Blue Is The Only Button Rule.** Everything pressable is blue, or an outlined pill that turns blue on hover. Each phase panel has exactly one solid blue action. No yellow, no second action color.
 
 **The Plastic Means Category Rule.** The six plastics each name one card category and never appear as interface chrome. A new category needs a new plastic, not a reuse.
 
-**The Label Plate Reads Rule.** What a player must read as the answer (their card, the verdict, the game code) sits on a pale blue plate with a 1.5px blue border and dark ink. Everything else lives on white or lab floor.
+**The Label Plate Reads Rule.** What a player must read as the answer (their card, the verdict, the game code) sits on a pale blue plate with a 1.5px blue border and dark ink. Everything else lives on the enamel panel (white by day, slate by night) or the floor.
 
 ## Typography
 
-**Display Font:** M PLUS Rounded 1c at 800 (system-ui fallback)
-**Body Font:** M PLUS Rounded 1c at 500 (system-ui fallback)
+**Display Font:** Baloo 2 at 800 (Nunito, then system-ui, as fallback)
+**Body Font:** Nunito at 600, 800 for emphasis (Baloo 2, then system-ui, as fallback)
 
-**Character:** one friendly rounded family, embedded as latin subsets (SIL OFL 1.1). Hierarchy comes from weight, size and the small uppercase spec tag, never from a second face.
+**Character:** two chunky, friendly rounded families, self-hosted as latin variable woff2 subsets (SIL OFL 1.1). The previous family (M PLUS Rounded 1c) was judged too thin at body sizes, so nothing in the system is lighter than 600. Baloo 2 gives the heavy, bubbly display voice; Nunito keeps running French text sturdy and readable with full accents. Hierarchy comes from weight, size and the small uppercase spec tag.
 
 ### Hierarchy
-- **Display** (800, `clamp(1.75rem, 3.4vw, 2.6rem)`, 1.15): home headline only.
-- **Ticket** (800, `clamp(1.75rem, 3.6vw, 2.75rem)`, 1.15): the card name; the largest type in the game.
-- **Headline** (800, 1.4rem): the verdict line.
-- **Title** (800, 1.25rem): panel headings and the wordmark.
-- **Code** (800, 1.75rem, tabular): the room code.
-- **Body** (500, 16px, 1.55): running text, capped at 65ch.
-- **Label** (800, 0.875rem): form labels, phase names, status values.
-- **Spec** (800, 0.72rem, uppercase, +0.1em): printed tags such as "Fiche", "Code salon", "No. 3".
-- **Caption** (500, 0.8rem): capsule captions and counts.
+- **Display** (Baloo 2 800, `clamp(1.75rem, 3.4vw, 2.6rem)`, 1.15, -0.01em): home headline only.
+- **Ticket** (Baloo 2 800, `clamp(1.75rem, 3.6vw, 2.75rem)`, 1.15, -0.01em): the card name; the largest type in the game.
+- **Headline** (Baloo 2 800, 1.4rem): the verdict line.
+- **Title** (Baloo 2 800, 1.25rem, tracking 0): panel headings and the wordmark.
+- **Code** (Baloo 2 800, 1.75rem, tabular): the room code.
+- **Body** (Nunito 600, 16px, 1.55): running text, capped at 65ch.
+- **Label** (Nunito 800, 0.875rem): form labels, phase names, status values.
+- **Spec** (Baloo 2 800, 0.72rem, uppercase, +0.1em, tabular): printed tags such as "Fiche", "Code salon", "No. 3".
+- **Caption** (Nunito 600, 0.8rem): capsule captions and counts.
+
+### Tracking and numerals
+Baloo 2 is already open and wide, so display sizes use only -0.01em (h1, ticket) or 0 (headings, wordmark); the old -0.02em tightening is gone. Only the uppercase spec tag is tracked out (+0.1em). Numbers that change use tabular numerals (`font-variant-numeric: tabular-nums`).
 
 ### Named Rules
 **The Numbers Are Printed Rule.** Numbers that change (player, round, score, code, capsule number) use tabular numerals; capsule numbers read as printed uppercase tags, never as decoration.
+
+**The Nothing Is Hairline Rule.** No text below weight 600 and no thin faces. Muted text gets its hierarchy from colour and size, not from a lighter weight.
+
+## Themes
+
+Two complete themes, each composed rather than inverted. Light is the default look described above; dark is "the same lab with the lights down": blue-slate enamel, never black, with no glow and no neon.
+
+**Mechanics.** The theme is the `data-theme` attribute ("light" or "dark") on `<html>`. With no attribute the system setting decides (`prefers-color-scheme`); an explicit attribute wins. The choice lives in `localStorage` under the key `capsule-theme` (raw value "light" or "dark"), shared by `index.html`, `regles.html` and `404.html`. A tiny inline script in `<head>`, before `<style>`, applies the saved choice before first paint so there is no flash of the wrong theme. `color-scheme: light` / `dark` is set in each token block so scrollbars, form controls and the caret match, and two `<meta name="theme-color">` tags (one per scheme, `#ffffff` and `#1c2841`) colour the browser chrome; the script updates them when the choice overrides the system. The dark tokens are written twice, between `/*dark:start*/` and `/*dark:end*/`, once inside `@media (prefers-color-scheme: dark)` for the system default and once under `:root[data-theme="dark"]`; `tests/theme.test.js` checks both copies are identical and that no colour literal exists outside the token blocks.
+
+**Dark palette.**
+- **Deep Slate Floor** (`#121b2e`, `--machine`): page background and field fill. **Slate Enamel** (`#1c2841`, `--shell`): panels and the top bar. **Raised Slate** (`#2e3d5e`, `--raise`) and **Plate Slate** (`#253352`, `--plate`): raised controls and small printed tags. **Panel Lip** (`#070b15`, `--lip`): the solid lip, darker than the floor so panels still look raised.
+- **Seam** (`#33435f`), **Seam Steel** (`#475a80`), **Control Edge** (`#7a8cb0`, 5.08:1 on the floor, 4.34:1 on the shell).
+- **Night Ink** (`#e9effc`, 12.75:1 on the shell, 14.91:1 on the floor), **Night Muted** (`#aab8d4`, 7.36:1 on the shell), **Night Disabled Ink** (`#a3b1cc`, 6.80:1 on the shell), **Printed Mark** (`#8291b2`).
+- **Label Plate Navy** (`#13295a`, `--paper`) with **Plate Ink** (`#edf3ff`, 12.64:1) and **Plate Muted** (`#b7c7e8`, 8.27:1): the reading plate is a deep navy plate with light ink, still the most distinct surface on screen.
+- **Capsule Blue** (`#336aeb`) with white text (4.77:1, solid buttons, dial, current phase), deep **`#2859d0`** on hover, **Button Lip** `#153585`; **Blue Ink** (`#8db4ff`, `--brand-ink`): blue used as text, link and focus ring, 7.07:1 on the shell and 8.27:1 on the floor; **Blue Wash** (`#21376b`) for hover and chosen tiles; plate border `#4a80f5` (3.82:1 on the plate).
+- **Alert Red** `#ff9486` (6.88:1 on the shell).
+- **Plastics**, lifted for dark and still the same six hues: Lieu `#19b8bb`, Objet `#f4b400`, Groupe `#f0564c`, Perso `#36bd75`, Champion `#9d78f5`, Personnalité `#f58a2a`; each is at least 4.11:1 on shell, floor and plate.
+
+**Motifs re-tuned.** Blueprint floor: dots `#22304c`, lines `#19243b`, a few percent lighter than the floor so the grid is visible but quiet. Rivets: `#3f4f72` with a `#7486ab` highlight. Header band (`--band-a/b`): `#34539a` over `#1f2f55`. Hazard frames: `--stripe-a` `#3b70e4` over `--stripe-b` `#1a2e5c` (3.24:1 against the shell). Neutral stripes `rgba(233,239,252,.14)`, hatch `rgba(233,239,252,.07)`, halftone `rgba(74,128,245,.16)` (light-blue dots on dark instead of blue on white). Capsule-pattern band: outline `#2d3c58`. Inset wells use `rgba(0,0,0,.28)` shade. Red hazard frames derive from `--danger` through `color-mix` (28% in light, 55% in dark). Capsule plastics keep their tinted top half at a stronger tint (42% against 30%) and a near-black rim (`#0a101c`); the logo pill is light with a dark outline (`#e9effc` / `#0b1322`). Toasts are a raised slate (`#33446a`, `#e9effc` text, 8.37:1) with a `#475a80` edge. The disc knob of the dial stays a pale plate (`#edf3ff`, mark `#13295a`).
+
+**Contrast rule.** Every pair above is verified by `node tests/theme.test.js`: text 4.5:1, UI parts and the focus ring 3:1, in both themes.
 
 ## Layout
 
@@ -248,10 +358,33 @@ Single page, max width 1180px, 20px side padding. Desktop (900px and up): a stic
 
 ## Elevation & Depth
 
-Flat and tonal. Depth comes from enamel white on lab floor and a 1px seam, not from shadow. The only cast shadow is a hairline lift under the selected tab segment; the top bar carries a 2px blue line over a stacked hairline; inputs get a soft blue halo on focus. Gloss and inner shade belong to capsule plastic only. Shadows always have an offset and a soft blur, and never a zero-offset colored halo as decoration.
+Built from seams, lips and rivets. Panels, the machine and host tools sit on a solid 3px lip (`0 3px 0 var(--lip)`, zero blur; in dark the lip is `#070b15`, darker than the floor, so the slate panel still reads as raised) under a 1.5px seam, and carry four rivets in the corners; buttons get the same idea in their own deeper blue (`--brand-lip`) and press down 1 to 3px into it. The top bar keeps a stacked hairline plus a 5px blue hazard band. Gloss and inner shade belong to capsule plastic. The only soft shadows left are the hairline lift under the selected tab segment (`--shadow-lift`), the focus halo on text inputs and the toast (`--shadow-toast`); in dark these use black at higher opacity and nothing glows. Every shadow is either a solid offset with no blur (lip) or an offset hairline; there are no large blurred floating shadows and no zero-offset coloured halos as decoration.
 
 ### Named Rules
-**The Seam Not Shadow Rule.** Panels, tiles and plates separate by tone and a 1px seam. Nothing floats.
+**The Seams, Lips And Rivets Rule.** Panels, tiles and plates separate by tone, a seam, and a solid lip or rivets. Solid lips and rivets are allowed; blurred floating shadows and coloured halos are still banned.
+
+## Patterns
+
+Ornament is a controlled set of motifs, each with one job. All are drawn with CSS gradients or one tiny inline SVG data-URI; no raster images. Tokens (`--grid-dot`, `--grid-line`, `--rivet`, `--rivet-hi`, `--stripe-a/b/n/d`, `--band-a/b`, `--halftone`, `--hatch`, `--pat-capsules`) are all in `:root` and overridden in the dark blocks. `--stripe-d` derives from `--danger` (`color-mix`), so it follows the red of each theme.
+
+### Motif map
+- **Blueprint floor** (page body): a 22px dot grid over a 110px line grid in `--grid-dot` / `--grid-line` on Lab Floor (Deep Slate Floor in dark). The only pattern on the page background.
+- **Riveted plates** (panels, the capsule machine, host tools): four rivets in the corners (`--rivet` with a white highlight), a 1.5px seam and the solid lip. Phone layouts keep the two top rivets only.
+- **Panel header band** (every `.panel`): a 7px diagonal-stripe band across the top edge, `--band` (`--band-a` stripe over `--band-b`, a blue-grey stripe over Blue Wash in light, 6px steps), sitting above the riveted body; the panel top padding grows to 30px to clear it.
+- **Blue hazard frames** (game-code and lobby-code plates, the top bar's lower band): diagonal stripes in `--stripe-a` / `--stripe-b`, as a 5px frame around the plate or a 5px band, never filling a surface.
+- **Neutral and red hazard bands** (host tools top band, host-off notice: grey `--stripe-n`; destructive confirmation frame: `--stripe-d`, derived from `--danger`): 6px strips or a 4px frame, never filling a surface.
+- **Halftone band** (home showcase): a 10px dot screen in `--halftone`, visible only in the top-right corner and faded out to the flat panel colour behind the copy.
+- **Capsule-pattern band** (the plastics strip): a tiled outlined capsule in Seam Grey (`#2d3c58` in dark) at 48px, fading to the floor.
+- **Hatch** (disabled buttons): 45 degree hairlines in `--hatch`, replacing the old plain transparent state.
+- **Numbered plates** (the capsule "No. n" plate, seat "No. n", "Unité de jeu"): small printed tag with a 6px radius, `--plate` fill and a seam border. These are the only numbers used as ornament, and they are the existing capsule and seat numbers; there are still no 01/02/03 section numbers and no eyebrow labels.
+
+### Guard-rails
+- **One motif per surface.** A surface carries at most one of: rivets + one frame/band, or halftone, or capsule pattern. The floor grid is the page, not a surface.
+- **No pattern under body copy.** Text sits on a flat fill (`--shell`, `--paper`, `--machine`). Where a motif reaches the text zone (showcase halftone), it is masked to flat before the copy.
+- **AA against the pattern colour.** Anything printed near a motif keeps 4.5:1 (3:1 for large text and UI parts) against the worst pixel, meaning the pattern colour as well as the fill.
+- **Stripes only in frames and bands**, 4 to 6px thick; a stripe never fills a panel or a button.
+- **No amber stripes.** Amber is Objet capsule plastic and must not read as a warning or action colour; hazard stripes are blue, neutral grey or alert red only.
+- **Performance:** CSS gradients and one small SVG data-URI only; no image requests.
 
 ## Shapes
 
@@ -263,22 +396,25 @@ Controls, chips, tabs and the status pills are full pills (999px). Panels are 20
 ## Components
 
 ### Buttons
-Solid blue pill with white text, 12px 22px; hover Capsule Blue Deep; active moves 1px down; disabled becomes transparent with a dashed edge and Disabled Ink. Ghost: outlined pill, ink text, blue border and blue wash on hover. The Coin Dial is a blue pill with a paper knob that turns a quarter on hover, used only for "Manche suivante".
+Lipped pills: solid blue with white text, 13px 22px 11px, resting on a solid 3px `--brand-lip` lip (`0 3px 0`); hover Capsule Blue Deep; active moves down 1px and the lip shortens, as if pressed into the panel; disabled drops to a 45 degree hatch with a dashed edge and Disabled Ink. Ghost and choice buttons: outlined pills on a 2px `--lip` lip, ink text, blue border and blue wash on hover. The Coin Dial is a blue pill with a paper knob that turns a quarter on hover, used only for "Manche suivante".
 
 ### The Capsule
-Signature object. A clear tinted top half and a plastic bottom half, each with an inked rim and a band; the closed capsule is silver; the spy's is clear with an ink outline and a "?". Desktop machines carry a printed "No. n" plate. The halves rotate apart to open (0.7s, one exponential ease).
+Signature object. A clear tinted top half and a plastic bottom half, each with an inked rim and a band; the closed capsule is silver; the spy's is clear with an ink outline and a "?". Desktop machines carry a printed numbered "No. n" plate. The halves rotate apart to open (0.7s, one exponential ease).
 
-### Label Plates
-Ticket, verdict, game code and the "Ta carte" memo: Label Plate Blue, 1.5px blue border, 12px radius, spec tag in Plate Muted, content in Plate Ink.
+### Label Plates, Code Plates and Numbered Plates
+Ticket, verdict and the "Ta carte" memo: Label Plate Blue, 1.5px blue border, 12px radius, spec tag in Plate Muted, content in Plate Ink. The game code (create and lobby) is a code plate: the same Label Plate Blue fill framed by a 5px blue hazard stripe, so the code is the most hazard-marked thing on screen. Numbered plates are the small printed "No. n" tags (capsule and seat numbers, "Unité de jeu"): `--plate` fill, seam border, 6px radius, spec type. Panels, the machine and host tools are riveted plates.
 
 ### Inputs, Tabs and Tiles
-Fields: lab floor fill, Control Edge border, 14px radius; focus turns the border blue with a soft halo and the 3px outline. Tabs and the mode switch: pill track, selected segment is an enamel white pill. Vote tiles: 14px, tabular, blue border when chosen.
+Fields: floor fill (lab floor or deep slate floor), Control Edge border, 14px radius; focus turns the border blue with a soft halo and the 3px outline. Tabs and the mode switch: pill track, selected segment is an enamel white pill. Vote tiles: 14px, tabular, blue border when chosen.
+
+### Theme Toggle
+A round button next to the sound toggle in the header, same size, border and style. `id="thm"`, `aria-label="Thème sombre"`, `aria-pressed` true while dark is on, an inline authored SVG with the same stroke as the sound icon: a sun while the dark theme is on (to go back to light) and a moon while light is on. Present on the home and rules pages; the 404 page follows the saved choice without a toggle.
 
 ### Phase Stepper
 Three-segment track: current phase solid blue with white text, done phases in ink, upcoming muted.
 
 ### Brand and Logo
-The mark is an original capsule drawn from scratch: a white pill tilted 24 degrees, its left half filled blue, a 3px ink outline, a central ink band and a small highlight. The wordmark is "Capsule" in M PLUS Rounded 1c 800 followed by an "Inc" pill in Capsule Blue. The favicons (`favicon.ico`, `favicon-192.png`, `apple-touch-icon.png`, `icon.svg`) and `og.png` are original: the PNGs are rendered on 2026-12-07 from `icon.svg` and original HTML+CSS with headless Chrome, with no third-party imagery; the only font is M PLUS Rounded 1c (OFL).
+The mark is an original capsule drawn from scratch: a white pill tilted 24 degrees, its left half filled blue, a 3px ink outline, a central ink band and a small highlight. Its colours are tokens (`--logo-fill`, `--logo-line`, `--logo-hi`) so in dark the pill is a light slate-white with a near-black outline and stays readable; the "Inc" badge uses the theme's blue with white text. The wordmark is "Capsule" in Baloo 2 800 followed by an "Inc" pill in Capsule Blue. The favicons (`favicon.ico`, `favicon-192.png`, `apple-touch-icon.png`, `icon.svg`) and `og.png` are original: the PNGs are rendered on 2026-12-07 from `icon.svg` and original HTML+CSS with headless Chrome, with no third-party imagery; the only fonts are Baloo 2 and Nunito (OFL). `og.png` was re-rendered on 2026-12-07 with the new fonts, the blueprint floor and a blue hazard band; the favicons and `icon.svg` are unchanged.
 
 The name "Capsule Inc" is a playful fan nod, and the site is an unofficial tribute (stated in the footer and the rules page). Spyfall and Undercover are mode names only.
 
@@ -290,13 +426,18 @@ The name "Capsule Inc" is a playful fan nod, and the site is an unofficial tribu
 - **Do** put the card name, the verdict and the game code on a label plate.
 - **Do** keep one solid blue action per phase panel; navigation and quit stay small ghost pills.
 - **Do** keep the 3px blue focus ring on every control and respect `prefers-reduced-motion`.
-- **Do** keep text at 4.5:1 or better on its surface, with secondary text tinted blue-grey.
+- **Do** keep text at 4.5:1 or better on its surface, with secondary text tinted blue-grey, and against the pattern colour wherever a motif sits near text.
+- **Do** keep one motif per surface and put patterns on floors, frames and bands only.
+- **Do** keep body text at weight 600 or heavier.
+- **Do** use tokens only: no colour literal outside the token blocks, and any new colour needs both a light and a dark value (plus a check in `tests/theme.test.js`).
 
 ### Don't
 - **Don't** use any third-party logo, lettering, character, star-ball motif or artwork. The logo and favicons are original drawings.
 - **Don't** write the names of the source franchise or its corporation in the brand, logo, title or SEO.
 - **Don't** use yellow, or any plastic color, as an action color.
-- **Don't** nest cards, add eyebrow labels, number sections 01/02/03, or use gradient text or one-sided border bars.
-- **Don't** separate surfaces with drop shadows, hard offset shadows or zero-offset colored halos.
+- **Don't** nest cards, add eyebrow labels, number sections 01/02/03 (numbered plates are only the existing capsule and seat numbers), or use gradient text or one-sided border bars.
+- **Don't** use blurred floating drop shadows or zero-offset coloured halos; solid lips, rivets and seams are the way to give depth.
+- **Don't** put a pattern under body copy, stack two motifs on one surface, or use amber stripes.
+- **Don't** use a thin face or any text weight below 600.
 - **Don't** use emoji or Unicode glyphs as icons; icons are inline SVG.
 - **Don't** show a list of possible answers on the game screen.

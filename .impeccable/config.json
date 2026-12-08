@@ -11,6 +11,33 @@
         ],
         "createdAt": "2026-12-07T21:09:18.969Z",
         "reason": "Claude: the 2px border-bottom is the drawn seam of the half-sphere capsule illustration (.half.top, radius = capsule size), not a card accent border"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T21:41:24.212Z",
+        "reason": "value-less rule: CLI records \"*\" scoped to index.html (findings carry no value to match); owner asked for chunkier type and ornament, 2026-12-07 (blueprint floor, riveted plates and label plates inside panels are intentional)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T21:41:24.335Z",
+        "reason": "value-less rule: CLI records \"*\" scoped to index.html (findings carry no value to match); owner asked for chunkier type and ornament, 2026-12-07 (hazard-stripe frames and bands are intentional)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T21:41:24.467Z",
+        "reason": "value-less rule: CLI records \"*\" scoped to index.html (findings carry no value to match); owner asked for chunkier type and ornament, 2026-12-07 (blueprint dot/line floor is intentional)"
       }
     ]
   }

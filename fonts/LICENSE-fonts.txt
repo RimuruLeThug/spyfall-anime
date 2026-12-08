@@ -1,8 +1,9 @@
-Police embarquée (sous-ensembles latins au format WOFF) :
+Polices embarquées (sous-ensembles latins au format WOFF2) :
 
-- M PLUS Rounded 1c : Copyright 2016 The Rounded M+ Project Authors.
+- Baloo 2 : Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2).
+- Nunito : Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito).
 
-Source : dépôt google/fonts (ofl/mplusrounded1c). Elle est sous licence SIL Open Font License 1.1, reproduite ci-dessous.
+Source : dépôt google/fonts (ofl/baloo2 et ofl/nunito). Les deux polices sont sous licence SIL Open Font License 1.1, reproduite ci-dessous une seule fois.
 
 ----
 

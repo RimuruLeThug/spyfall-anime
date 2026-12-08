@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T20:19:44+00:00",
+  "generatedAt": "2026-12-08T12:00:00+00:00",
   "title": "Design System: Capsule Inc",
   "extensions": {
     "colorMeta": {
@@ -135,8 +135,8 @@
       "off-ink": {
         "role": "neutral",
         "displayName": "Disabled Ink",
-        "canonical": "#5b677d",
-        "oklch": "oklch(51.2% 0.038 262.5)",
+        "canonical": "#525e75",
+        "oklch": "oklch(48.1% 0.040 263.3)",
         "tonalRamp": [
           "#11161f",
           "#283346",
@@ -375,8 +375,7 @@
       "danger": {
         "role": "secondary",
         "displayName": "Alert Red",
-        "canonical": "#c2271b",
-        "oklch": "oklch(52.9% 0.192 29.5)",
+        "canonical": "#b02218",
         "tonalRamp": [
           "#320000",
           "#650100",
@@ -387,12 +386,124 @@
           "#ffd2ca",
           "#feeeeb"
         ]
+      },
+      "lip": {
+        "role": "neutral",
+        "displayName": "Panel Lip",
+        "canonical": "#c3cedd",
+        "oklch": "oklch(84.8% 0.024 256.1)",
+        "tonalRamp": [
+          "#0f141a",
+          "#253141",
+          "#3b4e68",
+          "#516b8f",
+          "#768fb2",
+          "#a4b5cb",
+          "#d1dae5",
+          "#eff2f6"
+        ]
+      },
+      "brand-lip": {
+        "role": "primary",
+        "displayName": "Button Lip",
+        "canonical": "#0c3a9a",
+        "oklch": "oklch(38.8% 0.164 262.5)",
+        "tonalRamp": [
+          "#030e26",
+          "#07245f",
+          "#0c3997",
+          "#104ed0",
+          "#3874f0",
+          "#7ba2f5",
+          "#bdd1fa",
+          "#e7eefd"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Number Plate",
+        "canonical": "#f6f9fd",
+        "oklch": "oklch(98.1% 0.006 255.5)",
+        "tonalRamp": [
+          "#071321",
+          "#132e53",
+          "#1e4a86",
+          "#2966b8",
+          "#508ad8",
+          "#8ab1e5",
+          "#c5d8f2",
+          "#eaf1fa"
+        ]
+      },
+      "rivet": {
+        "role": "neutral",
+        "displayName": "Rivet",
+        "canonical": "#b6c2d3",
+        "oklch": "oklch(81.0% 0.027 257.0)",
+        "tonalRamp": [
+          "#0f1419",
+          "#263140",
+          "#3d4e66",
+          "#546b8c",
+          "#798fae",
+          "#a6b5c9",
+          "#d2dae4",
+          "#eff2f5"
+        ]
+      },
+      "grid-dot": {
+        "role": "neutral",
+        "displayName": "Grid Dot",
+        "canonical": "#cfd9e8",
+        "oklch": "oklch(88.2% 0.023 258.4)",
+        "tonalRamp": [
+          "#0d131c",
+          "#213045",
+          "#344c6f",
+          "#486999",
+          "#6d8dbb",
+          "#9eb3d1",
+          "#ced9e8",
+          "#eef1f7"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "#dde5f0",
+        "oklch": "oklch(91.9% 0.017 256.3)",
+        "tonalRamp": [
+          "#0c131d",
+          "#1e3048",
+          "#304d73",
+          "#426a9e",
+          "#688ec0",
+          "#9ab3d5",
+          "#cdd9ea",
+          "#edf2f7"
+        ]
+      },
+      "stripe-b": {
+        "role": "primary",
+        "displayName": "Stripe Wash",
+        "canonical": "#cfe0ff",
+        "oklch": "oklch(90.4% 0.046 262.5)",
+        "tonalRamp": [
+          "#000e29",
+          "#002466",
+          "#003aa3",
+          "#004fe0",
+          "#2975ff",
+          "#70a3ff",
+          "#b8d1ff",
+          "#e5efff"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Home page headline (h1) in M PLUS Rounded 1c 800."
+        "purpose": "Home page headline (h1) in Baloo 2 800, tracking -0.01em."
       },
       "ticket": {
         "displayName": "Ticket",
@@ -400,7 +511,7 @@
       },
       "code": {
         "displayName": "Game Code",
-        "purpose": "Generated room code on the label plate; tabular numerals."
+        "purpose": "Generated room code on the hazard-framed code plate; Baloo 2 800, tabular numerals."
       },
       "headline": {
         "displayName": "Verdict",
@@ -408,43 +519,43 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Panel headings (h2) and the wordmark."
+        "purpose": "Panel headings (h2) and the wordmark in Baloo 2 800, tracking 0."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text at 500; leads capped at 60ch, FAQ at 65ch, ticket notes at 34ch."
+        "purpose": "Running text in Nunito 600 (nothing lighter anywhere); leads capped at 60ch, FAQ at 65ch, ticket notes at 34ch."
       },
       "body-small": {
         "displayName": "Body Small",
-        "purpose": "Hints and helper lines in muted."
+        "purpose": "Hints and helper lines in Nunito 600, muted."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Form labels, phase names, status values at 800."
+        "purpose": "Form labels, phase names, status values in Nunito 800."
       },
       "spec": {
         "displayName": "Spec Label",
-        "purpose": "Small uppercase printed tags (Fiche, Code salon, Unité de jeu, No. n), tracked +0.1em, tabular."
+        "purpose": "Small uppercase printed tags (Fiche, Code salon, Unité de jeu, No. n) in Baloo 2 800, tracked +0.1em, tabular; the numbered plates."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Every button and the coin dial at 800."
+        "purpose": "Every button and the coin dial in Baloo 2 800."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Capsule captions, vote tile sub-lines, anime counts."
+        "purpose": "Capsule captions, vote tile sub-lines, anime counts in Nunito 600."
       }
     },
     "shadows": [
       {
         "name": "tab-lift",
         "value": "0 1px 2px rgba(18,32,58,.14)",
-        "purpose": "Selected tab and mode segment only: a hairline lift on the pill."
+        "purpose": "Selected tab and mode segment only: a hairline lift on the pill. Dark: 0 1px 2px rgba(0,0,0,.5)."
       },
       {
         "name": "panel-edge",
-        "value": "0 1px 0 rgba(18,32,58,.04)",
-        "purpose": "Panels: a barely there bottom edge; separation comes from the 1px seam, not from shadow."
+        "value": "0 3px 0 #c3cedd",
+        "purpose": "Panels, capsule machine, showcase and host tools: a solid 3px lip with zero blur, under a 1.5px seam. Replaces the old barely-there edge. Dark: 0 3px 0 #070b15, darker than the floor."
       },
       {
         "name": "topbar-seam",
@@ -469,7 +580,22 @@
       {
         "name": "focus-ring",
         "value": "3px solid #1657d9, offset 3px",
-        "purpose": "Keyboard focus on every control (outline, not shadow)."
+        "purpose": "Keyboard focus on every control (outline, not shadow). Dark: 3px solid #8db4ff (brand-ink)."
+      },
+      {
+        "name": "button-lip",
+        "value": "0 3px 0 #0c3a9a",
+        "purpose": "Solid blue buttons rest on a deeper blue lip; active shortens it to 1px and moves the button down. Ghost and choice buttons use 0 2px 0 #c3cedd."
+      },
+      {
+        "name": "rivets",
+        "value": "radial-gradient(circle at 12px 12px,#fff 0 1.5px,#b6c2d3 2px 4px,transparent 4.5px) x4 corners",
+        "purpose": "Four corner rivets on riveted plates (two top rivets on phones); drawn as backgrounds, not shadows."
+      },
+      {
+        "name": "toast-lift",
+        "value": "0 8px 24px rgba(18,32,58,.18)",
+        "purpose": "Toasts only: the one soft floating shadow, because a toast really does float above the page. Dark: 0 8px 24px rgba(0,0,0,.5), on a raised slate toast."
       }
     ],
     "motion": [
@@ -515,16 +641,141 @@
         "value": "900px",
         "purpose": "Two work areas: capsule machine left (sticky), round right; below it is a thin bar."
       }
-    ]
+    ],
+    "patterns": [
+      {
+        "name": "blueprint-floor",
+        "surface": "body",
+        "value": "radial-gradient(circle,#cfd9e8 1px,transparent 1.5px) 22px; 110px line grid #dde5f0",
+        "purpose": "Dot and line grid on the page floor. The only pattern on the page background. Re-tuned in dark via tokens (see extensions.themes.dark.motifs)."
+      },
+      {
+        "name": "blue-hazard-frame",
+        "surface": "code plates, top bar band",
+        "value": "repeating-linear-gradient(-45deg,#1657d9 0 8px,#cfe0ff 8px 16px)",
+        "purpose": "5px stripe frame or band; never fills a surface. Re-tuned in dark via tokens (see extensions.themes.dark.motifs)."
+      },
+      {
+        "name": "neutral-and-red-hazard",
+        "surface": "host tools, host-off notice, destructive confirmation",
+        "value": "repeating-linear-gradient(-45deg,rgba(18,32,58,.14) 0 6px,transparent 6px 12px); red variant rgba(194,39,27,.28)",
+        "purpose": "6px top band or 4px frame. No amber stripes. Re-tuned in dark via tokens (see extensions.themes.dark.motifs)."
+      },
+      {
+        "name": "halftone-band",
+        "surface": "home showcase",
+        "value": "radial-gradient(circle,rgba(22,87,217,.16) 1.9px,transparent 2.5px) 10px",
+        "purpose": "Dot screen in the top-right corner only, flat white behind the copy. Re-tuned in dark via tokens (see extensions.themes.dark.motifs)."
+      },
+      {
+        "name": "capsule-pattern",
+        "surface": "plastics strip",
+        "value": "inline SVG data-URI, outlined capsule tile 48px in #d3dbe6",
+        "purpose": "Original capsule outline tile fading into Lab Floor. Re-tuned in dark via tokens (see extensions.themes.dark.motifs)."
+      },
+      {
+        "name": "hatch",
+        "surface": "disabled buttons",
+        "value": "repeating-linear-gradient(45deg,rgba(18,32,58,.07) 0 2px,transparent 2px 8px)",
+        "purpose": "Disabled state texture. Re-tuned in dark via tokens (see extensions.themes.dark.motifs)."
+      },
+      {
+        "name": "numbered-plate",
+        "surface": "capsule No. n, seat No. n, Unité de jeu",
+        "value": "#f6f9fd fill, 1px seam, 6px radius, spec type",
+        "purpose": "Small printed tags; the only numbered ornament (no 01/02/03). Re-tuned in dark via tokens (see extensions.themes.dark.motifs)."
+      }
+    ],
+    "themes": {
+      "mechanism": "data-theme attribute ('light' | 'dark') on <html>; with no attribute, prefers-color-scheme decides. Choice saved in localStorage key 'capsule-theme', shared by index.html, regles.html and 404.html; applied by an inline <head> script before first paint; color-scheme and two theme-color metas (#ffffff, #1c2841) per theme. Dark tokens live between /*dark:start*/ and /*dark:end*/ (written twice: media query and [data-theme=dark]). Verified by tests/theme.test.js.",
+      "default": "light",
+      "dark": {
+        "colors": {
+          "machine": "#121b2e",
+          "shell": "#1c2841",
+          "raise": "#2e3d5e",
+          "plate": "#253352",
+          "lip": "#070b15",
+          "seam": "#33435f",
+          "seam-hi": "#475a80",
+          "edge": "#7a8cb0",
+          "ink": "#e9effc",
+          "muted": "#aab8d4",
+          "mark": "#8291b2",
+          "off-ink": "#a3b1cc",
+          "on-ink": "#121b2e",
+          "paper": "#13295a",
+          "paper-ink": "#edf3ff",
+          "paper-muted": "#b7c7e8",
+          "brand": "#336aeb",
+          "brand-hi": "#2859d0",
+          "brand-lip": "#153585",
+          "brand-ink": "#8db4ff",
+          "brand-soft": "#21376b",
+          "on-brand": "#ffffff",
+          "plate-line": "#4a80f5",
+          "danger": "#ff9486",
+          "lieu": "#19b8bb",
+          "objet": "#f4b400",
+          "groupe": "#f0564c",
+          "perso": "#36bd75",
+          "champion": "#9d78f5",
+          "people": "#f58a2a",
+          "grid-dot": "#22304c",
+          "grid-line": "#19243b",
+          "rivet": "#3f4f72",
+          "rivet-hi": "#7486ab",
+          "stripe-a": "#3b70e4",
+          "stripe-b": "#1a2e5c",
+          "band-a": "#34539a",
+          "band-b": "#1f2f55",
+          "toast-bg": "#33446a",
+          "toast-ink": "#e9effc",
+          "toast-edge": "#475a80",
+          "knob": "#edf3ff",
+          "knob-mark": "#13295a",
+          "cap-rim": "#0a101c",
+          "logo-fill": "#e9effc",
+          "logo-line": "#0b1322"
+        },
+        "translucent": {
+          "stripe-n": "rgba(233,239,252,.14)",
+          "halftone": "rgba(74,128,245,.16)",
+          "hatch": "rgba(233,239,252,.07)",
+          "well-shade": "rgba(0,0,0,.28)"
+        },
+        "shadows": {
+          "shadow-lift": "0 1px 2px rgba(0,0,0,.5)",
+          "shadow-toast": "0 8px 24px rgba(0,0,0,.5)",
+          "panel-edge": "0 3px 0 #070b15"
+        },
+        "cap_tint": "42%",
+        "contrast": {
+          "ink/shell": 12.75,
+          "ink/machine": 14.91,
+          "muted/shell": 7.36,
+          "off-ink/shell": 6.8,
+          "paper-ink/paper": 12.64,
+          "on-brand/brand": 4.77,
+          "brand-ink/shell": 7.07,
+          "danger/shell": 6.88,
+          "toast-ink/toast-bg": 8.37,
+          "edge/machine": 5.08,
+          "stripe-a/shell": 3.24
+        },
+        "motifs": "Grid dots and lines a few percent lighter than the floor; rivets #3f4f72 with #7486ab highlight; header band #34539a over #1f2f55; hazard #3b70e4 over #1a2e5c; halftone light-blue dots; capsule band outline #2d3c58; red hazard derives from --danger via color-mix at 55%; logo pill light with near-black outline."
+      },
+      "note": "Light values stay in colorMeta; dark values are overrides of the same token names. Any new colour needs a light and a dark value."
+    }
   },
   "components": [
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one blue action of a phase panel: create the room, launch, join, go to vote. A full pill.",
+      "description": "The one blue action of a phase panel: create the room, launch, join, go to vote. A full lipped pill that presses into its lip.",
       "html": "<button class=\"ds-btn\">Passer au vote</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:12px 22px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1rem;cursor:pointer;background:#1657d9;color:#fff;transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}.ds-btn:hover{background:#0f46b8}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-btn:disabled{background:transparent;color:#5b677d;border:1px dashed #8793a6;cursor:not-allowed}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:13px 22px 11px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:1rem;line-height:1.2;cursor:pointer;background:#1657d9;color:#fff;box-shadow:0 3px 0 #0c3a9a;transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}.ds-btn:hover{background:#0f46b8}.ds-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0c3a9a}.ds-btn:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-btn:disabled{background:repeating-linear-gradient(45deg,rgba(18,32,58,.07) 0 2px,transparent 2px 8px);color:#525e75;border:1px dashed #8793a6;box-shadow:none;cursor:not-allowed;transform:none}"
     },
     {
       "name": "Ghost Button",
@@ -532,7 +783,7 @@
       "refersTo": "button-ghost",
       "description": "Secondary controls: previous round, quit, bulk toggles. Outlined pill, blue wash on hover.",
       "html": "<button class=\"ds-btn-ghost\">Quitter la partie</button>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;border:1px solid #d3dbe6;border-radius:999px;padding:8px 14px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.875rem;cursor:pointer;background:transparent;color:#12203a;transition:border-color .15s,background-color .15s}.ds-btn-ghost:hover{border-color:#1657d9;background:#e6efff}.ds-btn-ghost:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-btn-ghost:disabled{color:#5b677d;border:1px dashed #8793a6;cursor:not-allowed}"
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;border:1px solid #d3dbe6;border-radius:999px;padding:8px 14px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:.875rem;cursor:pointer;background:transparent;color:#12203a;box-shadow:0 2px 0 #c3cedd;transition:border-color .15s,background-color .15s}.ds-btn-ghost:hover{border-color:#1657d9;background:#e6efff}.ds-btn-ghost:active{box-shadow:0 1px 0 #c3cedd}.ds-btn-ghost:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-btn-ghost:disabled{color:#525e75;border:1px dashed #8793a6;box-shadow:none;cursor:not-allowed}"
     },
     {
       "name": "Coin Dial",
@@ -540,7 +791,7 @@
       "refersTo": "dial",
       "description": "The pull lever for the next round; the knob turns a quarter on hover. Used only for Manche suivante.",
       "html": "<button class=\"ds-dial\"><span class=\"ds-knob\" aria-hidden=\"true\"></span>Manche suivante</button>",
-      "css": ".ds-dial{display:inline-flex;align-items:center;gap:12px;background:#1657d9;color:#fff;border:0;border-radius:999px;padding:8px 20px 8px 8px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1rem;cursor:pointer}.ds-dial:hover{background:#0f46b8}.ds-dial:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-knob{width:40px;height:40px;border-radius:50%;background:#e9f1ff;position:relative;flex:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-knob::after{content:'';position:absolute;left:8px;right:8px;top:17px;height:6px;border-radius:3px;background:#12203a}.ds-dial:hover .ds-knob{transform:rotate(90deg)}"
+      "css": ".ds-dial{display:inline-flex;align-items:center;gap:12px;background:#1657d9;color:#fff;border:0;border-radius:999px;padding:8px 20px 8px 8px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:1rem;cursor:pointer}.ds-dial:hover{background:#0f46b8}.ds-dial:focus-visible{outline:3px solid #1657d9;outline-offset:3px}.ds-knob{width:40px;height:40px;border-radius:50%;background:#e9f1ff;position:relative;flex:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-knob::after{content:'';position:absolute;left:8px;right:8px;top:17px;height:6px;border-radius:3px;background:#12203a}.ds-dial:hover .ds-knob{transform:rotate(90deg)}"
     },
     {
       "name": "Category Capsule",
@@ -548,7 +799,7 @@
       "refersTo": "capsule",
       "description": "Signature object: clear tinted top half, category-plastic bottom half, a numbered No. plate. Lieu teal shown; hover twists it open.",
       "html": "<span class=\"ds-capsule\" style=\"--cat:#0ea5a8\" tabindex=\"0\"><span class=\"ds-half ds-top\"></span><span class=\"ds-half ds-bottom\"></span></span>",
-      "css": ".ds-capsule{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-capsule .ds-half{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);transition:transform .7s cubic-bezier(.16,1,.3,1)}.ds-capsule .ds-top{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;transform-origin:50% 100%;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.75) 0 7%,transparent 8%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 60%),color-mix(in srgb,var(--cat) 30%,transparent);box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,#12203a)}.ds-capsule .ds-top::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:var(--cat);filter:brightness(.8)}.ds-capsule .ds-bottom{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);transform-origin:50% 0;background:radial-gradient(circle at 72% 38%,rgba(255,255,255,.6) 0 5%,transparent 6%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(255,255,255,.12)),var(--cat);box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,#12203a)}.ds-capsule .ds-bottom::after{content:'No. 1';position:absolute;left:50%;top:calc(var(--cs)*.22);transform:translateX(-50%);padding:.15em .7em;border-radius:99px;background:#e9f1ff;color:#12203a;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}.ds-capsule:hover .ds-top,.ds-capsule:focus-visible .ds-top{transform:translate(-3%,-40%) rotate(-10deg)}.ds-capsule:hover .ds-bottom,.ds-capsule:focus-visible .ds-bottom{transform:translate(2%,10%) rotate(4deg)}.ds-capsule:focus-visible{outline:3px solid #1657d9;outline-offset:3px;border-radius:8px}"
+      "css": ".ds-capsule{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-capsule .ds-half{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);transition:transform .7s cubic-bezier(.16,1,.3,1)}.ds-capsule .ds-top{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;transform-origin:50% 100%;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.75) 0 7%,transparent 8%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 60%),color-mix(in srgb,var(--cat) 30%,transparent);box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,#12203a)}.ds-capsule .ds-top::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:var(--cat);filter:brightness(.8)}.ds-capsule .ds-bottom{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);transform-origin:50% 0;background:radial-gradient(circle at 72% 38%,rgba(255,255,255,.6) 0 5%,transparent 6%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(255,255,255,.12)),var(--cat);box-shadow:inset 0 0 0 calc(var(--cs)*.014) color-mix(in srgb,var(--cat) 70%,#12203a)}.ds-capsule .ds-bottom::after{content:'No. 1';position:absolute;left:50%;top:calc(var(--cs)*.22);transform:translateX(-50%);padding:.15em .7em;border-radius:99px;background:#e9f1ff;color:#12203a;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}.ds-capsule:hover .ds-top,.ds-capsule:focus-visible .ds-top{transform:translate(-3%,-40%) rotate(-10deg)}.ds-capsule:hover .ds-bottom,.ds-capsule:focus-visible .ds-bottom{transform:translate(2%,10%) rotate(4deg)}.ds-capsule:focus-visible{outline:3px solid #1657d9;outline-offset:3px;border-radius:8px}"
     },
     {
       "name": "Spy Capsule",
@@ -556,7 +807,7 @@
       "refersTo": "capsule",
       "description": "The spy's empty capsule: clear plastic with an ink outline and band, a question mark inside.",
       "html": "<span class=\"ds-spy\"><span class=\"ds-h ds-t\"></span><span class=\"ds-h ds-b\"></span><span class=\"ds-q\">?</span></span>",
-      "css": ".ds-spy{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-spy .ds-h{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);border:3px solid #12203a;box-sizing:border-box}.ds-spy .ds-t{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;border-bottom:0;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.8) 0 7%,transparent 8%),rgba(18,32,58,.05)}.ds-spy .ds-t::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:#12203a}.ds-spy .ds-b{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);border-top:0;background:rgba(18,32,58,.05)}.ds-spy .ds-q{position:absolute;inset:calc(var(--cs)*.3) 0 calc(var(--cs)*.2);display:grid;place-items:center;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:calc(var(--cs)*.32);color:#12203a}"
+      "css": ".ds-spy{--cs:120px;position:relative;display:block;width:var(--cs);height:calc(var(--cs)*1.5)}.ds-spy .ds-h{position:absolute;left:0;width:var(--cs);height:calc(var(--cs)/2);border:3px solid #12203a;box-sizing:border-box}.ds-spy .ds-t{top:calc(var(--cs)*.3);border-radius:var(--cs) var(--cs) 0 0;border-bottom:0;background:radial-gradient(circle at 32% 34%,rgba(255,255,255,.8) 0 7%,transparent 8%),rgba(18,32,58,.05)}.ds-spy .ds-t::after{content:'';position:absolute;left:-4%;right:-4%;bottom:calc(var(--cs)*-.025);height:calc(var(--cs)*.05);border-radius:99px;background:#12203a}.ds-spy .ds-b{top:calc(var(--cs)*.8);border-radius:0 0 var(--cs) var(--cs);border-top:0;background:rgba(18,32,58,.05)}.ds-spy .ds-q{position:absolute;inset:calc(var(--cs)*.3) 0 calc(var(--cs)*.2);display:grid;place-items:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:calc(var(--cs)*.32);color:#12203a}"
     },
     {
       "name": "Ticket",
@@ -564,7 +815,7 @@
       "refersTo": "ticket",
       "description": "The label plate slipped out of the opened capsule: card name in the display face, category dot and universe below. Sample from another anime, neutral.",
       "html": "<div class=\"ds-ticket\"><span class=\"ds-ticket-name\">Le Pays du Feu</span><span class=\"ds-ticket-sub\"><span class=\"ds-dot\"></span>Lieu · Naruto</span></div>",
-      "css": ".ds-ticket{background:#e9f1ff;color:#12203a;border:1.5px solid #1657d9;border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:360px}.ds-ticket::before{content:'Fiche';font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#465672}.ds-ticket-name{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:2.25rem;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}.ds-ticket-sub{display:inline-flex;align-items:center;gap:8px;color:#465672;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800}.ds-dot{width:12px;height:12px;border-radius:50%;background:#0ea5a8}"
+      "css": ".ds-ticket{background:#e9f1ff;color:#12203a;border:1.5px solid #1657d9;border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:360px}.ds-ticket::before{content:'Fiche';font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#465672}.ds-ticket-name{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:2.25rem;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}.ds-ticket-sub{display:inline-flex;align-items:center;gap:8px;color:#465672;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800}.ds-dot{width:12px;height:12px;border-radius:50%;background:#0ea5a8}"
     },
     {
       "name": "Phase Stepper",
@@ -572,7 +823,7 @@
       "refersTo": "phase-stepper",
       "description": "Three-segment pill track for the round: current phase solid blue, done phases ink, upcoming muted.",
       "html": "<div class=\"ds-phases\"><span class=\"ds-phase ds-done\">Discussion</span><span class=\"ds-phase ds-on\" aria-current=\"step\">Vote</span><span class=\"ds-phase\">Résultat</span></div>",
-      "css": ".ds-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eef2f7;border:1px solid #d3dbe6;border-radius:12px;padding:4px;min-width:360px}.ds-phase{text-align:center;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.875rem;color:#4a5870;padding:8px 4px;border-radius:9px}.ds-phase.ds-done{color:#12203a}.ds-phase.ds-on{background:#1657d9;color:#fff}"
+      "css": ".ds-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eef2f7;border:1px solid #d3dbe6;border-radius:12px;padding:4px;min-width:360px}.ds-phase{text-align:center;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:.875rem;color:#4a5870;padding:8px 4px;border-radius:9px}.ds-phase.ds-done{color:#12203a}.ds-phase.ds-on{background:#1657d9;color:#fff}"
     },
     {
       "name": "Verdict Card",
@@ -580,7 +831,7 @@
       "refersTo": "verdict-card",
       "description": "Label plate announcing the round's winner with a small capsule and the answer; a cancelled round shows a neutral silver closed capsule and no vote count.",
       "html": "<div class=\"ds-verdict\"><span class=\"ds-mini\"></span><div><span class=\"ds-big\">Les agents gagnent</span><p>Joueur 1 a été démasqué et s'est trompé. La capsule était <b>Le Pays du Feu</b>.</p></div></div>",
-      "css": ".ds-verdict{display:flex;gap:16px;align-items:center;background:#e9f1ff;color:#12203a;border:1.5px solid #1657d9;border-radius:12px;padding:18px;max-width:520px}.ds-mini{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,#0ea5a8 30%,#fff) 0 48%,#0b8386 48% 54%,#0ea5a8 54%);box-shadow:inset 0 0 0 2px #12203a}.ds-big{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}.ds-verdict p{margin:4px 0 0;color:#465672;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:500}.ds-verdict b{color:#12203a;font-weight:800}"
+      "css": ".ds-verdict{display:flex;gap:16px;align-items:center;background:#e9f1ff;color:#12203a;border:1.5px solid #1657d9;border-radius:12px;padding:18px;max-width:520px}.ds-mini{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,#0ea5a8 30%,#fff) 0 48%,#0b8386 48% 54%,#0ea5a8 54%);box-shadow:inset 0 0 0 2px #12203a}.ds-big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}.ds-verdict p{margin:4px 0 0;color:#465672;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:500}.ds-verdict b{color:#12203a;font-weight:800}"
     },
     {
       "name": "Text Field",
@@ -588,7 +839,7 @@
       "refersTo": "input",
       "description": "Pseudo and room-code input: lab-floor fill, 1px control edge, blue border and soft blue halo on focus.",
       "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Ton pseudo\" aria-label=\"Ton pseudo\">",
-      "css": ".ds-input{background:#eef2f7;border:1px solid #8793a6;color:#12203a;border-radius:14px;padding:11px 14px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:500;font-size:1rem;width:260px}.ds-input:hover{border-color:#4a5870}.ds-input:focus-visible{border-color:#1657d9;outline:3px solid #1657d9;outline-offset:2px}.ds-input::placeholder{color:#5b677d}"
+      "css": ".ds-input{background:#eef2f7;border:1px solid #8793a6;color:#12203a;border-radius:14px;padding:11px 14px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:500;font-size:1rem;width:260px}.ds-input:hover{border-color:#4a5870}.ds-input:focus-visible{border-color:#1657d9;outline:3px solid #1657d9;outline-offset:2px}.ds-input::placeholder{color:#525e75}"
     },
     {
       "name": "Tabs",
@@ -596,7 +847,7 @@
       "refersTo": "tabs",
       "description": "Pill-segmented switch (Créer, Rejoindre, Thèmes); the selected segment is an enamel white pill with a hairline lift.",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Créer</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Rejoindre</button></div>",
-      "css": ".ds-tabs{display:flex;gap:4px;background:#eef2f7;border:1px solid #d3dbe6;border-radius:999px;padding:4px;width:300px}.ds-tab{flex:1;background:transparent;border:0;color:#4a5870;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.95rem;padding:9px 8px;border-radius:999px;cursor:pointer}.ds-tab:hover{color:#12203a}.ds-tab[aria-selected=true]{background:#fff;color:#12203a;box-shadow:0 1px 2px rgba(18,32,58,.14)}.ds-tab:focus-visible{outline:3px solid #1657d9;outline-offset:3px}"
+      "css": ".ds-tabs{display:flex;gap:4px;background:#eef2f7;border:1px solid #d3dbe6;border-radius:999px;padding:4px;width:300px}.ds-tab{flex:1;background:transparent;border:0;color:#4a5870;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:.95rem;padding:9px 8px;border-radius:999px;cursor:pointer}.ds-tab:hover{color:#12203a}.ds-tab[aria-selected=true]{background:#fff;color:#12203a;box-shadow:0 1px 2px rgba(18,32,58,.14)}.ds-tab:focus-visible{outline:3px solid #1657d9;outline-offset:3px}"
     },
     {
       "name": "Vote Tile",
@@ -604,18 +855,44 @@
       "refersTo": "vote-tile",
       "description": "One tile per player in the vote grid; tabular numerals, blue border when chosen.",
       "html": "<button class=\"ds-vote\" aria-pressed=\"false\">Joueur 2</button>",
-      "css": ".ds-vote{background:#eef2f7;border:1px solid #8793a6;color:#12203a;border-radius:14px;padding:12px 18px;font-family:'M PLUS Rounded 1c',system-ui,sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}.ds-vote:hover{border-color:#1657d9;background:#e6efff}.ds-vote[aria-pressed=true]{border:2px solid #1657d9;background:#e6efff}.ds-vote:focus-visible{outline:3px solid #1657d9;outline-offset:3px}"
+      "css": ".ds-vote{background:#eef2f7;border:1px solid #8793a6;color:#12203a;border-radius:14px;padding:12px 18px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}.ds-vote:hover{border-color:#1657d9;background:#e6efff}.ds-vote[aria-pressed=true]{border:2px solid #1657d9;background:#e6efff}.ds-vote:focus-visible{outline:3px solid #1657d9;outline-offset:3px}"
+    },
+    {
+      "name": "Code Plate",
+      "kind": "custom",
+      "refersTo": "code-plate",
+      "description": "The game code on a Label Plate Blue plate framed by a 5px blue hazard stripe; the most marked object on screen.",
+      "html": "<div class=\"ds-code\"><b>K7QM</b></div>",
+      "css": ".ds-code{background:linear-gradient(#e9f1ff,#e9f1ff) padding-box,repeating-linear-gradient(-45deg,#1657d9 0 8px,#cfe0ff 8px 16px) border-box;color:#12203a;border:5px solid transparent;border-radius:12px;padding:10px 14px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:1.75rem;letter-spacing:.12em;font-variant-numeric:tabular-nums;display:inline-block}"
+    },
+    {
+      "name": "Numbered Plate",
+      "kind": "custom",
+      "refersTo": "number-plate",
+      "description": "Small printed No. n tag used on capsules and seats; the only numbered ornament.",
+      "html": "<span class=\"ds-no\">No. 3</span>",
+      "css": ".ds-no{display:inline-block;background:#f6f9fd;color:#4a5870;border:1px solid #aab6c6;border-radius:6px;padding:.25em .6em .1em;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:.72rem;line-height:1.2;text-transform:uppercase;letter-spacing:.1em;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Riveted Panel",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "White enamel panel: 1.5px seam, solid 3px lip, four corner rivets.",
+      "html": "<div class=\"ds-panel\">Salon</div>",
+      "css": ".ds-panel{background:radial-gradient(circle at 12px 12px,#fff 0 1.5px,#b6c2d3 2px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 12px) 11px,#fff 0 1.5px,#b6c2d3 2px 4px,transparent 4.5px),radial-gradient(circle at 12px calc(100% - 12px),#fff 0 1.5px,#b6c2d3 2px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#fff 0 1.5px,#b6c2d3 2px 4px,transparent 4.5px),#fff;border:1.5px solid #d3dbe6;box-shadow:0 3px 0 #c3cedd;border-radius:20px;padding:22px;color:#12203a;font-family:'Nunito','Baloo 2',system-ui,sans-serif;font-weight:600}"
     }
   ],
   "narrative": {
     "northStar": "The Capsule Lab",
-    "overview": "Capsule Inc is a clean research lab that hands each player one sealed, numbered capsule. The page is the lab: white enamel panels on an off-white floor, hairline seams, pill-shaped controls, and exactly one confident blue for everything you press. The bright things are the capsule plastics, which name the card categories, and the pale blue label plates, which carry what you read. Your card is the capsule you were handed, twisted open in private: the halves rotate apart and a label plate slides out with the name. The spy gets a clear, empty capsule.\n\nThe system is light, rounded and calm, made for a tab sitting next to Discord for an hour. Two work areas on desktop (the capsule on the left, the round on the right), one column on a phone. Color carries meaning: plastics for category, blue for action, plate blue for reading, ink for structure. Nothing is borrowed: the logo, the capsules and the type are original or free-licensed.",
+    "overview": "Capsule Inc is a clean research lab that hands each player one sealed, numbered capsule. The page is the lab, in two themes: by day riveted white enamel panels on a solid lip, standing on an off-white blueprint floor; by night the same lab with the lights down, raised blue-slate enamel on a deep slate floor, no glow. The theme follows the system, a header toggle switches it and the choice is saved. Both have blue hazard frames on the things you must not miss, pill-shaped controls, and exactly one confident blue for everything you press. The bright things are the capsule plastics, which name the card categories, and the pale blue label plates, which carry what you read. Your card is the capsule you were handed, twisted open in private: the halves rotate apart and a label plate slides out with the name. The spy gets a clear, empty capsule.\n\nThe system is rounded, chunky and playful, with ornament on surfaces, frames and bands (never under body text), made for a tab sitting next to Discord for an hour. Two work areas on desktop (the capsule on the left, the round on the right), one column on a phone. Color carries meaning: plastics for category, blue for action, plate blue for reading, ink for structure. Nothing is borrowed: the logo, the capsules and the type (Baloo 2 and Nunito, OFL) are original or free-licensed.",
     "keyCharacteristics": [
-      "White enamel and lab-floor surfaces separated by 1px seams, not shadows.",
+      "White enamel panels with rivets and a solid 3px lip, on a blueprint-grid floor; seams, lips and rivets, never blurred shadows.",
+      "Blue hazard stripes on frames and bands (top bar, code plates, host tools); halftone and capsule-pattern bands on the showcase.",
       "One blue (#1657d9) for every action, the focus ring and the brand pill; nothing else is blue.",
       "Capsule plastics as the category system: teal Lieu, amber Objet, tomato Groupe, mint Personnage, violet Champion, orange Personnalité, clear for the spy, silver while closed.",
       "Pale blue label plates with dark ink for everything read as an outcome: ticket, verdict, game code.",
-      "M PLUS Rounded 1c at 500 and 800, one family, with tabular numerals and small uppercase spec tags."
+      "Baloo 2 800 for display and Nunito 600/800 for reading: two chunky rounded families, tabular numerals, small uppercase spec tags; nothing below weight 600.",
+      "Two themes, light and dark: system default, header toggle, saved choice; every colour is a token with a light and a dark value; AA contrast in both."
     ],
     "rules": [
       {
@@ -630,12 +907,12 @@
       },
       {
         "name": "The Label Plate Reads",
-        "body": "What a player must read as the answer (their card, the verdict, the game code) sits on a pale blue plate with a 1.5px blue border and dark ink. Everything else lives on white or lab floor.",
+        "body": "What a player must read as the answer (their card, the verdict, the game code) sits on a pale blue plate with a 1.5px blue border and dark ink. Everything else lives on the enamel panel (white by day, slate by night) or the floor.",
         "section": "colors"
       },
       {
-        "name": "Seam Not Shadow",
-        "body": "Panels, tiles and plates separate by tone and a 1px seam. The only cast shadow is the hairline lift under the selected tab. Gloss belongs to capsule plastic only.",
+        "name": "The Seams, Lips And Rivets Rule",
+        "body": "Panels, tiles and plates separate by tone, a seam, and a solid lip or rivets. Solid lips and rivets are allowed; blurred floating shadows and coloured halos are still banned. Gloss belongs to capsule plastic only.",
         "section": "elevation"
       },
       {
@@ -647,6 +924,16 @@
         "name": "Numbers Are Printed",
         "body": "Numbers that change (player, round, score, code, No. n) are tabular numerals; capsule numbers read as printed uppercase tags, never as decoration.",
         "section": "typography"
+      },
+      {
+        "name": "One Motif Per Surface",
+        "body": "Patterns live on the floor, frames and bands only: one motif per surface, never under body copy, AA contrast against the pattern colour, stripes 4 to 6px in blue, grey or alert red (no amber).",
+        "section": "patterns"
+      },
+      {
+        "name": "Nothing Is Hairline",
+        "body": "No text below weight 600 and no thin faces; hierarchy comes from colour and size.",
+        "section": "typography"
       }
     ],
     "dos": [
@@ -655,16 +942,20 @@
       "Do put the card name, the verdict and the game code on a label plate.",
       "Do keep one solid blue action per phase panel; navigation and quit stay small ghost pills.",
       "Do keep the 3px blue focus ring on every control and respect reduced motion.",
-      "Do keep text at 4.5:1 or better on its surface, secondary text tinted blue-grey, never neutral grey."
+      "Do keep text at 4.5:1 or better on its surface, secondary text tinted blue-grey, never neutral grey.",
+      "Do keep one motif per surface and put patterns on floors, frames and bands only, with AA contrast against the pattern colour.",
+      "Do keep body text at weight 600 or heavier.",
+      "Do use tokens only: any new colour needs both a light and a dark value."
     ],
     "donts": [
       "Don't use any third-party logo, lettering, character, star-ball motif or artwork; the logo and favicons are original drawings.",
       "Don't write the names of the source franchise or its corporation in the brand, logo, title or SEO. Spyfall and Undercover are mode names only.",
       "Don't use yellow, or any plastic color, as an action color.",
-      "Don't nest cards, add eyebrow labels, number sections 01/02/03, or use gradient text or one-sided border bars.",
-      "Don't separate surfaces with drop shadows, hard offset shadows or zero-offset colored halos.",
+      "Don't nest cards, add eyebrow labels, number sections 01/02/03 (numbered plates are only the existing capsule and seat numbers), or use gradient text or one-sided border bars.",
+      "Don't use blurred floating drop shadows or zero-offset coloured halos; solid lips, rivets and seams give depth.",
       "Don't use emoji or Unicode glyphs as icons; icons are inline SVG.",
-      "Don't show a list of possible answers on the game screen."
+      "Don't show a list of possible answers on the game screen.",
+      "Don't put a pattern under body copy, stack two motifs on one surface, or use amber stripes."
     ]
   }
 }

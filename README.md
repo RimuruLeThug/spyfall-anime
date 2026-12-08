@@ -31,6 +31,10 @@ Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En
 - `tests/` : tests de l'API des salons, à lancer avec `node tests/rooms.test.js`.
 - Chaque joueur ne reçoit que sa propre carte ; l'espion n'est révélé qu'au résultat.
 
+## Thème clair et sombre
+
+Le site existe en thème clair et en thème sombre. Par défaut il suit le réglage du système (`prefers-color-scheme`) ; le bouton « Thème sombre » dans l'en-tête, à côté du bouton de son, bascule de l'un à l'autre. Le choix est enregistré dans le navigateur (`localStorage`, clé `capsule-theme`) et partagé par `index.html`, `regles.html` et `404.html`. Un petit script en ligne dans le `<head>` applique le choix avant le premier affichage, donc pas de flash du mauvais thème. Les couleurs sont des jetons CSS (variables) définis dans le `:root` des trois pages, avec les valeurs sombres entre `/*dark:start*/` et `/*dark:end*/` (écrites deux fois : réglage système et choix manuel). Une nouvelle couleur doit avoir une valeur claire et une valeur sombre. Pour vérifier les jetons, la structure et les contrastes WCAG AA des deux thèmes : `node tests/theme.test.js`.
+
 ## Déploiement
 
 Le projet Vercel `spyfall-anime` est relié à ce dépôt : chaque push sur `main` redéploie https://spyfall-anime.vercel.app.
@@ -45,7 +49,7 @@ Le nom du site pour Google est « Capsule Inc » (données structurées `WebSite
 
 ## Polices
 
-M PLUS Rounded 1c est embarquée dans `fonts/` (sous-ensembles latins, licence SIL OFL 1.1, voir `fonts/LICENSE-fonts.txt`).
+Deux familles libres sont embarquées dans `fonts/`, au format woff2 (sous-ensembles latins variables) : Baloo 2 (titres, boutons, logo, graisse 800) et Nunito (texte courant, graisses 600 et 800). Licence SIL OFL 1.1, voir `fonts/LICENSE-fonts.txt`. Aucune police n'est chargée depuis un service tiers.
 
 ## Modifier les cartes
 
