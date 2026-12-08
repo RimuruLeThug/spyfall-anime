@@ -75,6 +75,7 @@
   --on-brand:#ffffff;
   --brand-soft:#e6efff;
   --danger:#b02218;
+  --on-danger:#ffffff;
   --brand-ink:var(--brand);--plate-line:var(--brand);--logo-fill:var(--shell);--logo-line:var(--ink);--logo-hi:var(--shell);--cap-rim:var(--ink);--cap-tint:30%;--toast-bg:var(--ink);--toast-ink:var(--on-ink);--toast-edge:transparent;--knob:var(--paper);--knob-mark:var(--paper-ink);
   color-scheme:light;
   accent-color:var(--brand);
@@ -85,7 +86,7 @@
   --ink:#e9effc;--muted:#aab8d4;--mark:#8291b2;--off-ink:#a3b1cc;--on-ink:#121b2e;
   --paper:#13295a;--paper-ink:#edf3ff;--paper-muted:#b7c7e8;
   --brand:#336aeb;--brand-hi:#2859d0;--brand-lip:#153585;--brand-ink:#8db4ff;--brand-soft:#21376b;--on-brand:#ffffff;--plate-line:#4a80f5;
-  --danger:#ff9486;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
+  --danger:#ff9486;--on-danger:#2a0a06;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
   --grid-dot:#22304c;--grid-line:#19243b;--rivet:#3f4f72;--rivet-hi:#7486ab;--stripe-a:#3b70e4;--stripe-b:#1a2e5c;--stripe-n:rgba(233,239,252,.14);--band-a:#34539a;--band-b:#1f2f55;--halftone:rgba(74,128,245,.16);--hatch:rgba(233,239,252,.07);--stripe-d:color-mix(in srgb,var(--danger) 55%,transparent);
   --pat-capsules:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='10' y='19' width='28' height='10' rx='5' transform='rotate(24 24 24)' fill='none' stroke='%232d3c58' stroke-width='1.5'/%3E%3C/svg%3E");
   --well-shade:rgba(0,0,0,.28);--shadow-lift:0 1px 2px rgba(0,0,0,.5);--shadow-toast:0 8px 24px rgba(0,0,0,.5);
@@ -101,7 +102,7 @@
   --ink:#e9effc;--muted:#aab8d4;--mark:#8291b2;--off-ink:#a3b1cc;--on-ink:#121b2e;
   --paper:#13295a;--paper-ink:#edf3ff;--paper-muted:#b7c7e8;
   --brand:#336aeb;--brand-hi:#2859d0;--brand-lip:#153585;--brand-ink:#8db4ff;--brand-soft:#21376b;--on-brand:#ffffff;--plate-line:#4a80f5;
-  --danger:#ff9486;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
+  --danger:#ff9486;--on-danger:#2a0a06;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
   --grid-dot:#22304c;--grid-line:#19243b;--rivet:#3f4f72;--rivet-hi:#7486ab;--stripe-a:#3b70e4;--stripe-b:#1a2e5c;--stripe-n:rgba(233,239,252,.14);--band-a:#34539a;--band-b:#1f2f55;--halftone:rgba(74,128,245,.16);--hatch:rgba(233,239,252,.07);--stripe-d:color-mix(in srgb,var(--danger) 55%,transparent);
   --pat-capsules:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='10' y='19' width='28' height='10' rx='5' transform='rotate(24 24 24)' fill='none' stroke='%232d3c58' stroke-width='1.5'/%3E%3C/svg%3E");
   --well-shade:rgba(0,0,0,.28);--shadow-lift:0 1px 2px rgba(0,0,0,.5);--shadow-toast:0 8px 24px rgba(0,0,0,.5);
@@ -122,7 +123,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,3.4vw,2.4r
 h2{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
 h3{font-family:var(--display);font-weight:800;font-size:1rem}
 strong{font-weight:800;color:var(--ink)}
-.top{position:sticky;top:0;z-index:5;padding-bottom:7px;background:repeating-linear-gradient(-45deg,var(--stripe-a) 0 8px,var(--stripe-b) 8px 16px) bottom/100% 7px no-repeat,var(--shell);box-shadow:0 1px 0 var(--seam-hi)}
+.top{position:sticky;top:0;z-index:10;padding-bottom:7px;background:repeating-linear-gradient(-45deg,var(--stripe-a) 0 8px,var(--stripe-b) 8px 16px) bottom/100% 7px no-repeat,var(--shell);box-shadow:0 1px 0 var(--seam-hi)}
 .top-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:0;color:var(--ink);text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:999px;line-height:1.2;padding:13px 22px 11px;font:800 1rem var(--display);background:var(--brand);color:var(--on-brand);box-shadow:0 3px 0 var(--brand-lip);text-decoration:none}
@@ -132,6 +133,9 @@ strong{font-weight:800;color:var(--ink)}
 .tools{display:flex;align-items:center;gap:10px;flex:none}
 .snd{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--machine);border:1px solid var(--seam);color:var(--ink);cursor:pointer;padding:0}
 .snd:hover{border-color:var(--edge)}
+.skip{position:absolute;left:12px;top:-80px;z-index:30;background:var(--brand);color:var(--on-brand);font:800 .95rem var(--display);border-radius:999px;padding:10px 16px 8px;text-decoration:none}
+.skip:focus{top:8px}
+main:focus{outline:none}
 .thm[aria-pressed="true"] .t-sun,.thm[aria-pressed="false"] .t-moon{display:none}
 .thm[aria-pressed="false"]{color:var(--ink)}
 .brand-inc{display:inline-block;background:var(--brand);color:var(--on-brand);font-weight:800;font-size:.62em;letter-spacing:.02em;line-height:1;padding:.4em .6em .2em;border-radius:999px;vertical-align:.18em;margin-left:.15em}
@@ -162,6 +166,7 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/">
@@ -175,7 +180,7 @@ footer a{color:var(--ink)}
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="hero">
   <h1>Les règles de Capsule Inc</h1>
   <p class="lead">Tout le monde reçoit la même capsule, sauf l'espion qui tombe sur une capsule vide. Les agents doivent le démasquer sans lui donner la réponse. L'espion, lui, doit se fondre dans la masse et deviner ce qu'il y a dans la capsule. Il y a deux modes : le <strong>Spyfall</strong>, détaillé ci-dessous, et l'<strong>Undercover</strong>, où chacun donne un mot au lieu de poser des questions (<a href="#undercover">voir ses règles</a>).</p>
@@ -214,7 +219,7 @@ footer a{color:var(--ink)}
       <li style="--c:var(--people)"><span class="dot"></span>Personnalité</li>
     </ul>
     <p>Les <strong>agents</strong> voient le nom exact et d'où il vient. L'<strong>espion</strong> ne voit que la catégorie et, sauf pour les objets, la famille : un animé, League of Legends, une vraie personne ou un lieu de la vraie vie. Il ne voit jamais le titre de l'animé. Pour un objet, il sait juste que c'est un objet.</p>
-    <p>Dans un même salon, une capsule ne retombe pas tant que les autres cartes de sa famille ne sont pas toutes sorties. L'espion change à chaque manche.</p>
+    <p>Dans un même salon, une capsule ne retombe pas tant que les autres cartes de sa famille ne sont pas toutes sorties. L'espion est tiré au sort à chaque manche : ça peut retomber sur le même joueur.</p>
   </section>
 
   <section class="panel" id="discussion">

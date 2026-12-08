@@ -1143,6 +1143,110 @@ async function reasons() {
   assert.ok(r.status >= 400); assert.ok(!("reason" in r.json), JSON.stringify(r.json));
 }
 
+async function roundNumbering() {
+  const hist = async (code, p) => (await view(code, p)).history.map((h) => h.n);
+  const playUc = async (s) => {
+    await playTalk(s.code, s.ps, "undercover");
+    const ord = await rolesOf(s.code, s.ps);
+    return castVotes(s.code, ord, PAT[3].top);
+  };
+  // Undercover : la numerotation survit au salon
+  const s = await setup("undercover", 3);
+  const host = s.ps[0];
+  for (let i = 1; i <= 3; i++) {
+    assert.strictEqual((await view(s.code, host)).round, i);
+    await playUc(s);
+    if (i < 3) await okAct(s.code, host, "next");
+  }
+  let lob = await okAct(s.code, host, "lobby");
+  assert.strictEqual(lob.round, 0);
+  let st = await okAct(s.code, host, "start");
+  assert.strictEqual(st.round, 4);
+  await okAct(s.code, host, "lobby"); // manche abandonnee : numero reutilise
+  st = await okAct(s.code, host, "start");
+  assert.strictEqual(st.round, 4); assert.strictEqual(st.history.length, 3);
+  await playUc(s);
+  assert.deepStrictEqual(await hist(s.code, host), [1, 2, 3, 4]);
+  // Spyfall : espion accuse, guess en attente, retour au salon -> pas enregistre
+  const f = await setup("spyfall", 3);
+  await playTalk(f.code, f.ps, "spyfall");
+  await castVotes(f.code, await rolesOf(f.code, f.ps), PAT[3].top);
+  assert.strictEqual((await view(f.code, f.ps[0])).result.winner, null);
+  await okAct(f.code, f.ps[0], "lobby");
+  st = await okAct(f.code, f.ps[0], "start");
+  assert.strictEqual(st.round, 1); assert.strictEqual(st.history.length, 0);
+  // Manche annulee : enregistree avec son numero
+  let v = null;
+  for (let t = 0; t < 40 && !v; t++) {
+    const k = await setup("spyfall", 4);
+    const sid = game.roundDeal(await raw(k.code)).spy;
+    if (sid === k.ps[0].id) continue;
+    const kst = await okAct(k.code, k.ps[0], "kick", { target: sid });
+    assert.strictEqual(kst.history[0].n, 1);
+    await okAct(k.code, k.ps[0], "lobby");
+    st = await okAct(k.code, k.ps[0], "start");
+    assert.strictEqual(st.round, 2);
+    v = k;
+  }
+  assert.ok(v, "void scenario ran");
+  // Ancien salon sans compteur : base + journal
+  const l = await setup("spyfall", 3, undefined, false);
+  const r = await raw(l.code);
+  r.log = [{ n: 1, mode: "spyfall", winner: "spy", spyName: "x" }, { n: 2, mode: "spyfall", winner: "agents", spyName: "x" }];
+  r.base = { spy: 0, agents: 0 }; delete r.played;
+  await setRaw(l.code, r);
+  st = await okAct(l.code, l.ps[0], "start");
+  assert.strictEqual(st.round, 3);
+}
+
+async function historyWhy() {
+  const lastWhy = async (code, p) => { const h = (await view(code, p)).history; return h[h.length - 1]; };
+  const playSf = async (n, pat) => {
+    const s = await setup("spyfall", n);
+    await playTalk(s.code, s.ps, "spyfall");
+    const ord = await rolesOf(s.code, s.ps);
+    await castVotes(s.code, ord, pat);
+    return { s, ord };
+  };
+  let { s, ord } = await playSf(3, PAT[3].ties["1/1/1"]);
+  assert.strictEqual((await lastWhy(s.code, s.ps[0])).why, "tie");
+  ({ s, ord } = await playSf(3, PAT[3].innocent));
+  let e = await lastWhy(s.code, s.ps[0]);
+  const accused = (await view(s.code, s.ps[0])).players.find((p) => p.id === ord[1].id);
+  assert.strictEqual(e.why, "wrong"); assert.strictEqual(e.accusedName, accused.name);
+  for (const found of [true, false]) {
+    ({ s, ord } = await playSf(3, PAT[3].top));
+    const jd = game.judgeOf(await raw(s.code)); const jp = s.ps.find((p) => p.id === jd.id);
+    await okAct(s.code, jp, "guess", { found });
+    assert.strictEqual((await lastWhy(s.code, s.ps[0])).why, found ? "guessed" : "missed");
+  }
+  const u = await setup("undercover", 3);
+  await playTalk(u.code, u.ps, "undercover");
+  await castVotes(u.code, await rolesOf(u.code, u.ps), PAT[3].top);
+  assert.strictEqual((await lastWhy(u.code, u.ps[0])).why, "caught");
+  // annulees
+  const scen = async (n, who) => {
+    for (let t = 0; t < 40; t++) {
+      const k = await setup("spyfall", n);
+      const d = game.roundDeal(await raw(k.code));
+      const spyIsHost = d.spy === k.ps[0].id;
+      if (who === "few" ? spyIsHost || d.spy === k.ps[1].id : spyIsHost) continue;
+      return { k, d };
+    }
+    throw new Error("no scenario");
+  };
+  let c = await scen(4, "kick");
+  await okAct(c.k.code, c.k.ps[0], "kick", { target: c.d.spy });
+  assert.strictEqual((await lastWhy(c.k.code, c.k.ps[0])).why, "spy-kicked");
+  c = await scen(4, "left");
+  await act(c.k.code, c.k.ps.find((p) => p.id === c.d.spy), "leave");
+  assert.strictEqual((await lastWhy(c.k.code, c.k.ps[0])).why, "spy-left");
+  c = await scen(3, "few");
+  assert.strictEqual((await act(c.k.code, c.k.ps[1], "leave")).status, 200);
+  const fe = await lastWhy(c.k.code, c.k.ps[0]);
+  assert.strictEqual(fe.winner, "void"); assert.strictEqual(fe.why, "few");
+}
+
 (async () => {
   for (const [name, fn] of global.__jobs) await section(name, fn);
   await section("undercover words/turns/skip", ucWords);
@@ -1174,6 +1278,8 @@ async function reasons() {
   await section("presence write keeps TTL", ttlNotExtended);
   await section("legacy mid-round upgrade keeps spy/card", legacyUpgradeMidRound);
   await section("roundIds in view", roundIdsView);
+  await section("round numbering survives lobby (F2)", roundNumbering);
+  await section("history why (F12)", historyWhy);
   await section("error reasons", reasons);
   console.log(failed ? "\n" + failed + " section(s) FAILED" : "\nALL GREEN");
   process.exit(failed ? 1 : 0);

@@ -126,7 +126,7 @@ for (const f of FILES) {
 }
 
 // ---------- bouton de thème ----------
-for (const f of ["index.html", "regles.html"]) {
+for (const f of ["index.html", "regles.html", "404.html"]) {
   check(f + " : bouton #thm accessible (aria-label « Thème sombre », aria-pressed)", () => {
     const m = src[f].match(/<button[^>]*\bid="thm"[^>]*>/);
     ok(m, "bouton #thm absent");
@@ -173,7 +173,7 @@ const TEXT = [];
 for (const fg of ["ink", "muted", "off-ink"]) for (const bg of ["shell", "machine", "plate", "raise"]) TEXT.push([fg, bg]);
 TEXT.push(["paper-ink", "paper"], ["paper-muted", "paper"], ["on-brand", "brand"]);
 for (const bg of ["shell", "machine", "paper", "brand-soft"]) TEXT.push(["brand-ink", bg]);
-TEXT.push(["danger", "shell"], ["ink", "seam-hi"], ["toast-ink", "toast-bg"], ["knob-mark", "knob"]);
+TEXT.push(["danger", "shell"], ["ink", "seam-hi"], ["toast-ink", "toast-bg"], ["knob-mark", "knob"], ["on-danger", "danger"]);
 const UI = [["brand", "shell"], ["brand", "machine"], ["plate-line", "paper"], ["edge", "machine"], ["edge", "shell"], ["stripe-a", "shell"]];
 for (const c of ["lieu", "objet", "groupe", "perso", "champion", "people"]) for (const bg of ["shell", "machine", "paper"]) UI.push([c, bg]);
 for (const bg of ["shell", "machine", "paper", "plate", "raise", "brand-soft"]) UI.push(["brand-ink", bg, "focus"]);

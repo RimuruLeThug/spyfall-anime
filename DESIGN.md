@@ -33,6 +33,7 @@ colors:
   grid-line: "#dde5f0"
   stripe-b: "#cfe0ff"
   danger: "#b02218"
+  on-danger: "#ffffff"
   on-ink: "#ffffff"
   raise: "#ffffff"
   rivet-hi: "#ffffff"
@@ -72,6 +73,7 @@ colors:
   on-brand-dark: "#ffffff"
   plate-line-dark: "#4a80f5"
   danger-dark: "#ff9486"
+  on-danger-dark: "#2a0a06"
   lieu-dark: "#19b8bb"
   objet-dark: "#f4b400"
   groupe-dark: "#f0564c"
@@ -285,7 +287,7 @@ A cool, bluish neutral base, one brand blue, and six capsule plastics.
 
 ### Secondary
 - **Lieu Teal** (`#0ea5a8`), **Objet Amber** (`#f4b400`), **Groupe Tomato** (`#e5483f`), **Perso Mint** (`#2fae6b`), **Champion Violet** (`#8a5cf0`), **Personnalité Orange** (`#f07f1c`): capsule plastics, one per card category.
-- **Alert Red** (`#b02218`): errors and destructive confirmations only; AA on white (`#ff9486` in dark, 6.88:1 on the dark shell).
+- **Alert Red** (`#b02218`): errors and destructive confirmations only; AA on white (`#ff9486` in dark, 6.88:1 on the dark shell). **On Alert** (`#ffffff`, `--on-danger`; `#2a0a06` in dark): text on a solid alert-red button.
 
 ### Neutral
 - **Lab Floor** (`#eef2f7`): page background, field and segmented-track fill.
@@ -345,7 +347,7 @@ Two complete themes, each composed rather than inverted. Light is the default lo
 - **Night Ink** (`#e9effc`, 12.75:1 on the shell, 14.91:1 on the floor), **Night Muted** (`#aab8d4`, 7.36:1 on the shell), **Night Disabled Ink** (`#a3b1cc`, 6.80:1 on the shell), **Printed Mark** (`#8291b2`).
 - **Label Plate Navy** (`#13295a`, `--paper`) with **Plate Ink** (`#edf3ff`, 12.64:1) and **Plate Muted** (`#b7c7e8`, 8.27:1): the reading plate is a deep navy plate with light ink, still the most distinct surface on screen.
 - **Capsule Blue** (`#336aeb`) with white text (4.77:1, solid buttons, dial, current phase), deep **`#2859d0`** on hover, **Button Lip** `#153585`; **Blue Ink** (`#8db4ff`, `--brand-ink`): blue used as text, link and focus ring, 7.07:1 on the shell and 8.27:1 on the floor; **Blue Wash** (`#21376b`) for hover and chosen tiles; plate border `#4a80f5` (3.82:1 on the plate).
-- **Alert Red** `#ff9486` (6.88:1 on the shell).
+- **Alert Red** `#ff9486` (6.88:1 on the shell), with dark ink **`#2a0a06`** (`--on-danger`) on the solid red button.
 - **Plastics**, lifted for dark and still the same six hues: Lieu `#19b8bb`, Objet `#f4b400`, Groupe `#f0564c`, Perso `#36bd75`, Champion `#9d78f5`, Personnalité `#f58a2a`; each is at least 4.11:1 on shell, floor and plate.
 
 **Motifs re-tuned.** Blueprint floor: dots `#22304c`, lines `#19243b`, a few percent lighter than the floor so the grid is visible but quiet. Rivets: `#3f4f72` with a `#7486ab` highlight. Header band (`--band-a/b`): `#34539a` over `#1f2f55`. Hazard frames: `--stripe-a` `#3b70e4` over `--stripe-b` `#1a2e5c` (3.24:1 against the shell). Neutral stripes `rgba(233,239,252,.14)`, hatch `rgba(233,239,252,.07)`, halftone `rgba(74,128,245,.16)` (light-blue dots on dark instead of blue on white). Capsule-pattern band: outline `#2d3c58`. Inset wells use `rgba(0,0,0,.28)` shade. Red hazard frames derive from `--danger` through `color-mix` (28% in light, 55% in dark). Capsule plastics keep their tinted top half at a stronger tint (42% against 30%) and a near-black rim (`#0a101c`); the logo pill is light with a dark outline (`#e9effc` / `#0b1322`). Toasts are a raised slate (`#33446a`, `#e9effc` text, 8.37:1) with a `#475a80` edge. The disc knob of the dial stays a pale plate (`#edf3ff`, mark `#13295a`).
@@ -396,7 +398,7 @@ Controls, chips, tabs and the status pills are full pills (999px). Panels are 20
 ## Components
 
 ### Buttons
-Lipped pills: solid blue with white text, 13px 22px 11px, resting on a solid 3px `--brand-lip` lip (`0 3px 0`); hover Capsule Blue Deep; active moves down 1px and the lip shortens, as if pressed into the panel; disabled drops to a 45 degree hatch with a dashed edge and Disabled Ink. Ghost and choice buttons: outlined pills on a 2px `--lip` lip, ink text, blue border and blue wash on hover. The Coin Dial is a blue pill with a paper knob that turns a quarter on hover, used only for "Manche suivante".
+Lipped pills: solid blue with white text, 13px 22px 11px, resting on a solid 3px `--brand-lip` lip (`0 3px 0`); hover Capsule Blue Deep; active moves down 1px and the lip shortens, as if pressed into the panel; disabled drops to a 45 degree hatch with a dashed edge and Disabled Ink. Ghost and choice buttons: outlined pills on a 2px `--lip` lip, ink text, blue border and blue wash on hover. The danger confirm pill is solid `--danger` with `--on-danger` text on a darker red lip; it is used only to confirm removing a player (lobby and host tools), every other confirmation stays blue. The Coin Dial is a blue pill with a paper knob carrying a chevron mark (`--knob-mark`, pointing right, not a bar) that makes a full turn on hover, used only for "Manche suivante"; disabled, the chevron takes the floor colour.
 
 ### The Capsule
 Signature object. A clear tinted top half and a plastic bottom half, each with an inked rim and a band; the closed capsule is silver; the spy's is clear with an ink outline and a "?". Desktop machines carry a printed numbered "No. n" plate. The halves rotate apart to open (0.7s, one exponential ease).
@@ -405,10 +407,13 @@ Signature object. A clear tinted top half and a plastic bottom half, each with a
 Ticket, verdict and the "Ta carte" memo: Label Plate Blue, 1.5px blue border, 12px radius, spec tag in Plate Muted, content in Plate Ink. The game code (create and lobby) is a code plate: the same Label Plate Blue fill framed by a 5px blue hazard stripe, so the code is the most hazard-marked thing on screen. Numbered plates are the small printed "No. n" tags (capsule and seat numbers, "Unité de jeu"): `--plate` fill, seam border, 6px radius, spec type. Panels, the machine and host tools are riveted plates.
 
 ### Inputs, Tabs and Tiles
-Fields: floor fill (lab floor or deep slate floor), Control Edge border, 14px radius; focus turns the border blue with a soft halo and the 3px outline. Tabs and the mode switch: pill track, selected segment is an enamel white pill. Vote tiles: 14px, tabular, blue border when chosen.
+Fields: floor fill (lab floor or deep slate floor), Control Edge border, 14px radius; focus turns the border blue with a soft halo and the 3px outline. Tabs and the mode switch: pill track, selected segment is an enamel white pill. Vote tiles: 14px, tabular; the chosen tile is solid `--brand` with `--on-brand` text and a check mark (not just a border), also for the question target grid, so it reads in dark.
 
 ### Theme Toggle
-A round button next to the sound toggle in the header, same size, border and style. `id="thm"`, `aria-label="Thème sombre"`, `aria-pressed` true while dark is on, an inline authored SVG with the same stroke as the sound icon: a sun while the dark theme is on (to go back to light) and a moon while light is on. Present on the home and rules pages; the 404 page follows the saved choice without a toggle.
+A round button next to the sound toggle in the header, same size, border and style. `id="thm"`, `aria-label="Thème sombre"`, `aria-pressed` true while dark is on, an inline authored SVG with the same stroke as the sound icon: a sun while the dark theme is on (to go back to light) and a moon while light is on. Present on the home, rules and 404 pages (same `capsule-theme` key).
+
+### Header, Skip Link and Verdict Tag
+The sticky header sits at `z-index` 10, above capsules (each capsule is its own stacking context via `isolation`); toasts stay above it at 20 and the "Aller au contenu" skip link at 30, visible only on focus, first element of `index.html` and `regles.html`. On the result, a spec tag "Victoire" or "Défaite" sits above the verdict headline for every player of the round (text, never colour alone); nothing for a cancelled round, a pending guess validation or a player outside the round.
 
 ### Phase Stepper
 Three-segment track: current phase solid blue with white text, done phases in ink, upcoming muted.

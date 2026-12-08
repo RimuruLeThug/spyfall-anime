@@ -21,6 +21,7 @@ Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En
 - Les scores et l'historique des manches sont gardés par salon, y compris quand l'host ramène tout le monde au lobby. Ils ne repartent de zéro qu'avec un nouveau salon (ou à l'expiration de l'ancien).
 - Un joueur qui quitte ou perd la connexion revient avec le même code et le même pseudo. L'host peut retirer un joueur ; la manche est annulée (sans score) si l'espion part ou si moins de 3 joueurs restent.
 - Présence : un `GET` avec identifiants écrit l'heure de dernière activité du joueur au plus toutes les 5 s. Elle ne prolonge jamais le TTL de 6 h ni `updatedAt`. Un joueur est « hors ligne » après environ 15 s sans activité.
+- Les numéros de manche continuent d'un retour au lobby à l'autre (compteur `room.played` côté serveur) : après 3 manches, la suivante est la manche 4, et une manche abandonnée ne consomme pas de numéro. Chaque entrée de l'historique porte un champ `why` (`tie`, `wrong` avec `accusedName`, `guessed`, `missed`, `caught`, ou la raison d'annulation) que la page affiche sous le gagnant (« Égalité au vote », « Alice accusée à tort »…).
 
 ## Fonctionnement
 
@@ -33,7 +34,7 @@ Au moment de créer le salon, l'host choisit le mode : Spyfall ou Undercover. En
 
 ## Thème clair et sombre
 
-Le site existe en thème clair et en thème sombre. Par défaut il suit le réglage du système (`prefers-color-scheme`) ; le bouton « Thème sombre » dans l'en-tête, à côté du bouton de son, bascule de l'un à l'autre. Le choix est enregistré dans le navigateur (`localStorage`, clé `capsule-theme`) et partagé par `index.html`, `regles.html` et `404.html`. Un petit script en ligne dans le `<head>` applique le choix avant le premier affichage, donc pas de flash du mauvais thème. Les couleurs sont des jetons CSS (variables) définis dans le `:root` des trois pages, avec les valeurs sombres entre `/*dark:start*/` et `/*dark:end*/` (écrites deux fois : réglage système et choix manuel). Une nouvelle couleur doit avoir une valeur claire et une valeur sombre. Pour vérifier les jetons, la structure et les contrastes WCAG AA des deux thèmes : `node tests/theme.test.js`.
+Le site existe en thème clair et en thème sombre. Par défaut il suit le réglage du système (`prefers-color-scheme`) ; le bouton « Thème sombre » dans l'en-tête, à côté du bouton de son, bascule de l'un à l'autre. Le choix est enregistré dans le navigateur (`localStorage`, clé `capsule-theme`) et partagé par `index.html`, `regles.html` et `404.html` (les trois pages ont le bouton de thème). `index.html` et `regles.html` ont aussi un lien « Aller au contenu » (visible au focus). Un petit script en ligne dans le `<head>` applique le choix avant le premier affichage, donc pas de flash du mauvais thème. Les couleurs sont des jetons CSS (variables) définis dans le `:root` des trois pages, avec les valeurs sombres entre `/*dark:start*/` et `/*dark:end*/` (écrites deux fois : réglage système et choix manuel). Une nouvelle couleur doit avoir une valeur claire et une valeur sombre. Pour vérifier les jetons, la structure et les contrastes WCAG AA des deux thèmes : `node tests/theme.test.js`.
 
 ## Déploiement
 

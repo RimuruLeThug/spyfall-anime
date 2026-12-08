@@ -45,6 +45,7 @@
   --on-brand:#ffffff;
   --brand-soft:#e6efff;
   --danger:#b02218;
+  --on-danger:#ffffff;
   --brand-ink:var(--brand);--plate-line:var(--brand);--logo-fill:var(--shell);--logo-line:var(--ink);--logo-hi:var(--shell);--cap-rim:var(--ink);--cap-tint:30%;--toast-bg:var(--ink);--toast-ink:var(--on-ink);--toast-edge:transparent;--knob:var(--paper);--knob-mark:var(--paper-ink);
   color-scheme:light;
   accent-color:var(--brand);
@@ -55,7 +56,7 @@
   --ink:#e9effc;--muted:#aab8d4;--mark:#8291b2;--off-ink:#a3b1cc;--on-ink:#121b2e;
   --paper:#13295a;--paper-ink:#edf3ff;--paper-muted:#b7c7e8;
   --brand:#336aeb;--brand-hi:#2859d0;--brand-lip:#153585;--brand-ink:#8db4ff;--brand-soft:#21376b;--on-brand:#ffffff;--plate-line:#4a80f5;
-  --danger:#ff9486;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
+  --danger:#ff9486;--on-danger:#2a0a06;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
   --grid-dot:#22304c;--grid-line:#19243b;--rivet:#3f4f72;--rivet-hi:#7486ab;--stripe-a:#3b70e4;--stripe-b:#1a2e5c;--stripe-n:rgba(233,239,252,.14);--band-a:#34539a;--band-b:#1f2f55;--halftone:rgba(74,128,245,.16);--hatch:rgba(233,239,252,.07);--stripe-d:color-mix(in srgb,var(--danger) 55%,transparent);
   --pat-capsules:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='10' y='19' width='28' height='10' rx='5' transform='rotate(24 24 24)' fill='none' stroke='%232d3c58' stroke-width='1.5'/%3E%3C/svg%3E");
   --well-shade:rgba(0,0,0,.28);--shadow-lift:0 1px 2px rgba(0,0,0,.5);--shadow-toast:0 8px 24px rgba(0,0,0,.5);
@@ -71,7 +72,7 @@
   --ink:#e9effc;--muted:#aab8d4;--mark:#8291b2;--off-ink:#a3b1cc;--on-ink:#121b2e;
   --paper:#13295a;--paper-ink:#edf3ff;--paper-muted:#b7c7e8;
   --brand:#336aeb;--brand-hi:#2859d0;--brand-lip:#153585;--brand-ink:#8db4ff;--brand-soft:#21376b;--on-brand:#ffffff;--plate-line:#4a80f5;
-  --danger:#ff9486;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
+  --danger:#ff9486;--on-danger:#2a0a06;--lieu:#19b8bb;--objet:#f4b400;--groupe:#f0564c;--perso:#36bd75;--champion:#9d78f5;--people:#f58a2a;
   --grid-dot:#22304c;--grid-line:#19243b;--rivet:#3f4f72;--rivet-hi:#7486ab;--stripe-a:#3b70e4;--stripe-b:#1a2e5c;--stripe-n:rgba(233,239,252,.14);--band-a:#34539a;--band-b:#1f2f55;--halftone:rgba(74,128,245,.16);--hatch:rgba(233,239,252,.07);--stripe-d:color-mix(in srgb,var(--danger) 55%,transparent);
   --pat-capsules:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='10' y='19' width='28' height='10' rx='5' transform='rotate(24 24 24)' fill='none' stroke='%232d3c58' stroke-width='1.5'/%3E%3C/svg%3E");
   --well-shade:rgba(0,0,0,.28);--shadow-lift:0 1px 2px rgba(0,0,0,.5);--shadow-toast:0 8px 24px rgba(0,0,0,.5);
@@ -88,6 +89,11 @@ main{box-sizing:border-box;max-width:420px;width:100%;text-align:center;display:
 @media (forced-colors:active){main{border-color:CanvasText}}
 h1{margin:0;font-family:var(--display);font-size:1.8rem;font-weight:800;letter-spacing:-.01em;line-height:1.15}
 p{margin:0;color:var(--muted)}
+.snd{position:fixed;top:16px;right:16px;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--machine);border:1px solid var(--seam);color:var(--ink);cursor:pointer;padding:0}
+.snd:hover{border-color:var(--edge)}
+.thm[aria-pressed="true"] .t-sun,.thm[aria-pressed="false"] .t-moon{display:none}
+.thm[aria-pressed="false"]{color:var(--ink)}
+button:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 a{background:var(--brand);box-shadow:0 3px 0 var(--brand-lip);color:var(--on-brand);text-decoration:none;font-family:var(--display);font-weight:800;line-height:1.2;border-radius:999px;padding:13px 22px 11px}
 a:hover{background:var(--brand-hi)}
 a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brand-lip)}
@@ -95,11 +101,32 @@ a:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 </style>
 </head>
 <body>
+<button class="snd thm" id="thm" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer au thème sombre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="t-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g><g class="t-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></g></svg></button>
 <main>
   <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-24 32 32)"><rect x="4" y="21" width="56" height="22" rx="11" style="fill:var(--logo-fill)"/><path d="M32 21H15a11 11 0 0 0 0 22h17z" fill="none" style="stroke:var(--logo-line)" stroke-width="3" stroke-dasharray="4 4"/><rect x="4" y="21" width="56" height="22" rx="11" fill="none" style="stroke:var(--logo-line)" stroke-width="3"/><rect x="28.5" y="20" width="7" height="24" style="fill:var(--logo-line)"/></g></svg>
   <h1>Capsule vide</h1>
   <p>Cette page n'existe pas. La partie se joue sur la page d'accueil.</p>
   <a href="/">Retour au jeu</a>
 </main>
+<script>
+(function(){
+  var themeForced=null,b=document.getElementById("thm");
+  function themeSaved(){try{var t=localStorage.getItem("capsule-theme");return t==="dark"||t==="light"?t:null;}catch(e){return null;}}
+  function themeNow(){var t=themeSaved()||themeForced;if(t)return t;try{return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){return "light";}}
+  function syncTheme(){
+    var saved=themeSaved()||themeForced,now=saved||themeNow(),root=document.documentElement;
+    if(saved)root.setAttribute("data-theme",saved);else root.removeAttribute("data-theme");
+    b.setAttribute("aria-pressed",now==="dark");
+    b.title=now==="dark"?"Passer au thème clair":"Passer au thème sombre";
+    var m=document.querySelectorAll('meta[name="theme-color"]'),c=saved?(saved==="dark"?"#1c2841":"#ffffff"):null;
+    for(var i=0;i<m.length;i++){var d=m[i].getAttribute("media")==="(prefers-color-scheme: dark)"?"#1c2841":"#ffffff";m[i].setAttribute("content",c||d);}
+  }
+  b.onclick=function(){var n=themeNow()==="dark"?"light":"dark";themeForced=n;try{localStorage.setItem("capsule-theme",n);}catch(e){}syncTheme();};
+  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme);}catch(e){}
+  window.addEventListener("storage",function(e){if(e.key==="capsule-theme"||e.key===null){themeForced=null;syncTheme();}});
+  window.addEventListener("pageshow",function(){syncTheme();});
+  syncTheme();
+})();
+</script>
 </body>
 </html>

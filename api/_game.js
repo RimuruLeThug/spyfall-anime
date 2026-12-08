@@ -36,6 +36,13 @@ function cleanMask(raw) {
 // Les salons créés avant le mode Undercover n'ont pas de champ mode : ce sont des salons Spyfall.
 function modeOf(room) { return room.mode === "undercover" ? "undercover" : "spyfall"; }
 
+// Nombre de manches enregistrées dans le salon (utilisable sur un objet brut, sans upgrade).
+function playedOf(room) {
+  if (Number.isInteger(room.played)) return room.played;
+  const b = room.base || legacyBase(room);
+  return b.spy + b.agents + (room.log || []).length;
+}
+
 function newRoom(code, name, mask, weights, mode, off) {
   const host = { id: token(6), secret: token(16), name: cleanName(name), seen: Date.now() };
   const m = mode === "undercover" ? "undercover" : "spyfall";
@@ -52,7 +59,7 @@ function newRoom(code, name, mask, weights, mode, off) {
     v: 1, code, seed: token(16), mode: m, mask: roomMask, off: cleanedOff, weights: cards.cleanWeights(weights), createdAt: Date.now(),
     hostId: host.id, players: [host], status: "lobby", round: 0, phase: "talk",
     votes: {}, guess: null, history: {}, words: [],
-    base: { spy: 0, agents: 0 }, log: [], stats: {},
+    base: { spy: 0, agents: 0 }, log: [], stats: {}, played: 0,
   };
   return { room, player: host };
 }
@@ -94,8 +101,9 @@ function join(room, name, now) {
     }
     if (room.players.length >= MAX_PLAYERS) throw new GameError(409, "Le salon est plein (5 joueurs maximum).");
   } else {
-    if (!same) throw new GameError(409, "La partie a déjà commencé. Si tu y étais, reprends exactement le même pseudo.");
+    if (!same) throw new GameError(409, "La partie est en cours. Si tu y jouais, reprends exactement le même pseudo ; sinon, attends que l'host ramène tout le monde au salon.");
     if (same.gone === "kicked") throw new GameError(403, KICKED_MSG, "kicked");
+    // Le client reconnaît ce cas aux mots « déjà en jeu » : ne pas les changer sans adapter index.html.
     if (!same.gone && !isOffline(same, now, OFFLINE_MS)) throw new GameError(409, "Ce pseudo est déjà en jeu dans ce salon. Si c'est toi dans un autre onglet, ferme-le et réessaie dans quelques secondes.", "name-busy");
     same.secret = token(16);
     return comeBack(room, same, now);
@@ -176,7 +184,7 @@ function start(room, player) {
   if (room.players.length < MIN_PLAYERS) throw new GameError(409, "Il faut au moins 3 joueurs pour lancer.");
   if (modeOf(room) === "undercover" && !under.pool(room.off).length) throw new GameError(409, "Coche au moins un univers.");
   room.status = "playing";
-  room.round = 1;
+  room.round = playedOf(room) + 1;
   room.draw = (room.draw || 0) + 1;
   resetRound(room);
   freezeDeal(room);
@@ -325,6 +333,7 @@ function upgrade(room) {
     Object.values(room.history || {}).forEach((w) => { if (w in base) base[w] += 1; });
     room.base = base;
   }
+  if (!Number.isInteger(room.played)) room.played = playedOf(room);
   return room;
 }
 
@@ -366,7 +375,15 @@ function record(room) {
   const entry = { n: room.round, mode: modeOf(room), winner: w, spyName: nameOf(d.spy) };
   if (modeOf(room) === "undercover") entry.pair = { agents: { name: d.agents.name, univers: d.agents.univers }, spy: { name: d.other.name, univers: d.other.univers } };
   else entry.card = { name: d.target.name, anime: d.target.anime };
+  const t = tally(room);
+  if (w === "void") entry.why = room.void.reason;
+  else if (!t.accused) entry.why = "tie";
+  else if (t.accused !== d.spy) { entry.why = "wrong"; entry.accusedName = nameOf(t.accused); }
+  else if (modeOf(room) === "undercover") entry.why = "caught";
+  else entry.why = room.guess ? "guessed" : "missed";
+  const played = playedOf(room);
   room.log.push(entry);
+  room.played = played + 1;
   while (room.log.length > 100) {
     const old = room.log.shift();
     if (old.winner === "spy" || old.winner === "agents") room.base[old.winner] += 1;
