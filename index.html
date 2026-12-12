@@ -913,11 +913,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         <p class="first" id="w-who">—</p>
 
         <form class="col" id="w-form" style="gap:12px" hidden>
-          <p class="hint">Donne un seul mot qui fait penser à ton personnage, sans le nommer. Pas trop précis : l'espion écoute, et c'est peut-être toi.</p>
+          <p class="hint">Donne un mot qui fait penser à ton personnage, sans le nommer. Pas trop précis : l'espion écoute, et c'est peut-être toi.</p>
           <div class="field">
             <label for="w-word">Ton mot</label>
-            <input id="w-word" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Un seul mot" aria-describedby="w-hint">
-            <div class="field-foot"><p class="hint" id="w-hint">Un seul mot, 30 caractères max, avec au moins une lettre. Chiffres, tiret et apostrophe acceptés.</p><span class="counter" id="w-word-n"><span data-n>0/30</span><span data-max aria-live="polite"></span></span></div>
+            <input id="w-word" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ton mot" aria-describedby="w-hint">
+            <div class="field-foot"><p class="hint" id="w-hint">30 caractères max, avec au moins une lettre. Espaces, chiffres, tiret et apostrophe acceptés.</p><span class="counter" id="w-word-n"><span data-n>0/30</span><span data-max aria-live="polite"></span></span></div>
           </div>
           <p class="err" id="w-err" role="alert"></p>
           <button class="btn" type="submit" id="w-go">Donner mon mot</button>
@@ -1340,7 +1340,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   HOME.undercover={
     lead:'Chaque manche, tout le monde tire une capsule avec un <strong>personnage</strong> d\'animé ou de jeu vidéo. Presque tout le monde a le même, sauf un joueur, l\'<strong>espion</strong>, qui en a un autre <strong>très proche</strong> et qui ne le sait pas. À vous de le démasquer, sans trop en dire.',
     plastics:'<div class="plastic">'+CAP+'</div><div class="plastic">'+CAP+'</div><p class="plastics-cap">Deux capsules identiques : tu ne sais pas laquelle tu as.</p>',
-    how:'<div class="step"><span class="phase">Mots</span><p>À tour de rôle, chacun écrit <strong>un seul mot</strong> qui fait penser à son personnage, sans le nommer. Deux tours. Pas trop précis : l\'espion écoute, et c\'est peut-être toi.</p></div>'
+    how:'<div class="step"><span class="phase">Mots</span><p>À tour de rôle, chacun écrit <strong>un mot</strong> (ou une courte expression) qui fait penser à son personnage, sans le nommer. Deux tours. Pas trop précis : l\'espion écoute, et c\'est peut-être toi.</p></div>'
       +'<div class="step"><span class="phase">Vote</span><p>Le vote s\'ouvre tout seul après les mots. Vote contre celui qui, pour toi, a un autre personnage. Les votes s\'affichent quand tout le monde a voté.</p></div>'
       +'<div class="step"><span class="phase">Résultat</span><p>Celui qui a le plus de voix est accusé. Égalité en tête ou innocent accusé : l\'espion gagne. Démasqué, <strong>les agents gagnent</strong>. Les deux personnages sont révélés.</p></div>',
     other:'<h2>Et le mode Spyfall</h2><p>Tout le monde a la même capsule : un lieu, un objet, un groupe ou un personnage. Sauf l\'espion, qui n\'a rien et doit deviner laquelle. On se pose des questions à oui ou non, puis on vote.</p><p class="hint"><a class="rules-link" href="/regles">Les règles du Spyfall</a></p>',

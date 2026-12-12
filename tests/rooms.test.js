@@ -580,7 +580,10 @@ async function wordRules() {
   assert.strictEqual(wp("", [], "X"), "Écris ton mot.");
   assert.strictEqual(wp("x".repeat(31), [], "X"), "30 caractères maximum.");
   assert.strictEqual(wp("x".repeat(30), [], "Zed"), null);
-  assert.ok(wp("deux mots", [], "X").startsWith("Un seul mot"));
+  assert.strictEqual(wp("deux mots", [], "X"), null);
+  assert.strictEqual(wp("  arc  en ciel ", [], "X"), null);
+  assert.ok(wp("le Naruto", [], "Naruto Uzumaki").startsWith("Tu ne peux pas donner le nom"));
+  assert.ok(wp("ninja cool", ["ninjacool"], "X").startsWith("Ce mot a déjà été donné"));
   assert.ok(wp("a$b", [], "X").startsWith("Un mot contient au moins une lettre"));
   assert.ok(wp("a_b", [], "X").startsWith("Un mot contient au moins une lettre"));
   assert.strictEqual(wp("Super-Saiyan", [], "Naruto Uzumaki"), null);
@@ -613,7 +616,7 @@ async function wordRules() {
   const cur = ps.find((p) => p.id === r.turn || p.id === d.first);
   const mine = cur.id === d.spy ? d.other.name : d.agents.name, theirs = cur.id === d.spy ? d.agents.name : d.other.name;
   const e = async (w) => { const x = await act(code, cur, "say", { word: w }); return x; };
-  assert.strictEqual((await e("deux mots")).status, 400);
+  assert.strictEqual((await e("a$b c")).status, 400);
   assert.strictEqual((await e("x".repeat(31))).json.error, "30 caractères maximum.");
   const tok = mine.split(/[\s.]+/).filter((t) => t.length >= 3 && cards.wordProblem(t, [], null) === null).sort((x, y) => y.length - x.length)[0];
   const own = await e(tok); assert.strictEqual(own.status, 400); assert.ok(own.json.error.startsWith("Tu ne peux pas donner le nom"));
