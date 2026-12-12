@@ -14,7 +14,8 @@ function cleanCode(raw) {
 async function load(code) {
   const raw = await cmd("GET", key(code));
   if (!raw) throw new game.GameError(404, "Ce salon n'existe pas ou a expiré. Vérifie le code.");
-  return { raw, room: JSON.parse(raw) };
+  const room = game.upgrade(JSON.parse(raw)); // remet un ancien salon à la forme actuelle ; raw sert au contrôle d'écriture
+  return { raw, room };
 }
 
 // Lecture, modification, puis écriture seulement si personne n'a écrit entre-temps.
@@ -92,7 +93,6 @@ async function handle(req) {
   if (action === "join") {
     const now = Date.now();
     const { room, result: player } = await update(code, (room) => {
-      game.upgrade(room);
       if (body.id && body.secret) {
         const back = room.players.find((p) => p.id === body.id && p.secret === body.secret);
         if (back) return game.comeBack(room, back, now);
@@ -103,7 +103,6 @@ async function handle(req) {
   }
 
   const { room } = await update(code, (room) => {
-    game.upgrade(room);
     const me = game.findPlayer(room, body.id, body.secret);
     me.seen = Date.now();
     switch (action) {
@@ -119,8 +118,9 @@ async function handle(req) {
       case "answer": return game.answer(room, me, body.yes === true);
       case "skip": return game.skip(room, me);
       case "toVote": throw new game.GameError(409, "Le vote s'ouvre tout seul quand chacun a joué ses 2 tours.");
-      case "vote": return game.vote(room, me, String(body.target || ""));
-      case "guess": return game.guess(room, me, body.found);
+      case "vote": return game.vote(room, me, Array.isArray(body.targets) ? body.targets.map(String) : [String(body.target || "")]);
+      case "guessText": return game.guessText(room, me, body.text);
+      case "guess": return game.guess(room, me, String(body.target || ""), body.found === true);
       case "next": return game.next(room, me);
       case "lobby": return game.backToLobby(room, me);
       default: throw new game.GameError(400, "Action inconnue.");

@@ -68,18 +68,26 @@ async function playTalk(code, ps, mode) {
   assert.strictEqual(r.phase, "vote");
 }
 
-// roles : [espion, innocent1, ...] -> joueurs. t[role] = rôle ciblé.
+// roles : [espion, innocent1, ...] -> joueurs (1 seul espion, jusqu'à 5 joueurs). t[i] = rôle ciblé par le rôle i.
 async function rolesOf(code, ps) {
   const r = await raw(code);
-  const spy = game.roundDeal(r).spy;
+  const spy = game.roundDeal(r).spies[0];
   const si = ps.findIndex((p) => p.id === spy);
   return [ps[si]].concat(ps.filter((_, i) => i !== si));
 }
+// Un vote = k joueurs ; avec 1 espion, un seul cible par bulletin.
 async function castVotes(code, ord, t, upTo) {
   let last;
-  for (let i = 0; i < (upTo === undefined ? ord.length : upTo); i++) last = await okAct(code, ord[i], "vote", { target: ord[t[i]].id });
+  for (let i = 0; i < (upTo === undefined ? ord.length : upTo); i++) last = await okAct(code, ord[i], "vote", { targets: [ord[t[i]].id] });
   return last;
 }
+// Points attendus d'un tour à 1 espion : t[i] = rôle ciblé par le rôle i, ord[0] = espion.
+function expectedPoints(ord, t, found, guessOk) {
+  const out = {};
+  ord.forEach((p, i) => { out[p.id] = i === 0 ? (found ? 0 : 1) + (guessOk ? 1 : 0) : (t[i] === 0 ? 1 : 0); });
+  return out;
+}
+const sumVals = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 
 const PAT = {
   3: { top: [1, 0, 0], ties: { "1/1/1": [1, 2, 0] }, innocent: [1, 2, 1], counts: { spy: 2 } },
@@ -105,21 +113,23 @@ async function scenarioMode(mode, n) {
     for (const bad of ["none", "", "zzzz", "NONE"]) assert.strictEqual((await act(code, ps[0], "vote", { target: bad })).status, 400, "bad vote " + bad);
     assert.strictEqual((await act(code, ps[0], "vote", { target: ps[0].id })).status, 400);
     assert.strictEqual((await act(code, ps[0], "vote", {})).status, 400);
-    await okAct(code, ps[0], "vote", { target: ps[1].id });
-    let v = await view(code, ps[0]); assert.strictEqual(v.me.vote, ps[1].id);
-    await okAct(code, ps[0], "vote", { target: ps[2].id }); // changement autorisé
-    v = await view(code, ps[0]); assert.strictEqual(v.me.vote, ps[2].id);
-    for (let i = 1; i < n - 1; i++) await okAct(code, ps[i], "vote", { target: ps[(i + 1) % n].id });
+    assert.strictEqual((await act(code, ps[0], "vote", { targets: [] })).status, 400);
+    assert.strictEqual((await act(code, ps[0], "vote", { targets: [ps[1].id, ps[2].id] })).status, 400, "1 seul vote avec 1 espion");
+    await okAct(code, ps[0], "vote", { target: ps[1].id }); // l'alias target reste accepté quand il faut 1 vote
+    let v = await view(code, ps[0]); assert.deepStrictEqual(v.me.votes, [ps[1].id]); assert.strictEqual(v.votesNeeded, 1);
+    await okAct(code, ps[0], "vote", { targets: [ps[2].id] }); // changement autorisé
+    v = await view(code, ps[0]); assert.deepStrictEqual(v.me.votes, [ps[2].id]);
+    for (let i = 1; i < n - 1; i++) await okAct(code, ps[i], "vote", { targets: [ps[(i + 1) % n].id] });
     for (const viewer of ps) {
       const s = await view(code, viewer);
       assert.ok(!s.result, "no result yet"); assert.strictEqual(s.phase, "vote");
       assert.strictEqual(s.voted.length, n - 1);
       assert.ok(!("votes" in s) && !("counts" in s));
-      assert.ok(!JSON.stringify(s).includes('"spyId"'));
+      assert.ok(!JSON.stringify(s).includes('"spyId"') && !JSON.stringify(s).includes('"spies"'));
     }
     // un joueur change encore avant le dernier vote
-    await okAct(code, ps[1], "vote", { target: ps[0].id });
-    await okAct(code, ps[n - 1], "vote", { target: ps[0].id });
+    await okAct(code, ps[1], "vote", { targets: [ps[0].id] });
+    await okAct(code, ps[n - 1], "vote", { targets: [ps[0].id] });
     const s = await view(code, ps[0]); assert.strictEqual(s.phase, "result"); assert.ok(s.result);
   }
   // espion en tête unique (+ variantes)
@@ -128,59 +138,79 @@ async function scenarioMode(mode, n) {
     const { code, ps } = await setup(mode, n);
     await playTalk(code, ps, mode);
     const ord = await rolesOf(code, ps);
-    const st = await castVotes(code, ord, t);
+    const sid = ord[0].id;
+    let st = await castVotes(code, ord, t);
     assert.strictEqual(st.phase, "result");
-    assert.strictEqual(st.result.accusedId, ord[0].id);
-    assert.strictEqual(st.result.spyId, ord[0].id);
-    assert.strictEqual(st.result.counts[ord[0].id], t.filter((x) => x === 0).length);
-    assert.ok(st.result.counts[ord[0].id] > 0);
+    assert.deepStrictEqual(st.result.spies, [sid]);
+    assert.deepStrictEqual(st.result.found, [sid]);
+    assert.deepStrictEqual(st.result.accused, [sid]);
+    assert.deepStrictEqual(st.result.tied, []);
+    assert.strictEqual(st.result.counts[sid], t.filter((x) => x === 0).length);
+    assert.ok(st.result.counts[sid] > 0);
+    assert.strictEqual(st.result.votes[ord[1].id].length, 1);
     if (mode === "spyfall") {
-      assert.strictEqual(st.result.winner, null);
+      assert.strictEqual(st.result.status, "pending"); assert.strictEqual(st.result.points, null);
       assert.strictEqual((await act(code, ps[0], "next")).status, 409);
-      assert.strictEqual((await act(code, ord[0], "guess", { found: true })).status, 403);
+      assert.strictEqual((await act(code, ord[0], "guess", { target: sid, found: true })).status, 403, "l'espion ne juge pas");
       const judge = ord[1];
-      const g = await okAct(code, judge, "guess", { found: guessFound });
-      assert.strictEqual(g.result.winner, guessFound ? "spy" : "agents");
-      assert.strictEqual((await act(code, judge, "guess", { found: true })).status, 409);
-      const sc = g.score; assert.strictEqual(sc[guessFound ? "spy" : "agents"], 1);
+      assert.strictEqual(st.result.judgeId, judge.id);
+      assert.strictEqual((await act(code, judge, "guess", { target: sid, found: true })).status, 409, "bonne réponse impossible avant le texte");
+      assert.strictEqual((await act(code, ord[1], "guessText", { text: "x" })).status, 403, "un agent n'écrit pas de réponse");
+      assert.strictEqual((await act(code, ord[0], "guessText", { text: "   " })).status, 400);
+      await okAct(code, ord[0], "guessText", { text: "Mon  idée" });
+      assert.strictEqual((await act(code, ord[0], "guessText", { text: "autre" })).status, 409);
+      const g = await okAct(code, judge, "guess", { target: sid, found: guessFound });
+      assert.strictEqual(g.result.status, "final");
+      assert.deepStrictEqual(g.result.points, expectedPoints(ord, t, true, guessFound));
+      assert.strictEqual((await act(code, judge, "guess", { target: sid, found: true })).status, 409);
+      assert.deepStrictEqual(g.totals, { found: 1, hidden: 0 });
+      assert.strictEqual(sumVals(g.board.reduce((o, b) => Object.assign(o, { [b.name]: b.points }), {})), sumVals(expectedPoints(ord, t, true, guessFound)));
     } else {
-      assert.strictEqual(st.result.winner, "agents");
-      assert.strictEqual((await act(code, ord[1], "guess", { found: true })).status, 409);
-      assert.strictEqual(st.score.agents, 1); assert.strictEqual(st.score.spy, 0);
+      assert.strictEqual(st.result.status, "final");
+      assert.deepStrictEqual(st.result.points, expectedPoints(ord, t, true, false));
+      assert.strictEqual((await act(code, ord[1], "guess", { target: sid, found: true })).status, 409);
+      assert.strictEqual((await act(code, ord[0], "guessText", { text: "x" })).status, 409);
+      assert.deepStrictEqual(st.totals, { found: 1, hidden: 0 });
     }
     const nx = await checkNext(code, ps, mode);
-    assert.strictEqual(nx.score.spy + nx.score.agents, 1);
+    assert.deepStrictEqual(nx.totals, { found: 1, hidden: 0 });
     if (guessFound === null || guessFound === true) {
       const l = await okAct(code, ps[0], "lobby");
-      assert.strictEqual(l.status, "lobby"); assert.strictEqual(l.round, 0); assert.strictEqual(l.score.spy + l.score.agents, 1, "le score survit au retour au salon");
+      assert.strictEqual(l.status, "lobby"); assert.strictEqual(l.round, 0); assert.deepStrictEqual(l.totals, { found: 1, hidden: 0 }, "le total survit au retour au salon");
       assert.strictEqual(l.history.length, 1); assert.ok(l.board.length > 0);
       // la partie peut repartir
       const s2 = await okAct(code, ps[0], "start"); assert.strictEqual(s2.status, "playing"); assert.strictEqual(s2.phase, "talk");
     }
   }
-  // égalités
+  // égalités : personne n'est démasqué, l'espion reste caché (+1) ; les votes sur l'espion rapportent quand même
   for (const [name, t] of Object.entries(P.ties)) {
     const { code, ps } = await setup(mode, n);
     await playTalk(code, ps, mode);
     const ord = await rolesOf(code, ps);
     const st = await castVotes(code, ord, t);
-    assert.strictEqual(st.result.accusedId, null, "tie " + name);
-    assert.strictEqual(st.result.winner, "spy", "tie " + name);
-    if (mode === "spyfall") assert.strictEqual((await act(code, ord[1], "guess", { found: true })).status, 409);
-    else assert.strictEqual((await act(code, ord[1], "guess", { found: true })).status, 409);
+    assert.deepStrictEqual(st.result.found, [], "tie " + name);
+    assert.deepStrictEqual(st.result.accused, [], "tie " + name);
+    assert.ok(st.result.tied.length >= 2, "tie " + name);
+    assert.strictEqual(st.result.status, "final", "pas de réponse à juger : " + name);
+    assert.deepStrictEqual(st.result.guesses, []);
+    assert.deepStrictEqual(st.result.points, expectedPoints(ord, t, false, false), "tie " + name);
+    assert.strictEqual((await act(code, ord[1], "guess", { target: ord[0].id, found: true })).status, 409);
+    assert.strictEqual((await act(code, ord[0], "guessText", { text: "x" })).status, mode === "spyfall" ? 403 : 409);
     const nx = await checkNext(code, ps, mode);
-    assert.strictEqual(nx.score.spy, 1);
+    assert.deepStrictEqual(nx.totals, { found: 0, hidden: 1 });
   }
-  // innocent unique en tête
+  // innocent unique en tête : l'espion s'en sort
   {
     const { code, ps } = await setup(mode, n);
     await playTalk(code, ps, mode);
     const ord = await rolesOf(code, ps);
     const st = await castVotes(code, ord, P.innocent);
-    assert.strictEqual(st.result.accusedId, ord[1].id);
-    assert.notStrictEqual(st.result.accusedId, st.result.spyId);
-    assert.strictEqual(st.result.winner, "spy");
-    if (mode === "spyfall") assert.strictEqual((await act(code, ord[2], "guess", { found: false })).status, 409);
+    assert.deepStrictEqual(st.result.accused, [ord[1].id]);
+    assert.deepStrictEqual(st.result.found, []);
+    assert.strictEqual(st.result.status, "final");
+    assert.deepStrictEqual(st.result.points, expectedPoints(ord, P.innocent, false, false));
+    assert.strictEqual(st.result.points[ord[0].id], 1);
+    assert.strictEqual((await act(code, ord[2], "guess", { target: ord[0].id, found: false })).status, 409);
     await checkNext(code, ps, mode);
   }
 }
@@ -261,7 +291,7 @@ async function ucCards() {
       assert.ok(!v.result);
     });
     const keyOf = (c) => c.name + "|" + c.anime;
-    const spyView = views[ps.findIndex((p) => p.id === d.spy)];
+    const spyView = views[ps.findIndex((p) => p.id === d.spies[0])];
     const others = views.filter((v) => v !== spyView);
     others.forEach((v) => assert.strictEqual(keyOf(v.me.card), keyOf(others[0].me.card)));
     assert.notStrictEqual(keyOf(spyView.me.card), keyOf(others[0].me.card));
@@ -272,12 +302,12 @@ async function ucCards() {
     const spyName = spyView.me.card.name, agName = others[0].me.card.name;
     others.forEach((v) => {
       const j = JSON.stringify(v);
-      assert.ok(!j.includes('"spyId"') && !j.includes('"spy":true') && !j.includes('"result"'));
+      assert.ok(!j.includes('"spyId"') && !j.includes('"spy":true') && !j.includes('"result"') && !j.includes('"spies"'));
       if (!agName.includes(spyName) && !(others[0].me.card.anime).includes(spyName)) assert.ok(!j.includes(JSON.stringify(spyName)), "leak spy char " + spyName + " in non-spy view");
     });
     {
       const j = JSON.stringify(spyView);
-      assert.ok(!j.includes('"spyId"'));
+      assert.ok(!j.includes('"spyId"') && !j.includes('"spies"'));
       if (!spyName.includes(agName) && !spyView.me.card.anime.includes(agName)) assert.ok(!j.includes(JSON.stringify(agName)), "leak agents char in spy view: "+agName+" :: "+j.slice(Math.max(0,j.indexOf(agName)-120),j.indexOf(agName)+80));
     }
     // sans viewer
@@ -290,9 +320,10 @@ async function ucCards() {
     const res = fin.result;
     assert.deepStrictEqual(res.pair.agents, { name: d.agents.name, univers: d.agents.univers });
     assert.deepStrictEqual(res.pair.spy, { name: d.other.name, univers: d.other.univers });
-    assert.ok(res.counts && res.votes && res.spyId === d.spy);
+    assert.ok(res.counts && res.votes); assert.deepStrictEqual(res.spies, d.spies); assert.deepStrictEqual(res.found, d.spies);
     assert.ok(!("answer" in res));
     assert.strictEqual(Object.keys(res.votes).length, n);
+    Object.values(res.votes).forEach((b) => assert.ok(Array.isArray(b) && b.length === 1));
   }
 }
 
@@ -419,16 +450,19 @@ async function legacy() {
   const v = await view("LEGA", ps[0]);
   assert.strictEqual(v.mode, "spyfall"); assert.deepStrictEqual(v.off, []); assert.strictEqual(v.phase, "vote");
   assert.strictEqual(v.me.card.spy, false);
+  assert.deepStrictEqual(v.me.votes, [], "le vote 'none' n'existe plus"); assert.ok(!v.voted.includes(ps[0].id)); assert.strictEqual(v.spyCount, 1);
   await okAct("LEGA", inn[0], "vote", { target: spy });
   await okAct("LEGA", inn[1], "vote", { target: spy });
-  const fin = await okAct("LEGA", spyP, "vote", { target: inn[0].id });
-  assert.strictEqual(fin.phase, "result"); assert.strictEqual(fin.result.accusedId, spy);
-  assert.strictEqual(fin.result.counts[spy], 2); assert.ok(!("none" in fin.result.counts));
-  assert.strictEqual(fin.result.winner, null);
+  await okAct("LEGA", spyP, "vote", { target: inn[0].id });
+  const fin = await okAct("LEGA", ps[0], "vote", { target: spy }); // le vote 'none' ne comptait plus : p0 vote pour de bon
+  assert.strictEqual(fin.phase, "result"); assert.deepStrictEqual(fin.result.found, [spy]); assert.deepStrictEqual(fin.result.accused, [spy]);
+  assert.strictEqual(fin.result.counts[spy], 3); assert.ok(!("none" in fin.result.counts));
+  assert.strictEqual(fin.result.status, "pending");
   assert.strictEqual((await act("LEGA", ps[0], "next")).status, 409);
   const jd = async (ps0) => { const j = game.judgeOf(await raw("LEGA")); return ps0.find((p) => p.id === j.id); };
-  const g = await okAct("LEGA", await jd(ps), "guess", { found: false });
-  assert.strictEqual(g.result.winner, "agents");
+  await okAct("LEGA", spyP, "guessText", { text: "ma réponse" });
+  const g = await okAct("LEGA", await jd(ps), "guess", { target: spy, found: false });
+  assert.strictEqual(g.result.status, "final"); assert.strictEqual(g.result.points[spy], 0);
   const nx = await okAct("LEGA", ps[0], "next");
   assert.strictEqual(nx.round, 2); assert.strictEqual(nx.phase, "talk");
   // manche legacy complète (ask/answer 2 chacun)
@@ -436,35 +470,45 @@ async function legacy() {
   const ord = await rolesOf("LEGA", ps);
   assert.strictEqual((await act("LEGA", ps[0], "vote", { target: "none" })).status, 400);
   const st = await castVotes("LEGA", ord, PAT[4].top);
-  assert.strictEqual(st.result.accusedId, ord[0].id);
-  const g2 = await okAct("LEGA", await jd(ps), "guess", { found: true });
-  assert.strictEqual(g2.result.winner, "spy");
+  assert.deepStrictEqual(st.result.found, [ord[0].id]);
+  await okAct("LEGA", ord[0], "guessText", { text: "idée" });
+  const g2 = await okAct("LEGA", await jd(ps), "guess", { target: ord[0].id, found: true });
+  assert.strictEqual(g2.result.status, "final"); assert.strictEqual(g2.result.points[ord[0].id], 1);
   const nx2 = await okAct("LEGA", ps[0], "next");
   assert.strictEqual(nx2.round, 3);
-  assert.strictEqual(nx2.score.agents, 1); assert.strictEqual(nx2.score.spy, 1);
+  assert.deepStrictEqual(nx2.totals, { found: 2, hidden: 0 });
+  assert.strictEqual(nx2.board.reduce((t, b) => t + b.points, 0), 3 + 3, "points des deux manches");
   // aucun champ mode / off / words persistés requis : say refusé
   assert.strictEqual((await act("LEGA", ps[0], "say", { word: "x" })).status, 409);
 }
 
 // ---------- Unitaires ----------
 async function unit() {
-  const mk = (n, votes) => ({ players: "abcdefg".slice(0, n).split("").map((id) => ({ id })), votes });
-  const T = (n, votes, accused, counts) => {
-    const t = game.tally(mk(n, votes));
-    assert.strictEqual(t.accused, accused, JSON.stringify(votes));
+  // tally sur une salle minimale : n joueurs a,b,c..., espions donnés, k = nombre d'espions
+  const mk = (n, votes, spies) => ({ players: "abcdefghijklmnopqrstuvwxyz".slice(0, n).split("").map((id) => ({ id })), round: 1, deal: { draw: 1, spies, k: spies.length, first: "a" }, votes });
+  const T = (n, votes, spies, accused, counts) => {
+    const t = game.tally(mk(n, votes, spies));
+    assert.deepStrictEqual(t.accused.slice().sort(), accused, JSON.stringify(votes));
     if (counts) assert.deepStrictEqual(t.counts, counts);
+    return t;
   };
-  T(4, { a: "b", b: "a", c: "a", d: "b" }, null, { b: 2, a: 2 });
-  T(4, { a: "b", b: "c", c: "b", d: "a" }, "b", { b: 2, c: 1, a: 1 });
-  T(4, { a: "b", b: "c", c: "d", d: "a" }, null);
-  T(5, { a: "b", b: "c", c: "b", d: "b", e: "c" }, "b", { b: 3, c: 2 });
-  T(5, { a: "b", b: "a", c: "a", d: "b", e: "c" }, null);
-  T(5, { a: "c", b: "d", c: "d", d: "e", e: "e" }, null);
-  T(7, { a: "x", b: "x" }, null);
-  T(7, { a: "d", b: "d", c: "e", d: "e", e: "f", f: "f", g: "f" }, "f");
-  T(7, { a: "d", b: "d", c: "e", d: "e", e: "f", f: "f", g: "f" }, "f", { d: 2, e: 2, f: 3 });
-  T(4, { a: "none", b: "none", c: "a", d: "zzz" }, "a", { a: 1 });
-  T(3, {}, null, {});
+  T(4, { a: ["b"], b: ["a"], c: ["a"], d: ["b"] }, ["a"], [], { b: 2, a: 2 });
+  T(4, { a: ["b"], b: ["c"], c: ["b"], d: ["a"] }, ["b"], ["b"], { b: 2, c: 1, a: 1 });
+  T(4, { a: ["b"], b: ["c"], c: ["d"], d: ["a"] }, ["a"], []);
+  T(5, { a: ["b"], b: ["c"], c: ["b"], d: ["b"], e: ["c"] }, ["b"], ["b"], { b: 3, c: 2 });
+  T(7, { a: ["x"], b: ["x"] }, ["a"], [], {}); // x n'existe pas : ses votes ne comptent pas
+  T(7, { a: ["d"], b: ["d"], c: ["e"], d: ["e"], e: ["f"], f: ["f"], g: ["f"] }, ["a"], ["f"], { d: 2, e: 2, f: 3 });
+  T(4, { a: "none", b: "none", c: "a", d: ["zzz"] }, ["b"], ["a"], { a: 1 }); // « none » et l'ancienne forme (un id) ne plantent pas
+  T(3, {}, ["a"], [], {});
+  const tt = T(6, { a: ["c", "d"], b: ["c", "e"], d: ["c", "a"], e: ["a", "b"] }, ["c", "e"], ["a", "c"], { c: 3, d: 1, e: 1, a: 2, b: 1 });
+  assert.deepStrictEqual(tt.found, ["c"]); assert.deepStrictEqual(tt.hidden, ["e"]);
+
+  // spyCount et needVotes
+  [[3, 1], [4, 1], [5, 1], [6, 2], [10, 2], [11, 3], [15, 3]].forEach(([n, k]) => assert.strictEqual(game.spyCount(n), k, n + " joueurs"));
+  const nv = (k, activeN, gone) => { const rm = mk(activeN + (gone || 0), {}, "stu".slice(0, k).split("")); for (let i = 0; i < (gone || 0); i++) rm.players[rm.players.length - 1 - i].gone = "left"; return game.needVotes(rm); };
+  assert.strictEqual(nv(2, 6), 2); assert.strictEqual(nv(3, 15), 3);
+  assert.strictEqual(nv(3, 3), 2, "min(k, actifs - 1)"); assert.strictEqual(nv(2, 2), 1); assert.strictEqual(nv(1, 2), 1);
+  assert.strictEqual(nv(2, 3, 1), 2); assert.strictEqual(nv(3, 3, 2), 2);
 
   // deal() identique à HEAD
   const dir = path.join(require("os").tmpdir(), "spyfall-old-" + process.pid);
@@ -493,7 +537,7 @@ async function unit() {
 
 
 // ---- départs, retours, expulsions, juge ----
-async function spyOf(code) { return game.roundDeal(await raw(code)).spy; }
+async function spyOf(code) { return game.roundDeal(await raw(code)).spies[0]; }
 async function lifecycle() {
   const { code, ps } = await setup("spyfall", 4);
   const spy = await spyOf(code);
@@ -525,7 +569,7 @@ async function hostAndJudge() {
   const s = await view(code, ps[1]);
   assert.notStrictEqual(s.hostId, host.id);
   assert.strictEqual(s.players.find((p) => p.id === host.id).gone, "left");
-  if (spy === host.id) { assert.strictEqual(s.phase, "result"); assert.strictEqual(s.result.void.reason, "spy-left"); assert.strictEqual(s.result.winner, "void"); }
+  if (spy === host.id) { assert.strictEqual(s.phase, "result"); assert.strictEqual(s.result.void.reason, "spy-left"); assert.strictEqual(s.result.status, "void"); assert.strictEqual(s.result.void.who, host.id); }
   assert.strictEqual((await act(code, ps[2], "takeHost")).status, 409);
 }
 async function kickVote() {
@@ -553,8 +597,8 @@ async function kickSpy() {
     found = true;
     const sp = ps.find((p) => p.id === spy);
     const s = await okAct(code, ps[0], "kick", { target: sp.id });
-    assert.strictEqual(s.phase, "result"); assert.strictEqual(s.result.void.reason, "spy-kicked"); assert.strictEqual(s.result.winner, "void");
-    assert.strictEqual(s.score.spy + s.score.agents, 0);
+    assert.strictEqual(s.phase, "result"); assert.strictEqual(s.result.void.reason, "spy-kicked"); assert.strictEqual(s.result.status, "void"); assert.strictEqual(s.result.void.who, sp.id);
+    assert.deepStrictEqual(s.totals, { found: 0, hidden: 0 }); assert.strictEqual(s.result.points, null);
     assert.strictEqual((await post({ action: "join", code, name: "P" + ps.indexOf(sp) })).status, 403);
     const lob = await okAct(code, ps[0], "lobby");
     assert.strictEqual(lob.players.length, 3);
@@ -569,9 +613,13 @@ async function judgeOnly() {
   await castVotes(code, ord, PAT[4].top);
   const j = game.judgeOf(await raw(code));
   const non = ps.find((p) => p.id !== j.id && p.id !== ord[0].id);
-  const r = await act(code, non, "guess", { found: true });
+  const r = await act(code, non, "guess", { target: ord[0].id, found: true });
   assert.strictEqual(r.status, 403); assert.ok(r.json.error.includes(j.name));
-  assert.strictEqual((await okAct(code, ps.find((p) => p.id === j.id), "guess", { found: true })).result.winner, "spy");
+  const jp = ps.find((p) => p.id === j.id);
+  assert.strictEqual((await act(code, jp, "guess", { found: true })).status, 409, "pas de bonne réponse avant que l'espion écrive");
+  await okAct(code, ord[0], "guessText", { text: "ça" });
+  const fin = await okAct(code, jp, "guess", { found: true });
+  assert.strictEqual(fin.result.status, "final"); assert.strictEqual(fin.result.points[ord[0].id], 1);
 }
 
 // ---------- Mots, tirages avec état, réglages du salon, présence, historique ----------
@@ -614,14 +662,16 @@ async function wordRules() {
   const { code, ps } = await setup("undercover", 3, []);
   const r = await raw(code); const d = game.roundDeal(r);
   const cur = ps.find((p) => p.id === r.turn || p.id === d.first);
-  const mine = cur.id === d.spy ? d.other.name : d.agents.name, theirs = cur.id === d.spy ? d.agents.name : d.other.name;
+  const mine = cur.id === d.spies[0] ? d.other.name : d.agents.name, theirs = cur.id === d.spies[0] ? d.agents.name : d.other.name;
   const e = async (w) => { const x = await act(code, cur, "say", { word: w }); return x; };
   assert.strictEqual((await e("a$b c")).status, 400);
   assert.strictEqual((await e("x".repeat(31))).json.error, "30 caractères maximum.");
   const tok = mine.split(/[\s.]+/).filter((t) => t.length >= 3 && cards.wordProblem(t, [], null) === null).sort((x, y) => y.length - x.length)[0];
-  const own = await e(tok); assert.strictEqual(own.status, 400); assert.ok(own.json.error.startsWith("Tu ne peux pas donner le nom"));
-  assert.ok(!own.json.error.includes(theirs));
-  const ownS = await e(tok + "s"); assert.strictEqual(ownS.status, 400); assert.ok(ownS.json.error.startsWith("Tu ne peux pas donner le nom"));
+  if (tok) { // quelques noms (« C.C. », « Vi ») n'ont aucun morceau de 3 lettres : rien à tester dans ce cas
+    const own = await e(tok); assert.strictEqual(own.status, 400); assert.ok(own.json.error.startsWith("Tu ne peux pas donner le nom"));
+    assert.ok(!own.json.error.includes(theirs));
+    const ownS = await e(tok + "s"); assert.strictEqual(ownS.status, 400); assert.ok(ownS.json.error.startsWith("Tu ne peux pas donner le nom"));
+  }
   const num = await e("123"); assert.strictEqual(num.status, 400); assert.ok(num.json.error.startsWith("Un mot contient au moins une lettre"));
   // le nom de l'AUTRE carte n'est pas filtré (ce serait révéler quelque chose)
   const other = await e("Épée"); assert.strictEqual(other.status, 200);
@@ -709,91 +759,102 @@ async function presenceAndLeak() {
   await playTalk(g.code, g.ps, "spyfall");
   const ord = await rolesOf(g.code, g.ps);
   await castVotes(g.code, ord, PAT[4].top);
-  const rr = await raw(g.code); const spyId = game.roundDeal(rr).spy;
+  const rr = await raw(g.code); const spyId = game.roundDeal(rr).spies[0];
   const sp = g.ps.find((p) => p.id === spyId), ag = g.ps.find((p) => p.id !== spyId);
   const vs = await view(g.code, sp), va = await view(g.code, ag);
-  assert.strictEqual(vs.result.winner, null);
+  assert.strictEqual(vs.result.status, "pending");
   assert.ok(!("answer" in vs.result), "spy: no answer while guess pending");
+  assert.ok(!("answer" in (await call("GET", null, { code: g.code })).json.result), "anonymous: no answer while pending");
   assert.ok(va.result.answer && va.result.answer.name, "agent sees the answer");
   assert.ok(vs.result.judgeId && vs.result.judgeId === va.result.judgeId);
   const jp = g.ps.find((p) => p.id === vs.result.judgeId);
-  const fin = await okAct(g.code, jp, "guess", { found: false });
-  assert.strictEqual(fin.result.winner, "agents"); assert.strictEqual(fin.result.judgeId, null);
+  await okAct(g.code, sp, "guessText", { text: "peut-être" });
+  const fin = await okAct(g.code, jp, "guess", { target: spyId, found: false });
+  assert.strictEqual(fin.result.status, "final"); assert.strictEqual(fin.result.judgeId, null);
   assert.ok((await view(g.code, sp)).result.answer.name, "answer shown at the end");
 }
 
 async function historyStats() {
   const { code, ps } = await setup("spyfall", 3);
   const names = ps.map((p, i) => "P" + i);
+  const nameOf = (p) => names[ps.indexOf(p)];
   await playTalk(code, ps, "spyfall");
   let ord = await rolesOf(code, ps);
-  await castVotes(code, ord, PAT[3].innocent); // innocent accusé -> espion gagne
+  await castVotes(code, ord, PAT[3].innocent); // innocent démasqué à tort : l'espion reste caché
   let st = await view(code, ps[0]);
-  assert.strictEqual(st.result.winner, "spy"); assert.strictEqual(st.history.length, 1);
-  let h = st.history[0]; assert.strictEqual(h.n, 1); assert.strictEqual(h.winner, "spy"); assert.ok(h.card.name && h.card.anime); assert.ok(h.spyName);
-  assert.strictEqual(st.score.spy, 1);
+  assert.strictEqual(st.result.status, "final"); assert.strictEqual(st.history.length, 1);
+  let h = st.history[0]; assert.strictEqual(h.n, 1); assert.strictEqual(h.k, 1); assert.ok(h.card.name && h.card.anime);
+  assert.deepStrictEqual(h.spies, [{ name: nameOf(ord[0]), found: false }]);
+  assert.deepStrictEqual(h.accused, [nameOf(ord[1])]);
+  assert.deepStrictEqual(h.points, { [nameOf(ord[0])]: 1 });
+  assert.deepStrictEqual(st.totals, { found: 0, hidden: 1 });
+  assert.ok(!("score" in st));
   let r = await raw(code);
-  assert.deepStrictEqual(r.history, {}, "legacy history untouched");
-  const spyName = names[ps.findIndex((p) => p.id === game.roundDeal(r).spy)];
-  const sstat = st.board.find((b) => b.name === spyName); assert.strictEqual(sstat.wins, 1); assert.strictEqual(sstat.spy, 1); assert.strictEqual(sstat.played, 1);
-  assert.strictEqual(st.board.reduce((t, b) => t + b.wins, 0), 1);
+  assert.ok(!("history" in r) && !("guess" in r), "anciennes clés absentes du salon stocké");
+  const sstat = st.board.find((b) => b.name === nameOf(ord[0])); assert.strictEqual(sstat.points, 1); assert.strictEqual(sstat.spy, 1); assert.strictEqual(sstat.played, 1);
+  assert.ok(!("wins" in sstat));
+  assert.strictEqual(st.board.reduce((t, b) => t + b.points, 0), 1);
   // un second appel ne double pas
   await view(code, ps[0]); assert.strictEqual((await raw(code)).log.length, 1);
   await okAct(code, ps[0], "next");
   await playTalk(code, ps, "spyfall");
   ord = await rolesOf(code, ps);
   await castVotes(code, ord, PAT[3].top);
-  const sp = ps.find((p) => p.id === ord[0].id);
   const jd = game.judgeOf(await raw(code)); const jp = ps.find((p) => p.id === jd.id);
-  st = await okAct(code, jp, "guess", { found: false });
-  assert.strictEqual(st.result.winner, "agents"); assert.strictEqual(st.history.length, 2); assert.strictEqual(st.score.agents, 1); assert.strictEqual(st.score.spy, 1);
-  assert.strictEqual(st.board.reduce((t, b) => t + b.wins, 0), 1 + 2);
+  await okAct(code, ord[0], "guessText", { text: "Pas ça" });
+  st = await okAct(code, jp, "guess", { target: ord[0].id, found: false });
+  assert.strictEqual(st.result.status, "final"); assert.strictEqual(st.history.length, 2);
+  assert.deepStrictEqual(st.totals, { found: 1, hidden: 1 });
+  h = st.history[1];
+  assert.deepStrictEqual(h.spies, [{ name: nameOf(ord[0]), found: true, guess: { text: "Pas ça", ok: false } }]);
+  assert.deepStrictEqual(h.accused, []); assert.deepStrictEqual(h.points, { [nameOf(ord[1])]: 1, [nameOf(ord[2])]: 1 });
+  assert.strictEqual(st.board.reduce((t, b) => t + b.points, 0), 1 + 2);
   assert.strictEqual(st.board.reduce((t, b) => t + b.played, 0), 6);
-  for (let i = 1; i < st.board.length; i++) assert.ok(st.board[i - 1].wins >= st.board[i].wins, "board sorted by wins");
-  // retour au salon : score, journal et stats conservés
+  for (let i = 1; i < st.board.length; i++) assert.ok(st.board[i - 1].points >= st.board[i].points, "board sorted by points");
+  // retour au salon : totaux, journal et stats conservés
   const lob = await okAct(code, ps[0], "lobby");
-  assert.strictEqual(lob.status, "lobby"); assert.strictEqual(lob.history.length, 2); assert.strictEqual(lob.score.agents, 1); assert.strictEqual(lob.board.length, 3);
+  assert.strictEqual(lob.status, "lobby"); assert.strictEqual(lob.history.length, 2); assert.deepStrictEqual(lob.totals, { found: 1, hidden: 1 }); assert.strictEqual(lob.board.length, 3);
   await okAct(code, ps[0], "start");
   assert.strictEqual((await view(code, ps[0])).history.length, 2);
   // manche annulée : journal oui, stats non
   const k = await setup("spyfall", 4);
   for (let t = 0; t < 12; t++) {
     const kk = t === 0 ? k : await setup("spyfall", 4);
-    const sid = game.roundDeal(await raw(kk.code)).spy;
+    const sid = game.roundDeal(await raw(kk.code)).spies[0];
     if (sid === kk.ps[0].id) continue;
     const s = await okAct(kk.code, kk.ps[0], "kick", { target: sid });
-    assert.strictEqual(s.result.winner, "void"); assert.strictEqual(s.history.length, 1); assert.strictEqual(s.history[0].winner, "void");
-    assert.strictEqual(s.board.length, 0); assert.strictEqual(s.score.spy + s.score.agents, 0);
+    assert.strictEqual(s.result.status, "void"); assert.strictEqual(s.history.length, 1); assert.strictEqual(s.history[0].void, "spy-kicked");
+    assert.ok(!("points" in s.history[0]));
+    assert.strictEqual(s.board.length, 0); assert.deepStrictEqual(s.totals, { found: 0, hidden: 0 });
     break;
   }
-  // plafond du journal : le score ne bouge pas
+  // plafond du journal : les totaux ne bougent pas quand une entrée est évincée
   const cap = await setup("undercover", 3);
   await playTalk(cap.code, cap.ps, "undercover");
   const big = await raw(cap.code);
-  big.log = []; for (let i = 0; i < 100; i++) big.log.push({ n: i + 1, mode: "undercover", winner: i === 0 ? "spy" : "agents", spyName: "x" });
-  big.base = { spy: 2, agents: 1 };
+  big.log = []; for (let i = 0; i < 100; i++) big.log.push({ n: i + 1, mode: "undercover", k: 1, spies: [{ name: "x", found: i !== 0 }], accused: [], points: {} });
+  big.base = { found: 1, hidden: 2 };
   await setRaw(cap.code, big);
-  assert.deepStrictEqual(game.view(big, null).score, { spy: 3, agents: 100 });
+  assert.deepStrictEqual(game.view(big, null).totals, { found: 100, hidden: 3 });
   const capOrd = await rolesOf(cap.code, cap.ps);
-  const fin = await castVotes(cap.code, capOrd, [1, 2, 0]); // égalité en tête : l'espion gagne, 101e manche enregistrée
-  assert.strictEqual(fin.result.winner, "spy");
+  const fin = await castVotes(cap.code, capOrd, [1, 2, 0]); // égalité en tête : l'espion reste caché, 101e manche enregistrée
+  assert.deepStrictEqual(fin.result.found, []);
   const after = await raw(cap.code);
   assert.strictEqual(after.log.length, 100);
-  assert.strictEqual(after.log[after.log.length - 1].winner, "spy");
-  assert.deepStrictEqual(after.base, { spy: 3, agents: 1 }); // l'entrée évincée (spy) est passée dans base
-  assert.deepStrictEqual(fin.score, { spy: 4, agents: 100 }); // score = avant + la nouvelle manche
-
+  assert.strictEqual(after.log[after.log.length - 1].spies[0].found, false);
+  assert.deepStrictEqual(after.base, { found: 1, hidden: 3 }); // l'entrée évincée (cachée) est passée dans base
+  assert.deepStrictEqual(fin.totals, { found: 100, hidden: 4 }); // total = avant + la nouvelle manche
 }
 
 async function legacyScore() {
-  // salon ancien sans base/log/stats : le score vient de history, puis continue
+  // salon ancien sans base/log/stats : les totaux viennent de history, puis continuent
   const room = legacyRoom("OLDS", "oldseed1", 3, { history: { 1: "spy", 2: "agents", 3: "spy" } });
   await setRaw("OLDS", room);
   const v = await view("OLDS", room.players[0]);
-  assert.deepStrictEqual(v.score, { spy: 2, agents: 1 }); assert.deepStrictEqual(v.history, []); assert.deepStrictEqual(v.board, []);
+  assert.deepStrictEqual(v.totals, { hidden: 2, found: 1 }); assert.deepStrictEqual(v.history, []); assert.deepStrictEqual(v.board, []);
   assert.ok(v.players.every((p) => p.online === true));
   const st = await okAct("OLDS", room.players[0], "start");
-  assert.deepStrictEqual(st.score, { spy: 2, agents: 1 });
+  assert.deepStrictEqual(st.totals, { hidden: 2, found: 1 });
 }
 
 // ---------- Compléments : retours, expulsions, manches annulées, hôte, juge, tirages ----------
@@ -847,7 +908,7 @@ async function rejoinOffline() {
 }
 
 async function leaveReturnTurns() {
-  const { code, ps, x: victim } = await setupUntil("spyfall", 4, (r, d, ps) => ps.find((p) => p.id !== d.spy && p.id !== r.hostId));
+  const { code, ps, x: victim } = await setupUntil("spyfall", 4, (r, d, ps) => ps.find((p) => p.id !== d.spies[0] && p.id !== r.hostId));
   const v = ps.find((p) => p.id === victim.id);
   assert.strictEqual((await act(code, v, "leave")).status, 200);
   const st = await view(code, ps[0]); assert.strictEqual(gone(st, v.id), "left");
@@ -870,8 +931,8 @@ async function kickLobbyAndGame() {
   assert.ok((await okPost({ action: "join", code: l.code, name: "Autre" })).id, "place libérée dans le salon");
   // en partie : le kické porte la question en attente
   const { code, ps, d, x } = await setupUntil("spyfall", 4, (r, d, ps) => {
-    const cur = d.first, other = ps.find((p) => ![r.hostId, d.spy, cur].includes(p.id));
-    return cur !== r.hostId && cur !== d.spy && other && other.id;
+    const cur = d.first, other = ps.find((p) => ![r.hostId, d.spies[0], cur].includes(p.id));
+    return cur !== r.hostId && cur !== d.spies[0] && other && other.id;
   });
   const cur = byId(ps, d.first), T = byId(ps, x);
   await okAct(code, cur, "ask", { target: T.id, question: "Qui ?" });
@@ -895,12 +956,12 @@ async function kickLobbyAndGame() {
 async function kickTurnAndVotes() {
   for (const mode of ["spyfall", "undercover"]) {
     // le joueur dont c'est le tour est retiré : le tour passe
-    const a = await setupUntil(mode, 4, (r, d) => d.first !== r.hostId && d.first !== d.spy);
+    const a = await setupUntil(mode, 4, (r, d) => d.first !== r.hostId && d.first !== d.spies[0]);
     const s = await okAct(a.code, a.ps[0], "kick", { target: a.d.first });
     assert.notStrictEqual(s.turn, a.d.first); assert.strictEqual(gone(s, s.turn), null);
     const fin = await finishTalk(a.code, a.ps, mode); assert.strictEqual(fin.phase, "vote");
     // votes pour le retiré / du retiré disparaissent
-    const b = await setupUntil(mode, 4, (r, d, ps) => ps.find((p) => p.id !== r.hostId && p.id !== d.spy));
+    const b = await setupUntil(mode, 4, (r, d, ps) => ps.find((p) => p.id !== r.hostId && p.id !== d.spies[0]));
     await finishTalk(b.code, b.ps, mode);
     const V = byId(b.ps, b.x.id), others = b.ps.filter((p) => p.id !== V.id);
     await okAct(b.code, others[0], "vote", { target: others[1].id });
@@ -908,8 +969,8 @@ async function kickTurnAndVotes() {
     await okAct(b.code, V, "vote", { target: others[0].id });
     const s2 = await okAct(b.code, b.ps[0], "kick", { target: V.id });
     const votes = (await raw(b.code)).votes;
-    assert.ok(!Object.values(votes).includes(V.id) && !(V.id in votes), "votes liés au retiré supprimés");
-    assert.deepStrictEqual(votes, { [others[0].id]: others[1].id });
+    assert.ok(!Object.values(votes).some((b) => b.includes(V.id)) && !(V.id in votes), "votes liés au retiré supprimés");
+    assert.deepStrictEqual(votes, { [others[0].id]: [others[1].id] });
     assert.strictEqual(s2.phase, "vote");
   }
 }
@@ -918,38 +979,39 @@ async function voidRounds() {
   for (const mode of ["spyfall", "undercover"]) {
     // espion parti, puis espion retiré
     for (const how of ["leave", "kick"]) {
-      const s = await setupUntil(mode, 4, (r, d) => d.spy !== r.hostId);
-      const sp = byId(s.ps, s.d.spy);
+      const s = await setupUntil(mode, 4, (r, d) => d.spies[0] !== r.hostId);
+      const sp = byId(s.ps, s.d.spies[0]);
       const st = how === "leave" ? (await act(s.code, sp, "leave"), await view(s.code, s.ps[0])) : await okAct(s.code, s.ps[0], "kick", { target: sp.id });
-      assert.strictEqual(st.phase, "result"); assert.strictEqual(st.result.winner, "void");
-      assert.strictEqual(st.result.void.reason, how === "leave" ? "spy-left" : "spy-kicked");
-      assert.deepStrictEqual(st.score, { spy: 0, agents: 0 }); assert.deepStrictEqual(st.board, []);
-      assert.strictEqual(st.history.length, 1); assert.strictEqual(st.history[0].winner, "void");
-      assert.strictEqual((await act(s.code, s.ps[0], "guess", { found: true })).status, 409);
+      assert.strictEqual(st.phase, "result"); assert.strictEqual(st.result.status, "void");
+      assert.strictEqual(st.result.void.reason, how === "leave" ? "spy-left" : "spy-kicked"); assert.strictEqual(st.result.void.who, sp.id);
+      assert.deepStrictEqual(st.totals, { found: 0, hidden: 0 }); assert.deepStrictEqual(st.board, []);
+      assert.strictEqual(st.history.length, 1); assert.strictEqual(st.history[0].void, st.result.void.reason);
+      assert.strictEqual((await act(s.code, s.ps[0], "guess", { target: sp.id, found: true })).status, 409);
       const nx = await act(s.code, s.ps[0], "next"); assert.strictEqual(nx.status, 200, "3 actifs restants : manche suivante possible");
       assert.strictEqual(nx.json.state.round, 2); assert.strictEqual(nx.json.state.phase, "talk");
     }
     // moins de 3 joueurs actifs
-    const t = await setupUntil(mode, 3, (r, d) => ({ id: [r.hostId, d.spy].includes(r.players[1].id) ? r.players[2].id : r.players[1].id }));
+    const t = await setupUntil(mode, 3, (r, d) => ({ id: [r.hostId, d.spies[0]].includes(r.players[1].id) ? r.players[2].id : r.players[1].id }));
     const victim = byId(t.ps, t.x.id);
     const st = await okAct(t.code, t.ps[0], "kick", { target: victim.id });
-    assert.strictEqual(st.result.winner, "void"); assert.strictEqual(st.result.void.reason, "few");
-    assert.deepStrictEqual(st.score, { spy: 0, agents: 0 }); assert.deepStrictEqual(st.board, []);
+    assert.strictEqual(st.result.status, "void"); assert.strictEqual(st.result.void.reason, "few");
+    assert.deepStrictEqual(st.totals, { found: 0, hidden: 0 }); assert.deepStrictEqual(st.board, []);
     assert.strictEqual((await act(t.code, t.ps[0], "next")).status, 409, "next refusé sous 3 actifs");
     assert.strictEqual((await okAct(t.code, t.ps[0], "lobby")).players.length, 2);
   }
 }
 async function spyLeavesPendingGuess() {
-  const s = await setupUntil("spyfall", 4, (r, d) => d.spy !== r.hostId);
+  const s = await setupUntil("spyfall", 4, (r, d) => d.spies[0] !== r.hostId);
   await finishTalk(s.code, s.ps, "spyfall");
   const ord = await rolesOf(s.code, s.ps);
   await castVotes(s.code, ord, PAT[4].top);
   const before = await view(s.code, s.ps[0]);
-  assert.strictEqual(before.result.winner, null);
+  assert.strictEqual(before.result.status, "pending");
   await act(s.code, ord[0], "leave");
   const st = await view(s.code, s.ps[0]);
-  assert.strictEqual(st.result.winner, "agents"); assert.strictEqual(st.score.agents, 1);
-  assert.strictEqual(st.history.length, 1); assert.strictEqual(st.history[0].winner, "agents");
+  assert.strictEqual(st.result.status, "final"); assert.strictEqual(st.result.points[ord[0].id], 0, "réponse comptée fausse : 0 point");
+  assert.deepStrictEqual(st.totals, { found: 1, hidden: 0 });
+  assert.strictEqual(st.history.length, 1); assert.deepStrictEqual(st.history[0].spies[0].guess, { text: "", ok: false });
 }
 
 async function hostTransferAndTakeHost() {
@@ -972,23 +1034,24 @@ async function hostTransferAndTakeHost() {
 }
 
 async function judgeFallbackHostSpy() {
-  const s = await setupUntil("spyfall", 4, (r, d) => d.spy === r.hostId);
+  const s = await setupUntil("spyfall", 4, (r, d) => d.spies[0] === r.hostId);
   await finishTalk(s.code, s.ps, "spyfall");
   const ord = await rolesOf(s.code, s.ps);
   await castVotes(s.code, ord, PAT[4].top);
   const v = await view(s.code, s.ps[2]);
   assert.strictEqual(v.result.judgeId, s.ps[1].id, "premier agent dans l'ordre du salon");
-  assert.strictEqual((await act(s.code, s.ps[0], "guess", { found: true })).status, 403, "l'espion ne juge pas");
-  assert.strictEqual((await act(s.code, s.ps[2], "guess", { found: true })).status, 403);
-  assert.strictEqual((await okAct(s.code, s.ps[1], "guess", { found: true })).result.winner, "spy");
+  assert.strictEqual((await act(s.code, s.ps[0], "guess", { target: s.ps[0].id, found: true })).status, 403, "l'espion ne juge pas");
+  assert.strictEqual((await act(s.code, s.ps[2], "guess", { target: s.ps[0].id, found: true })).status, 403);
+  await okAct(s.code, s.ps[0], "guessText", { text: "oui" });
+  assert.strictEqual((await okAct(s.code, s.ps[1], "guess", { target: s.ps[0].id, found: true })).result.points[s.ps[0].id], 1);
   // host agent : lui seul juge
-  const h = await setupUntil("spyfall", 4, (r, d) => d.spy !== r.hostId);
+  const h = await setupUntil("spyfall", 4, (r, d) => d.spies[0] !== r.hostId);
   await finishTalk(h.code, h.ps, "spyfall");
   const o2 = await rolesOf(h.code, h.ps); await castVotes(h.code, o2, PAT[4].top);
   assert.strictEqual((await view(h.code, h.ps[1])).result.judgeId, h.ps[0].id);
-  const other = h.ps.find((p) => p.id !== h.ps[0].id && p.id !== h.d.spy);
-  assert.strictEqual((await act(h.code, other, "guess", { found: false })).status, 403);
-  assert.strictEqual((await okAct(h.code, h.ps[0], "guess", { found: false })).result.winner, "agents");
+  const other = h.ps.find((p) => p.id !== h.ps[0].id && p.id !== h.d.spies[0]);
+  assert.strictEqual((await act(h.code, other, "guess", { target: h.d.spies[0], found: false })).status, 403);
+  assert.strictEqual((await okAct(h.code, h.ps[0], "guess", { target: h.d.spies[0], found: false })).result.points[h.d.spies[0]], 0);
 }
 
 async function noRunoffAndShapes() {
@@ -996,7 +1059,7 @@ async function noRunoffAndShapes() {
     const { code, ps } = await setup(mode, 4);
     await playTalk(code, ps, mode);
     // forme de la vue identique pour l'espion et un agent, avant le résultat
-    const spyId = game.roundDeal(await raw(code)).spy;
+    const spyId = game.roundDeal(await raw(code)).spies[0];
     const sp = byId(ps, spyId), ag = ps.find((p) => p.id !== spyId);
     const vs = await view(code, sp), va = await view(code, ag);
     if (mode === "undercover") {
@@ -1008,7 +1071,7 @@ async function noRunoffAndShapes() {
     const ord = await rolesOf(code, ps);
     const st = await castVotes(code, ord, PAT[4].ties["2/2"]);
     assert.strictEqual(st.phase, "result", "égalité en tête : résultat direct, pas de second vote");
-    assert.strictEqual(st.result.accusedId, null); assert.strictEqual(st.result.winner, "spy");
+    assert.deepStrictEqual(st.result.accused, []); assert.deepStrictEqual(st.result.found, []); assert.strictEqual(st.result.status, "final");
     assert.ok(!("runoff" in st) && !("runoff" in st.result));
     assert.strictEqual((await act(code, ps[0], "vote", { target: ps[1].id })).status, 409);
   }
@@ -1066,15 +1129,15 @@ async function legacyUpgradeMidRound() {
   const spyP = room.players.find((p) => p.id === d0.spy);
   const st = await okAct("LEGB", room.players[0], "kick", { target: room.players.find((p) => p.id !== d0.spy && p.id !== room.players[0].id).id });
   const r = await raw("LEGB");
-  assert.strictEqual(r.deal.spy, d0.spy, "même espion après mise à niveau"); assert.strictEqual(r.deal.target.name, d0.target.name);
+  assert.deepStrictEqual(r.deal.spies, [d0.spy], "même espion après mise à niveau"); assert.ok(!("spy" in r.deal)); assert.strictEqual(r.deal.k, 1); assert.strictEqual(r.deal.target.name, d0.target.name);
   assert.ok(Array.isArray(r.log) && r.stats && r.base);
-  assert.deepStrictEqual(st.score, { spy: 1, agents: 0 });
+  assert.deepStrictEqual(st.totals, { found: 0, hidden: 1 });
   assert.strictEqual(st.me.isHost, true); assert.ok(spyP);
 }
 
 
 async function voteAvoidSpy(code, ps) {
-  const r = await raw(code), spy = game.roundDeal(r).spy;
+  const r = await raw(code), spy = game.roundDeal(r).spies[0];
   const act_ = r.players.filter((p) => !p.gone).map((p) => byId(ps, p.id));
   const safe = act_.filter((p) => p.id !== spy);
   let last;
@@ -1083,7 +1146,7 @@ async function voteAvoidSpy(code, ps) {
 }
 async function roundIdsView() {
   for (const mode of ["spyfall", "undercover"]) {
-    const s = await setupUntil(mode, 5, (r, d) => r.players.find((p) => p.id !== r.hostId && p.id !== d.spy));
+    const s = await setupUntil(mode, 5, (r, d) => r.players.find((p) => p.id !== r.hostId && p.id !== d.spies[0]));
     const { code, ps } = s, A = byId(ps, s.x.id);
     const sorted = (a) => a.slice().sort();
     let v = await view(code, ps[0]);
@@ -1093,7 +1156,7 @@ async function roundIdsView() {
     v = await okAct(code, ps[0], "next");
     assert.strictEqual(v.round, 2);
     assert.strictEqual(v.roundIds.length, 4); assert.ok(!v.roundIds.includes(A.id));
-    const r2 = await raw(code), spy2 = game.roundDeal(r2).spy;
+    const r2 = await raw(code), spy2 = game.roundDeal(r2).spies[0];
     const B = ps.find((p) => p.id !== ps[0].id && p.id !== spy2 && p.id !== A.id);
     await okAct(code, ps[0], "kick", { target: B.id });
     v = await view(code, ps[0]);
@@ -1113,7 +1176,7 @@ async function roundIdsView() {
 
 async function reasons() {
   const getR = (code, p) => call("GET", null, { code, id: p.id, secret: p.secret });
-  const g = await setupUntil("spyfall", 4, (r, d) => r.players.find((p) => p.id !== r.hostId && p.id !== d.spy));
+  const g = await setupUntil("spyfall", 4, (r, d) => r.players.find((p) => p.id !== r.hostId && p.id !== d.spies[0]));
   const K = byId(g.ps, g.x.id), Kname = (await raw(g.code)).players.find((p) => p.id === K.id).name;
   await okAct(g.code, g.ps[0], "kick", { target: K.id });
   let r = await getR(g.code, K);
@@ -1174,7 +1237,7 @@ async function roundNumbering() {
   const f = await setup("spyfall", 3);
   await playTalk(f.code, f.ps, "spyfall");
   await castVotes(f.code, await rolesOf(f.code, f.ps), PAT[3].top);
-  assert.strictEqual((await view(f.code, f.ps[0])).result.winner, null);
+  assert.strictEqual((await view(f.code, f.ps[0])).result.status, "pending");
   await okAct(f.code, f.ps[0], "lobby");
   st = await okAct(f.code, f.ps[0], "start");
   assert.strictEqual(st.round, 1); assert.strictEqual(st.history.length, 0);
@@ -1182,7 +1245,7 @@ async function roundNumbering() {
   let v = null;
   for (let t = 0; t < 40 && !v; t++) {
     const k = await setup("spyfall", 4);
-    const sid = game.roundDeal(await raw(k.code)).spy;
+    const sid = game.roundDeal(await raw(k.code)).spies[0];
     if (sid === k.ps[0].id) continue;
     const kst = await okAct(k.code, k.ps[0], "kick", { target: sid });
     assert.strictEqual(kst.history[0].n, 1);
@@ -1203,7 +1266,7 @@ async function roundNumbering() {
 }
 
 async function historyWhy() {
-  const lastWhy = async (code, p) => { const h = (await view(code, p)).history; return h[h.length - 1]; };
+  const lastEntry = async (code, p) => { const h = (await view(code, p)).history; return h[h.length - 1]; };
   const playSf = async (n, pat) => {
     const s = await setup("spyfall", n);
     await playTalk(s.code, s.ps, "spyfall");
@@ -1211,43 +1274,609 @@ async function historyWhy() {
     await castVotes(s.code, ord, pat);
     return { s, ord };
   };
+  const nm = async (code, id) => (await raw(code)).players.find((p) => p.id === id).name;
+  // égalité : espion caché, personne d'accusé
   let { s, ord } = await playSf(3, PAT[3].ties["1/1/1"]);
-  assert.strictEqual((await lastWhy(s.code, s.ps[0])).why, "tie");
+  let e = await lastEntry(s.code, s.ps[0]);
+  assert.deepStrictEqual(e.spies, [{ name: await nm(s.code, ord[0].id), found: false }]); assert.deepStrictEqual(e.accused, []);
+  // innocent accusé à tort
   ({ s, ord } = await playSf(3, PAT[3].innocent));
-  let e = await lastWhy(s.code, s.ps[0]);
-  const accused = (await view(s.code, s.ps[0])).players.find((p) => p.id === ord[1].id);
-  assert.strictEqual(e.why, "wrong"); assert.strictEqual(e.accusedName, accused.name);
-  for (const found of [true, false]) {
+  e = await lastEntry(s.code, s.ps[0]);
+  assert.strictEqual(e.spies[0].found, false); assert.deepStrictEqual(e.accused, [await nm(s.code, ord[1].id)]);
+  // espion démasqué : réponse bonne ou mauvaise
+  for (const ok of [true, false]) {
     ({ s, ord } = await playSf(3, PAT[3].top));
     const jd = game.judgeOf(await raw(s.code)); const jp = s.ps.find((p) => p.id === jd.id);
-    await okAct(s.code, jp, "guess", { found });
-    assert.strictEqual((await lastWhy(s.code, s.ps[0])).why, found ? "guessed" : "missed");
+    await okAct(s.code, ord[0], "guessText", { text: "Réponse " + ok });
+    await okAct(s.code, jp, "guess", { target: ord[0].id, found: ok });
+    e = await lastEntry(s.code, s.ps[0]);
+    assert.deepStrictEqual(e.spies, [{ name: await nm(s.code, ord[0].id), found: true, guess: { text: "Réponse " + ok, ok } }]);
+    assert.deepStrictEqual(e.accused, []);
   }
+  // Undercover : démasqué, pas de réponse
   const u = await setup("undercover", 3);
   await playTalk(u.code, u.ps, "undercover");
   await castVotes(u.code, await rolesOf(u.code, u.ps), PAT[3].top);
-  assert.strictEqual((await lastWhy(u.code, u.ps[0])).why, "caught");
-  // annulees
+  e = await lastEntry(u.code, u.ps[0]);
+  assert.strictEqual(e.spies.length, 1); assert.strictEqual(e.spies[0].found, true); assert.ok(!("guess" in e.spies[0])); assert.strictEqual(e.mode, "undercover"); assert.ok(e.pair);
+  // annulées
   const scen = async (n, who) => {
     for (let t = 0; t < 40; t++) {
       const k = await setup("spyfall", n);
       const d = game.roundDeal(await raw(k.code));
-      const spyIsHost = d.spy === k.ps[0].id;
-      if (who === "few" ? spyIsHost || d.spy === k.ps[1].id : spyIsHost) continue;
+      const spyIsHost = d.spies[0] === k.ps[0].id;
+      if (who === "few" ? spyIsHost || d.spies[0] === k.ps[1].id : spyIsHost) continue;
       return { k, d };
     }
     throw new Error("no scenario");
   };
   let c = await scen(4, "kick");
-  await okAct(c.k.code, c.k.ps[0], "kick", { target: c.d.spy });
-  assert.strictEqual((await lastWhy(c.k.code, c.k.ps[0])).why, "spy-kicked");
+  await okAct(c.k.code, c.k.ps[0], "kick", { target: c.d.spies[0] });
+  assert.strictEqual((await lastEntry(c.k.code, c.k.ps[0])).void, "spy-kicked");
   c = await scen(4, "left");
-  await act(c.k.code, c.k.ps.find((p) => p.id === c.d.spy), "leave");
-  assert.strictEqual((await lastWhy(c.k.code, c.k.ps[0])).why, "spy-left");
+  await act(c.k.code, c.k.ps.find((p) => p.id === c.d.spies[0]), "leave");
+  assert.strictEqual((await lastEntry(c.k.code, c.k.ps[0])).void, "spy-left");
   c = await scen(3, "few");
   assert.strictEqual((await act(c.k.code, c.k.ps[1], "leave")).status, 200);
-  const fe = await lastWhy(c.k.code, c.k.ps[0]);
-  assert.strictEqual(fe.winner, "void"); assert.strictEqual(fe.why, "few");
+  const fe = await lastEntry(c.k.code, c.k.ps[0]);
+  assert.strictEqual(fe.void, "few"); assert.ok(fe.spies.every((x) => x.found === false));
+}
+
+// ================= Multi-espions (3 à 15 joueurs) =================
+// 6+ joueurs : rôles de la manche. R = { S1, S2.. (espions, ordre du salon), A1, A2.. (agents, ordre du salon) }.
+async function rolesK(code, ps) {
+  const d = game.roundDeal(await raw(code));
+  const S = ps.filter((p) => d.spies.includes(p.id)), A = ps.filter((p) => !d.spies.includes(p.id));
+  const R = {};
+  S.forEach((p, i) => { R["S" + (i + 1)] = p; });
+  A.forEach((p, i) => { R["A" + (i + 1)] = p; });
+  return { d, S, A, R };
+}
+// Dépose des bulletins complets : { A1: ["S1", "A2"], ... } (dans cet ordre) ; renvoie la dernière vue.
+async function castBallots(code, R, ballots) {
+  let last;
+  for (const [who, tg] of Object.entries(ballots)) last = await okAct(code, R[who], "vote", { targets: tg.map((x) => R[x].id) });
+  return last;
+}
+const nameOfIdx = (ps, p) => "P" + ps.indexOf(p);
+const byName = (a, b) => a.name.localeCompare(b.name);
+const judgeP = async (code, ps) => byId(ps, game.judgeOf(await raw(code)).id);
+const boardSum = (st) => st.board.reduce((t, b) => t + b.points, 0);
+// Deux espions démasqués d'un coup (6 joueurs) : les 4 agents votent [S1, S2].
+const BOTH_FOUND = { A1: ["S1", "S2"], A2: ["S1", "S2"], A3: ["S1", "S2"], A4: ["S1", "S2"], S1: ["A1", "A2"], S2: ["A1", "A3"] };
+
+// ---------- 1. nombre d'espions ----------
+async function spyCountRule() {
+  [[3, 1], [5, 1], [6, 2], [10, 2], [11, 3], [15, 3]].forEach(([n, k]) => assert.strictEqual(game.spyCount(n), k, n + " joueurs"));
+  // au salon, le nombre qui s'appliquera suit le nombre de joueurs
+  const c = await okPost({ action: "create", name: "P0", mask: cards.FULL, mode: "spyfall" });
+  assert.strictEqual(c.state.spyCount, 1); assert.strictEqual(c.state.maxPlayers, 15); assert.strictEqual(c.state.minPlayers, 3);
+  for (let i = 1; i < 15; i++) {
+    const j = await okPost({ action: "join", code: c.state.code, name: "P" + i });
+    assert.strictEqual(j.state.spyCount, Math.ceil((i + 1) / 5), (i + 1) + " joueurs au salon");
+  }
+  for (const mode of ["spyfall", "undercover"]) for (const [n, k] of [[3, 1], [5, 1], [6, 2], [10, 2], [11, 3], [15, 3]]) {
+    const { code, ps } = await setup(mode, n);
+    const r = await raw(code), d = game.roundDeal(r);
+    assert.strictEqual(d.k, k, mode + " " + n); assert.strictEqual(d.spies.length, k);
+    assert.strictEqual(new Set(d.spies).size, k, "espions distincts");
+    assert.ok(d.spies.every((id) => ps.some((p) => p.id === id)), "espions parmi les joueurs");
+    assert.strictEqual(r.deal.ids.length, n);
+    const views = [];
+    for (const p of ps) views.push(await view(code, p));
+    views.forEach((v) => { assert.strictEqual(v.spyCount, k); assert.strictEqual(v.votesNeeded, Math.min(k, n - 1)); });
+    // tous les espions reçoivent la même carte, tous les agents la leur
+    const spyCards = views.filter((v) => d.spies.includes(v.me.id)).map((v) => JSON.stringify(v.me.card));
+    const agCards = views.filter((v) => !d.spies.includes(v.me.id)).map((v) => JSON.stringify(v.me.card));
+    assert.strictEqual(spyCards.length, k); assert.strictEqual(new Set(spyCards).size, 1, "même carte pour tous les espions");
+    assert.strictEqual(new Set(agCards).size, 1);
+    assert.notStrictEqual(spyCards[0], agCards[0]);
+    if (mode === "spyfall") assert.ok(views.filter((v) => d.spies.includes(v.me.id)).every((v) => v.me.card.spy === true && !("name" in v.me.card)));
+  }
+  // dynamique : le nombre d'espions suit les joueurs présents au DÉBUT de chaque manche
+  const { code, ps } = await setup("undercover", 6);
+  assert.strictEqual(game.roundDeal(await raw(code)).k, 2);
+  const { R } = await rolesK(code, ps);
+  await okAct(code, ps[0], "kick", { target: R.A1.id === ps[0].id ? R.A2.id : R.A1.id });
+  assert.strictEqual(game.roundDeal(await raw(code)).k, 2, "k reste figé pendant la manche");
+  await finishTalk(code, ps, "undercover");
+  const r2 = await raw(code);
+  for (const p of r2.players.filter((x) => !x.gone)) {
+    const others = r2.players.filter((x) => !x.gone && x.id !== p.id).slice(0, 2).map((x) => x.id);
+    await okAct(code, byId(ps, p.id), "vote", { targets: others });
+  }
+  const nx = await okAct(code, ps[0], "next");
+  assert.strictEqual(nx.spyCount, 1); assert.strictEqual(game.roundDeal(await raw(code)).k, 1); assert.strictEqual(game.roundDeal(await raw(code)).spies.length, 1);
+}
+
+// ---------- 2. 15 joueurs maximum ----------
+async function maxPlayers() {
+  const { code, ps } = await setup("undercover", 15, [], false);
+  assert.strictEqual((await raw(code)).players.length, 15);
+  const r = await post({ action: "join", code, name: "P15" });
+  assert.strictEqual(r.status, 409); assert.strictEqual(r.json.error, "Le salon est plein (15 joueurs maximum).");
+  assert.strictEqual((await raw(code)).players.length, 15);
+  // un pseudo déjà présent et hors ligne peut toujours revenir
+  const rr = await raw(code); rr.players[3].seen = Date.now() - 60000; await setRaw(code, rr);
+  assert.strictEqual((await post({ action: "join", code, name: "P3" })).status, 200);
+  // une place libérée au salon se reprend
+  await okAct(code, ps[0], "kick", { target: ps[14].id });
+  assert.strictEqual((await post({ action: "join", code, name: "P15" })).status, 200);
+  assert.strictEqual((await post({ action: "join", code, name: "P16" })).status, 409);
+  const st = await okAct(code, ps[0], "start");
+  assert.strictEqual(st.spyCount, 3); assert.strictEqual(st.roundIds.length, 15);
+}
+
+// ---------- 3. bulletins à 6 joueurs ----------
+async function ballots6() {
+  for (const mode of ["spyfall", "undercover"]) {
+    const { code, ps } = await setup(mode, 6);
+    assert.strictEqual((await act(code, ps[0], "vote", { targets: [ps[1].id, ps[2].id] })).status, 409, "pas avant la fin des tours");
+    await playTalk(code, ps, mode);
+    const me = ps[0], ids = ps.map((p) => p.id);
+    const bad = async (body, msg, label) => {
+      const r = await act(code, me, "vote", body);
+      assert.strictEqual(r.status, 400, label + " -> " + r.text); assert.strictEqual(r.json.error, msg, label);
+    };
+    await bad({ targets: [ids[0], ids[1]] }, "Tu ne peux pas voter contre toi.", "soi-même");
+    await bad({ targets: [ids[1], ids[1]] }, "Tu ne peux pas voter deux fois contre le même joueur.", "doublon");
+    await bad({ targets: [ids[1]] }, "Il te faut exactement 2 votes.", "1 cible");
+    await bad({ targets: [ids[1], ids[2], ids[3]] }, "Il te faut exactement 2 votes.", "3 cibles");
+    await bad({ targets: [] }, "Il te faut exactement 2 votes.", "0 cible");
+    await bad({ targets: [ids[1], "zzzz"] }, "Vote pour un autre joueur.", "id inconnu");
+    await bad({ targets: ["none", ids[1]] }, "Vote pour un autre joueur.", "none");
+    await bad({ target: ids[1] }, "Il te faut exactement 2 votes.", "alias target");
+    await bad({}, "Vote pour un autre joueur.", "rien");
+    assert.deepStrictEqual((await view(code, me)).me.votes, [], "un bulletin refusé n'est pas stocké");
+    assert.strictEqual((await act(code, { id: "x", secret: "y" }, "vote", { targets: [ids[1], ids[2]] })).status, 403);
+    // bulletin valide, puis changement
+    let st = await okAct(code, me, "vote", { targets: [ids[1], ids[2]] });
+    assert.deepStrictEqual(st.me.votes, [ids[1], ids[2]]); assert.deepStrictEqual(st.voted, [me.id]); assert.strictEqual(st.votesNeeded, 2);
+    st = await okAct(code, me, "vote", { targets: [ids[3], ids[1]] });
+    assert.deepStrictEqual(st.me.votes, [ids[3], ids[1]]); assert.deepStrictEqual(st.voted, [me.id]);
+    // les autres ne voient ni le bulletin ni les décomptes
+    const other = await view(code, ps[1]);
+    assert.deepStrictEqual(other.me.votes, []); assert.deepStrictEqual(other.voted, [me.id]);
+    assert.ok(!("votes" in other) && !("counts" in other) && !("result" in other));
+    // `voted` ne liste que les bulletins complets : un bulletin incomplet stocké n'y est pas
+    const rr = await raw(code); rr.votes[ps[5].id] = [ids[1]]; await setRaw(code, rr);
+    const v5 = await view(code, ps[5]);
+    assert.deepStrictEqual(v5.voted, [me.id]); assert.deepStrictEqual(v5.me.votes, [ids[1]]);
+    await okAct(code, ps[5], "vote", { targets: [ids[1], ids[2]] });
+    assert.deepStrictEqual((await view(code, ps[0])).voted.slice().sort(), [me.id, ps[5].id].sort());
+    // le dernier bulletin ferme le vote
+    for (let i = 1; i < 5; i++) st = await okAct(code, ps[i], "vote", { targets: [ids[(i + 1) % 6], ids[(i + 2) % 6]] });
+    assert.strictEqual(st.phase, "result");
+    assert.strictEqual((await act(code, me, "vote", { targets: [ids[1], ids[2]] })).status, 409, "vote fermé");
+    assert.deepStrictEqual(st.result.votes[me.id], [ids[3], ids[1]]);
+    assert.strictEqual(sumVals(st.result.counts), 12);
+  }
+}
+
+// ---------- 4. qui est démasqué : table de vérité + égalités en partie ----------
+async function foundRules() {
+  const FS = (k, counts, spies, accused, tied) => {
+    const r = game.foundSet(counts, spies, k);
+    assert.deepStrictEqual(r.accused.slice().sort(), accused.slice().sort(), "accused " + k + " " + JSON.stringify(counts));
+    assert.deepStrictEqual(r.tied.slice().sort(), tied.slice().sort(), "tied " + k + " " + JSON.stringify(counts));
+  };
+  FS(1, { S: 3, A: 1 }, ["S"], ["S"], []);
+  FS(1, { S: 2, A: 2 }, ["S"], [], ["S", "A"]);
+  FS(1, { A: 3, S: 1 }, ["S"], ["A"], []);
+  FS(2, { S1: 4, S2: 3, A: 1 }, ["S1", "S2"], ["S1", "S2"], []);
+  FS(2, { S1: 4, S2: 2, A: 2 }, ["S1", "S2"], ["S1"], ["S2", "A"]);
+  FS(2, { A1: 5, S1: 2, S2: 2 }, ["S1", "S2"], ["A1", "S1", "S2"], []);
+  FS(2, { S1: 3, S2: 3, A: 3 }, ["S1", "S2"], [], ["S1", "S2", "A"]);
+  FS(3, { S1: 2, S2: 2, S3: 2, A: 2 }, ["S1", "S2", "S3"], [], ["S1", "S2", "S3", "A"]);
+  FS(3, { A1: 4, S1: 3, S2: 3, S3: 3 }, ["S1", "S2", "S3"], ["A1", "S1", "S2", "S3"], []);
+  FS(2, { S1: 6 }, ["S1", "S2"], ["S1"], []);
+  FS(2, { A1: 3, A2: 3 }, ["S1", "S2"], ["A1", "A2"], []);
+  // aucun vote, ou votes à 0 : personne
+  FS(2, {}, ["S1", "S2"], [], []);
+  FS(1, { A: 0, S: 1 }, ["S"], ["S"], []);
+
+  // partie à 6 joueurs, égalité mixte à la coupure : personne du palier n'est démasqué
+  {
+    const { code, ps } = await setup("spyfall", 6);
+    await playTalk(code, ps, "spyfall");
+    const { R } = await rolesK(code, ps);
+    const st = await castBallots(code, R, { S1: ["A1", "A2"], S2: ["A1", "A3"], A1: ["S1", "A2"], A2: ["A1", "S1"], A3: ["A1", "S2"], A4: ["A3", "S2"] });
+    const c = st.result.counts;
+    assert.deepStrictEqual([c[R.A1.id], c[R.A2.id], c[R.A3.id], c[R.S1.id], c[R.S2.id]], [4, 2, 2, 2, 2]);
+    assert.deepStrictEqual(st.result.accused, [R.A1.id]);
+    assert.deepStrictEqual(st.result.tied.slice().sort(), [R.A2.id, R.A3.id, R.S1.id, R.S2.id].sort());
+    assert.deepStrictEqual(st.result.found, [], "aucun espion démasqué");
+    assert.strictEqual(st.result.status, "final", "rien à juger"); assert.deepStrictEqual(st.result.guesses, []);
+    // points : chaque agent a voté une fois sur un espion, les deux espions restent cachés (+1)
+    assert.deepStrictEqual(st.result.points, { [R.S1.id]: 1, [R.S2.id]: 1, [R.A1.id]: 1, [R.A2.id]: 1, [R.A3.id]: 1, [R.A4.id]: 1 });
+    assert.deepStrictEqual(st.totals, { found: 0, hidden: 2 });
+    assert.strictEqual((await act(code, ps[0], "next")).status, 200);
+  }
+  // égalité entre espions seulement, derrière un agent : tout le palier est démasqué (Undercover puis Spyfall)
+  for (const mode of ["undercover", "spyfall"]) {
+    const { code, ps } = await setup(mode, 6);
+    await playTalk(code, ps, mode);
+    const { R } = await rolesK(code, ps);
+    const st = await castBallots(code, R, { S1: ["A1", "A2"], S2: ["A1", "A3"], A1: ["S1", "S2"], A2: ["A1", "S1"], A3: ["S1", "S2"], A4: ["A1", "S2"] });
+    const c = st.result.counts;
+    assert.deepStrictEqual([c[R.A1.id], c[R.S1.id], c[R.S2.id], c[R.A2.id], c[R.A3.id]], [4, 3, 3, 1, 1]);
+    assert.deepStrictEqual(st.result.accused.slice().sort(), [R.A1.id, R.S1.id, R.S2.id].sort());
+    assert.deepStrictEqual(st.result.found.slice().sort(), [R.S1.id, R.S2.id].sort());
+    assert.deepStrictEqual(st.result.tied, []);
+    if (mode === "undercover") {
+      assert.strictEqual(st.result.status, "final");
+      assert.deepStrictEqual(st.result.points, { [R.S1.id]: 0, [R.S2.id]: 0, [R.A1.id]: 2, [R.A2.id]: 1, [R.A3.id]: 2, [R.A4.id]: 1 });
+    } else {
+      assert.strictEqual(st.result.status, "pending"); assert.strictEqual(st.result.guesses.length, 2);
+    }
+  }
+}
+
+// ---------- 5. points par vote (Undercover, 6 joueurs) ----------
+async function pointsRound() {
+  const { code, ps } = await setup("undercover", 6);
+  await playTalk(code, ps, "undercover");
+  const { R } = await rolesK(code, ps);
+  const nm = (k) => nameOfIdx(ps, R[k]);
+  const st = await castBallots(code, R, { A1: ["S1", "A2"], A2: ["S1", "S2"], A3: ["S1", "A1"], A4: ["A1", "A2"], S1: ["A1", "A3"], S2: ["S1", "A3"] });
+  assert.strictEqual(st.result.status, "final");
+  const cnt = (k) => st.result.counts[R[k].id] || 0;
+  assert.deepStrictEqual(["S1", "A1", "A2", "A3", "S2", "A4"].map(cnt), [4, 3, 2, 2, 1, 0]);
+  assert.deepStrictEqual(st.result.accused.slice().sort(), [R.S1.id, R.A1.id].sort());
+  assert.deepStrictEqual(st.result.found, [R.S1.id]);
+  assert.deepStrictEqual(st.result.votes[R.A1.id], [R.S1.id, R.A2.id]);
+  const exp = { S1: 0, S2: 1, A1: 1, A2: 2, A3: 1, A4: 0 }; // agent : 1 point par vote sur un vrai espion ; espion : 1 s'il reste caché
+  Object.keys(exp).forEach((k) => assert.strictEqual(st.result.points[R[k].id], exp[k], "points " + k));
+  assert.deepStrictEqual(st.totals, { found: 1, hidden: 1 });
+  // journal : espions (démasqué ou non), accusé à tort, points > 0 seulement
+  const h = st.history[0];
+  assert.strictEqual(h.k, 2); assert.ok(h.pair);
+  assert.deepStrictEqual(h.spies.slice().sort(byName), [{ name: nm("S1"), found: true }, { name: nm("S2"), found: false }].sort(byName));
+  assert.deepStrictEqual(h.accused, [nm("A1")]);
+  assert.deepStrictEqual(h.points, { [nm("S2")]: 1, [nm("A1")]: 1, [nm("A2")]: 2, [nm("A3")]: 1 });
+  // tableau : points, manches jouées, fois espion
+  const boardOf = (state, k) => state.board.find((b) => b.name === nm(k));
+  assert.strictEqual(st.board.length, 6); assert.strictEqual(boardSum(st), 5);
+  st.board.forEach((b) => assert.strictEqual(b.played, 1));
+  assert.strictEqual(boardOf(st, "S1").spy, 1); assert.strictEqual(boardOf(st, "S2").spy, 1); assert.strictEqual(boardOf(st, "A2").spy, 0);
+  assert.strictEqual(st.board[0].name, nm("A2"), "A2 (2 points) en tête");
+  for (let i = 1; i < st.board.length; i++) assert.ok(st.board[i - 1].points >= st.board[i].points);
+  // 2e manche : les deux espions démasqués, 8 points d'agents ; les totaux s'additionnent
+  await okAct(code, ps[0], "next");
+  await playTalk(code, ps, "undercover");
+  const k2 = await rolesK(code, ps);
+  const fin = await castBallots(code, k2.R, BOTH_FOUND);
+  assert.deepStrictEqual(fin.result.found.slice().sort(), k2.S.map((p) => p.id).sort());
+  assert.strictEqual(sumVals(fin.result.points), 8);
+  assert.deepStrictEqual(fin.totals, { found: 3, hidden: 1 });
+  assert.strictEqual(boardSum(fin), 5 + 8);
+  fin.board.forEach((b) => assert.strictEqual(b.played, 2));
+  assert.strictEqual(fin.history.length, 2); assert.strictEqual(fin.history[1].n, 2);
+  assert.strictEqual(fin.board.reduce((t, b) => t + b.spy, 0), 4);
+}
+
+// ---------- 6. Spyfall : deux espions démasqués, deux réponses jugées une par une ----------
+async function twoFoundSpies() {
+  const { code, ps } = await setup("spyfall", 6);
+  await playTalk(code, ps, "spyfall");
+  const { d, R } = await rolesK(code, ps);
+  let st = await castBallots(code, R, BOTH_FOUND);
+  assert.strictEqual(st.result.status, "pending"); assert.strictEqual(st.result.points, null);
+  assert.deepStrictEqual(st.result.found.slice().sort(), d.spies.slice().sort());
+  assert.deepStrictEqual(st.result.guesses.map((g) => g.state), ["waiting", "waiting"]);
+  const J = await judgeP(code, ps);
+  assert.ok(!d.spies.includes(J.id)); assert.strictEqual(st.result.judgeId, J.id);
+  const agentNotJudge = R.A1.id === J.id ? R.A2 : R.A1;
+  // rejets
+  assert.strictEqual((await act(code, agentNotJudge, "guess", { target: R.S1.id, found: false })).status, 403);
+  assert.strictEqual((await act(code, R.S1, "guess", { target: R.S2.id, found: false })).status, 403, "un espion ne juge pas");
+  assert.strictEqual((await act(code, J, "guess", { target: R.S1.id, found: true })).status, 409, "bonne réponse avant le texte");
+  assert.strictEqual((await act(code, J, "guess", { found: false })).status, 400, "deux réponses en attente : il faut une cible");
+  assert.strictEqual((await act(code, agentNotJudge, "guessText", { text: "x" })).status, 403);
+  assert.strictEqual((await act(code, ps[0], "next")).status, 409, "next refusé tant que tout n'est pas jugé");
+  // A écrit sa réponse
+  await okAct(code, R.S1, "guessText", { text: "alphaGuess" });
+  assert.strictEqual((await act(code, R.S1, "guessText", { text: "encore" })).status, 409);
+  // B ne voit ni le texte de A, ni la réponse, ni aucun verdict
+  const vB = await view(code, R.S2); const jB = JSON.stringify(vB);
+  assert.ok(!jB.includes("alphaGuess")); assert.ok(!("answer" in vB.result)); assert.ok(!jB.includes('"ok"'));
+  assert.strictEqual(vB.result.guesses.find((g) => g.id === R.S1.id).state, "written");
+  assert.strictEqual(vB.result.guesses.find((g) => g.id === R.S2.id).state, "waiting");
+  assert.strictEqual(vB.result.guesses.find((g) => g.id === R.S1.id).text, undefined);
+  // un agent non juge ne voit pas non plus le texte (mais voit la réponse) ; le juge le voit
+  const vAg = await view(code, agentNotJudge); assert.ok(!JSON.stringify(vAg).includes("alphaGuess")); assert.ok(vAg.result.answer.name);
+  const vJ = await view(code, J); assert.strictEqual(vJ.result.guesses.find((g) => g.id === R.S1.id).text, "alphaGuess");
+  assert.strictEqual((await view(code, R.S1)).result.guesses.find((g) => g.id === R.S1.id).text, "alphaGuess", "l'auteur voit son texte");
+  // le juge valide A (Bonne réponse) ; B n'a encore rien écrit
+  assert.strictEqual((await act(code, J, "guess", { target: R.S2.id, found: true })).status, 409, "B n'a pas encore écrit");
+  st = await okAct(code, J, "guess", { target: R.S1.id, found: true });
+  assert.strictEqual(st.result.status, "pending", "B attend encore");
+  assert.strictEqual(st.result.guesses.find((g) => g.id === R.S1.id).ok, true);
+  assert.strictEqual((await act(code, J, "guess", { target: R.S1.id, found: false })).status, 409, "A déjà jugé");
+  assert.ok(!JSON.stringify(await view(code, R.S2)).includes('"ok"'), "B ne voit toujours aucun verdict");
+  assert.ok(!JSON.stringify(await view(code, R.S1)).includes('"ok"'), "A non plus avant la fin");
+  assert.strictEqual((await act(code, ps[0], "next")).status, 409);
+  // B écrit, le juge refuse (Mauvaise réponse)
+  await okAct(code, R.S2, "guessText", { text: "betaGuess" });
+  st = await okAct(code, J, "guess", { target: R.S2.id, found: false });
+  assert.strictEqual(st.result.status, "final");
+  assert.strictEqual(st.result.points[R.S1.id], 1); assert.strictEqual(st.result.points[R.S2.id], 0);
+  [R.A1, R.A2, R.A3, R.A4].forEach((p) => assert.strictEqual(st.result.points[p.id], 2));
+  assert.deepStrictEqual(st.totals, { found: 2, hidden: 0 });
+  // une fois final, tout se voit
+  const vB2 = await view(code, R.S2);
+  assert.ok(vB2.result.answer.name); assert.strictEqual(vB2.result.guesses.find((g) => g.id === R.S1.id).text, "alphaGuess"); assert.strictEqual(vB2.result.guesses.find((g) => g.id === R.S1.id).ok, true);
+  assert.strictEqual(vB2.result.guesses.find((g) => g.id === R.S2.id).ok, false);
+  assert.strictEqual(boardSum(st), 9);
+  const e = st.history[0];
+  assert.deepStrictEqual(e.spies.find((x) => x.name === nameOfIdx(ps, R.S1)), { name: nameOfIdx(ps, R.S1), found: true, guess: { text: "alphaGuess", ok: true } });
+  assert.deepStrictEqual(e.spies.find((x) => x.name === nameOfIdx(ps, R.S2)), { name: nameOfIdx(ps, R.S2), found: true, guess: { text: "betaGuess", ok: false } });
+  assert.strictEqual((await act(code, ps[0], "next")).status, 200);
+}
+
+// ---------- 7. manches annulées avec plusieurs espions ----------
+async function voidMulti() {
+  // un espion part pendant la parole (k = 2)
+  {
+    const { code, ps } = await setup("spyfall", 6);
+    const { R } = await rolesK(code, ps);
+    assert.strictEqual((await act(code, R.S2, "leave")).status, 200);
+    const watcher = ps.find((p) => p.id !== R.S2.id);
+    const st = await view(code, watcher);
+    assert.strictEqual(st.phase, "result"); assert.strictEqual(st.result.status, "void");
+    assert.strictEqual(st.result.void.reason, "spy-left"); assert.strictEqual(st.result.void.who, R.S2.id);
+    assert.strictEqual(st.result.points, null); assert.deepStrictEqual(st.result.guesses, []); assert.deepStrictEqual(st.result.found, []);
+    assert.deepStrictEqual(st.totals, { found: 0, hidden: 0 }); assert.deepStrictEqual(st.board, []);
+    assert.strictEqual(st.history.length, 1); assert.strictEqual(st.history[0].void, "spy-left"); assert.strictEqual(st.history[0].spies.length, 2);
+    assert.ok(st.history[0].spies.every((x) => x.found === false)); assert.ok(!("points" in st.history[0]));
+    assert.deepStrictEqual((await raw(code)).stats, {}, "aucune statistique");
+    assert.strictEqual((await act(code, watcher, "guessText", { text: "x" })).status, 409);
+    const host = ps.find((p) => p.id === st.hostId);
+    const nx = await act(code, host, "next"); assert.strictEqual(nx.status, 200, "5 joueurs restent : la manche suivante est possible");
+    assert.strictEqual(nx.json.state.spyCount, 1);
+  }
+  // un espion est retiré pendant le vote (k = 2), alors que des bulletins sont déjà déposés
+  {
+    const { code, ps } = await setup("spyfall", 6);
+    await playTalk(code, ps, "spyfall");
+    const { R } = await rolesK(code, ps);
+    const victim = ps[0].id === R.S1.id ? R.S2 : R.S1;
+    const friend = ps.find((p) => p.id !== ps[0].id && p.id !== victim.id);
+    await okAct(code, ps[0], "vote", { targets: [friend.id, victim.id] });
+    const st = await okAct(code, ps[0], "kick", { target: victim.id });
+    assert.strictEqual(st.result.status, "void"); assert.strictEqual(st.result.void.reason, "spy-kicked"); assert.strictEqual(st.result.void.who, victim.id);
+    assert.deepStrictEqual(st.result.votes, {}); assert.deepStrictEqual(st.result.counts, {}); assert.strictEqual(st.result.points, null);
+    assert.deepStrictEqual(st.board, []); assert.deepStrictEqual(st.totals, { found: 0, hidden: 0 });
+    assert.deepStrictEqual((await raw(code)).stats, {});
+    assert.strictEqual(st.history[0].void, "spy-kicked");
+    assert.strictEqual((await act(code, victim, "vote", { targets: [ps[0].id, ps[1].id] })).status, 403);
+  }
+  // un agent retiré ne change rien à la manche tant qu'il reste 3 joueurs
+  {
+    const { code, ps } = await setup("undercover", 6);
+    const { R } = await rolesK(code, ps);
+    const A = R.A1.id === ps[0].id ? R.A2 : R.A1;
+    await okAct(code, ps[0], "kick", { target: A.id });
+    assert.strictEqual((await view(code, ps[0])).phase, "talk");
+  }
+  // un espion démasqué part pendant le jugement : sa réponse compte fausse, la manche peut se terminer
+  {
+    const { code, ps } = await setup("spyfall", 6);
+    await playTalk(code, ps, "spyfall");
+    const { R } = await rolesK(code, ps);
+    await castBallots(code, R, BOTH_FOUND);
+    await okAct(code, R.S1, "guessText", { text: "va partir" });
+    assert.strictEqual((await act(code, R.S1, "leave")).status, 200);
+    const watcher = ps.find((p) => p.id !== R.S1.id);
+    let st = await view(code, watcher);
+    assert.strictEqual(st.result.status, "pending", "S2 est encore à juger");
+    assert.strictEqual(st.result.guesses.find((g) => g.id === R.S1.id).state, "judged");
+    assert.strictEqual(st.players.find((p) => p.id === R.S1.id).gone, "left");
+    const J = await judgeP(code, ps);
+    assert.ok(![R.S1.id, R.S2.id].includes(J.id));
+    await okAct(code, R.S2, "guessText", { text: "reste" });
+    st = await okAct(code, J, "guess", { target: R.S2.id, found: true });
+    assert.strictEqual(st.result.status, "final");
+    assert.strictEqual(st.result.points[R.S1.id], 0, "réponse du parti = fausse"); assert.strictEqual(st.result.points[R.S2.id], 1);
+    const e = st.history[0];
+    assert.deepStrictEqual(e.spies.find((x) => x.name === nameOfIdx(ps, R.S1)).guess, { text: "va partir", ok: false });
+    assert.strictEqual(e.k, 2);
+    assert.strictEqual(boardSum(st), sumVals(st.result.points));
+    const host = ps.find((p) => p.id === st.hostId);
+    assert.strictEqual((await act(code, host, "next")).status, 200);
+  }
+}
+
+// ---------- 8. le vote se réduit quand un joueur part ----------
+async function voteShrink() {
+  const { code, ps } = await setup("undercover", 6);
+  await playTalk(code, ps, "undercover");
+  const { R } = await rolesK(code, ps);
+  const X = R.A1.id === ps[0].id ? R.A2 : R.A1;                 // agent qui va partir (pas l'host)
+  const rest = [R.A1, R.A2, R.A3, R.A4].filter((p) => p.id !== X.id);
+  const V1 = rest[0], V2 = rest[1];
+  await okAct(code, V1, "vote", { targets: [X.id, R.S1.id] }); // nomme le futur parti
+  await okAct(code, V2, "vote", { targets: [R.S1.id, R.S2.id] });
+  await okAct(code, X, "vote", { targets: [R.S1.id, R.S2.id] });
+  assert.strictEqual((await view(code, ps[0])).voted.length, 3);
+  assert.strictEqual((await act(code, X, "leave")).status, 200);
+  const r = await raw(code);
+  assert.deepStrictEqual(Object.keys(r.votes), [V2.id], "ne restent que les bulletins complets qui ne nomment pas le parti");
+  const st = await view(code, V1);
+  assert.strictEqual(st.phase, "vote"); assert.strictEqual(st.votesNeeded, 2, "k reste 2 : 5 joueurs, 4 cibles possibles");
+  assert.deepStrictEqual(st.voted, [V2.id]); assert.deepStrictEqual(st.me.votes, []);
+  assert.strictEqual(st.roundIds.length, 6, "le parti reste dans roundIds");
+  assert.strictEqual((await act(code, V1, "vote", { targets: [X.id, R.S1.id] })).status, 400, "plus de vote contre le parti");
+  // les 4 autres complètent : le vote ferme à 5 bulletins de 2
+  const left = ps.filter((p) => p.id !== X.id);
+  let last;
+  for (const p of left) {
+    if (p.id === V2.id) continue;
+    last = await okAct(code, p, "vote", { targets: left.filter((o) => o.id !== p.id).slice(0, 2).map((o) => o.id) });
+  }
+  assert.strictEqual(last.phase, "result"); assert.strictEqual(Object.keys(last.result.votes).length, 5);
+  assert.strictEqual(sumVals(last.result.counts), 10);
+  assert.ok(!(X.id in last.result.counts));
+  const nx = await okAct(code, ps[0], "next"); assert.strictEqual(nx.spyCount, 1, "5 joueurs : 1 espion à la manche suivante");
+}
+
+// ---------- 9. anciens salons (forme d'avant les multi-espions) ----------
+function oldShape(r) {
+  const d = r.deal;
+  r.v = 1; r.deal = { draw: d.draw, spy: d.spies[0], first: d.first, ids: d.ids, target: d.target };
+  delete r.guesses; delete r.played; delete r.recordedDraw; delete r.log; delete r.stats; delete r.base; r.history = {};
+  Object.keys(r.votes || {}).forEach((id) => { r.votes[id] = r.votes[id][0]; });
+  return r;
+}
+async function legacyMulti() {
+  // (a) ancienne manche au vote : lue, complétée, jugée
+  {
+    const { code, ps } = await setup("spyfall", 4);
+    await playTalk(code, ps, "spyfall");
+    const ord = await rolesOf(code, ps);
+    const r = oldShape(await raw(code));
+    r.votes = { [ord[1].id]: ord[0].id };       // { a: "b" } : un seul id
+    r.guess = null;
+    await setRaw(code, r);
+    let v = await view(code, ord[1]);
+    assert.strictEqual(v.phase, "vote"); assert.strictEqual(v.spyCount, 1); assert.strictEqual(v.votesNeeded, 1);
+    assert.deepStrictEqual(v.me.votes, [ord[0].id]); assert.deepStrictEqual(v.voted, [ord[1].id]);
+    await okAct(code, ord[2], "vote", { target: ord[0].id });
+    const raw2 = await raw(code);
+    assert.deepStrictEqual(raw2.deal.spies, [ord[0].id]); assert.ok(!("spy" in raw2.deal)); assert.strictEqual(raw2.deal.k, 1);
+    assert.ok(!("guess" in raw2)); assert.deepStrictEqual(raw2.votes[ord[1].id], [ord[0].id]);
+    await okAct(code, ord[3], "vote", { target: ord[0].id });
+    v = await okAct(code, ord[0], "vote", { targets: [ord[1].id] });
+    assert.strictEqual(v.phase, "result"); assert.deepStrictEqual(v.result.found, [ord[0].id]); assert.strictEqual(v.result.status, "pending");
+    await okAct(code, ord[0], "guessText", { text: "ancien" });
+    const J = await judgeP(code, ps);
+    v = await okAct(code, J, "guess", { target: ord[0].id, found: true });
+    assert.strictEqual(v.result.status, "final"); assert.strictEqual(v.result.points[ord[0].id], 1); assert.strictEqual(v.history.length, 1);
+  }
+  // (b) ancienne manche au résultat, guess: null : le juge conclut à l'oral
+  {
+    const { code, ps } = await setup("spyfall", 4);
+    await playTalk(code, ps, "spyfall");
+    const ord = await rolesOf(code, ps);
+    await castVotes(code, ord, PAT[4].top);
+    const r = oldShape(await raw(code));
+    r.guess = null;
+    await setRaw(code, r);
+    let v = await view(code, ps[0]);                         // GET ne plante pas
+    assert.strictEqual(v.phase, "result"); assert.strictEqual(v.result.status, "pending");
+    assert.deepStrictEqual(v.result.spies, [ord[0].id]); assert.deepStrictEqual(v.result.found, [ord[0].id]);
+    assert.strictEqual(v.result.guesses.length, 1); assert.strictEqual(v.result.guesses[0].state, "waiting");
+    assert.ok(!("score" in v) && !("winner" in v.result));
+    assert.strictEqual((await act(code, ps[0], "next")).status, 409);
+    const J = await judgeP(code, ps);
+    assert.strictEqual(v.result.judgeId, J.id);
+    v = await okAct(code, J, "guess", { found: true });       // pas de cible ni de texte : verdict oral
+    assert.strictEqual(v.result.status, "final"); assert.strictEqual(v.result.points[ord[0].id], 1);
+    assert.strictEqual(v.history.length, 1); assert.deepStrictEqual(v.totals, { found: 1, hidden: 0 });
+    assert.strictEqual((await act(code, ps[0], "next")).status, 200);
+  }
+  // (b2) ancienne manche déjà jugée (guess: false) : lue telle quelle, la suivante démarre
+  {
+    const { code, ps } = await setup("spyfall", 4);
+    await playTalk(code, ps, "spyfall");
+    const ord = await rolesOf(code, ps);
+    await castVotes(code, ord, PAT[4].top);
+    const r = oldShape(await raw(code)); r.guess = false; await setRaw(code, r);
+    const v = await view(code, ps[0]);
+    assert.strictEqual(v.result.status, "final"); assert.strictEqual(v.result.points[ord[0].id], 0);
+    assert.strictEqual(v.history.length, 0, "une manche déjà conclue n'est pas enregistrée une seconde fois");
+    assert.strictEqual((await act(code, ps[0], "next")).status, 200);
+  }
+  // (c) ancienne manche en cours : l'espion est retiré -> annulée proprement
+  {
+    const s = await setupUntil("spyfall", 4, (r, d) => d.spies[0] !== r.hostId);
+    const r = oldShape(await raw(s.code)); await setRaw(s.code, r);
+    const sp = byId(s.ps, s.d.spies[0]);
+    const st = await okAct(s.code, s.ps[0], "kick", { target: sp.id });
+    assert.strictEqual(st.result.status, "void"); assert.strictEqual(st.result.void.reason, "spy-kicked"); assert.strictEqual(st.result.void.who, sp.id);
+    assert.strictEqual(st.history.length, 1); assert.strictEqual(st.history[0].void, "spy-kicked"); assert.deepStrictEqual(st.board, []);
+    assert.strictEqual((await act(s.code, s.ps[0], "next")).status, 200);
+  }
+  // (d) stats.wins, base {spy, agents}, anciennes entrées du journal
+  {
+    const room = legacyRoom("OLDL", "oldlog1", 4, {
+      stats: { l0: { name: "L0", played: 5, wins: 3, spy: 1 }, l1: { name: "L1", played: 5, wins: 1, spy: 2 } },
+      base: { spy: 1, agents: 2 }, history: {},
+      log: [
+        { n: 1, mode: "spyfall", winner: "agents", spyName: "L2", why: "caught", card: { name: "C1", anime: "A1" } },
+        { n: 2, mode: "spyfall", winner: "spy", spyName: "L2", why: "wrong", accusedName: "L1", card: { name: "C2", anime: "A2" } },
+        { n: 3, mode: "spyfall", winner: "spy", spyName: "L3", why: "guessed", card: { name: "C3", anime: "A3" } },
+        { n: 4, mode: "spyfall", winner: "agents", spyName: "L3", why: "missed", card: { name: "C4", anime: "A4" } },
+        { n: 5, mode: "spyfall", winner: "void", spyName: "L2", why: "spy-left", card: { name: "C5", anime: "A5" } },
+        { n: 6, mode: "undercover", winner: "spy", spyName: "L1", why: "tie", pair: { agents: { name: "a", univers: "u" }, spy: { name: "b", univers: "v" } } },
+      ],
+    });
+    await setRaw("OLDL", room);
+    const v = await view("OLDL", room.players[0]);           // ne plante pas
+    // base {spy:1, agents:2} + journal (caught, guessed, missed démasqués ; wrong, tie cachés ; la manche annulée ne compte pas)
+    assert.deepStrictEqual(v.totals, { found: 2 + 3, hidden: 1 + 2 });
+    assert.deepStrictEqual(v.board.map((b) => [b.name, b.played, b.points, b.spy]), [["L0", 5, 3, 1], ["L1", 5, 1, 2]]);
+    assert.ok(v.board.every((b) => !("wins" in b)));
+    assert.strictEqual(v.history.length, 6);
+    const H = v.history;
+    assert.deepStrictEqual(H[0].spies, [{ name: "L2", found: true }]); assert.deepStrictEqual(H[0].accused, []); assert.strictEqual(H[0].k, 1);
+    assert.deepStrictEqual(H[1].spies, [{ name: "L2", found: false }]); assert.deepStrictEqual(H[1].accused, ["L1"]);
+    assert.deepStrictEqual(H[2].spies, [{ name: "L3", found: true, guess: { text: "", ok: true } }]);
+    assert.deepStrictEqual(H[3].spies, [{ name: "L3", found: true, guess: { text: "", ok: false } }]);
+    assert.strictEqual(H[4].void, "spy-left"); assert.strictEqual(H[4].spies[0].found, false);
+    assert.deepStrictEqual(H[5].spies, [{ name: "L1", found: false }]);
+    H.forEach((h) => { assert.ok(!("winner" in h) && !("why" in h) && !("spyName" in h) && !("accusedName" in h)); assert.strictEqual(h.legacy, true); });
+    const st = await okAct("OLDL", room.players[0], "start");
+    assert.strictEqual(st.round, 3 + 6 + 1, "numéro de manche : ancien compteur (3) + journal (6) + 1");
+    assert.deepStrictEqual(st.totals, { found: 5, hidden: 3 });
+    const r2 = await raw("OLDL"); assert.deepStrictEqual(r2.base, { found: 2, hidden: 1 }); assert.ok(!("history" in r2));
+    Object.values(r2.stats).forEach((x) => assert.ok(!("wins" in x) && typeof x.points === "number"));
+  }
+}
+
+// ---------- 10. aucune fuite avant le résultat ----------
+async function noLeaks() {
+  for (const mode of ["spyfall", "undercover"]) {
+    const { code, ps } = await setup(mode, 6);
+    const { S, A } = await rolesK(code, ps);
+    const checkAll = async (label) => {
+      for (const p of ps) {
+        const v = await view(code, p);
+        const c = JSON.parse(JSON.stringify(v)); delete c.totals; delete c.history; // totaux et manches finies (vides ici) portent « found »
+        const j = JSON.stringify(c);
+        assert.ok(!j.includes('"spies"') && !j.includes('"found"') && !j.includes('"result"') && !j.includes('"spyId"') && !j.includes('"guesses"'), label + " " + p.id);
+        assert.ok(!("votes" in v) && !("counts" in v) && !("result" in v));
+        assert.deepStrictEqual(v.history, []);
+        for (const w of ["allies", "ally", "partner", "teammates", "otherSpies"]) assert.ok(!j.includes('"' + w + '"'), w);
+        // un bulletin ne sort que dans me.votes, et uniquement le sien
+        const seen = [];
+        (function walk(o, path) { if (o && typeof o === "object") for (const k of Object.keys(o)) { if (k === "votes") seen.push(path); walk(o[k], path + "." + k); } })(c, "");
+        assert.ok(seen.every((x) => x === ".me"), "votes hors me : " + seen);
+        v.players.forEach((q) => assert.deepStrictEqual(Object.keys(q).sort(), ["gone", "id", "name", "online"]));
+      }
+      const anon = (await call("GET", null, { code })).json;
+      assert.ok(!anon.me && !JSON.stringify(anon).includes('"card"'));
+    };
+    await checkAll(mode + " talk");
+    // les cartes des espions : même forme, aucune information sur les complices
+    const views = []; for (const p of ps) views.push(await view(code, p));
+    const cardOf = (p) => views[ps.indexOf(p)].me.card;
+    if (mode === "spyfall") {
+      S.forEach((p) => { assert.deepStrictEqual(Object.keys(cardOf(p)).sort(), ["cat", "kind", "spy", "theme"]); assert.strictEqual(cardOf(p).spy, true); assert.ok(!("name" in cardOf(p))); });
+      assert.deepStrictEqual(cardOf(S[0]), cardOf(S[1]));
+      A.forEach((p) => assert.deepStrictEqual(Object.keys(cardOf(p)).sort(), ["anime", "cat", "name", "spy"]));
+    } else {
+      [...S, ...A].forEach((p) => assert.deepStrictEqual(Object.keys(cardOf(p)).sort(), ["anime", "cat", "name"]));
+      assert.deepStrictEqual(cardOf(S[0]), cardOf(S[1])); assert.notDeepStrictEqual(cardOf(S[0]), cardOf(A[0]));
+      const strip = (v) => { const c = JSON.parse(JSON.stringify(v)); delete c.me; return c; };
+      assert.strictEqual(shape(strip(views[ps.indexOf(S[0])])), shape(strip(views[ps.indexOf(A[0])])));
+    }
+    await playTalk(code, ps, mode);
+    await okAct(code, ps[0], "vote", { targets: [ps[1].id, ps[2].id] });
+    await okAct(code, ps[3], "vote", { targets: [ps[1].id, ps[4].id] });
+    await checkAll(mode + " vote");
+    assert.deepStrictEqual((await view(code, ps[1])).me.votes, []);
+  }
 }
 
 (async () => {
@@ -1284,6 +1913,16 @@ async function historyWhy() {
   await section("round numbering survives lobby (F2)", roundNumbering);
   await section("history why (F12)", historyWhy);
   await section("error reasons", reasons);
+  await section("spy count 3/5/6/10/11/15 + deal", spyCountRule);
+  await section("15 players max", maxPlayers);
+  await section("ballots at 6 players", ballots6);
+  await section("who is found: foundSet table + ties", foundRules);
+  await section("points per vote (6p undercover)", pointsRound);
+  await section("spyfall: 2 found spies, independent guesses", twoFoundSpies);
+  await section("void rounds with several spies", voidMulti);
+  await section("vote shrinks when a player leaves", voteShrink);
+  await section("legacy single-spy rooms upgrade", legacyMulti);
+  await section("no leaks before the result", noLeaks);
   console.log(failed ? "\n" + failed + " section(s) FAILED" : "\nALL GREEN");
   process.exit(failed ? 1 : 0);
 })();

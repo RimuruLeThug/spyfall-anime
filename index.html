@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capsule Inc : Spyfall et Undercover en ligne, les jeux d'espion gratuits entre potes</title>
 <meta name="google-site-verification" content="FXNucFOmjgJsSqCRxr1B4mwXIPBhR-nKRSwwFx9r3So">
-<meta name="description" content="Capsule Inc réunit deux jeux d'espion à jouer entre potes sur Discord : Spyfall version anime (lieux, objets, groupes, personnages d'animés, champions de League of Legends) et Undercover. Gratuit, sans compte, de 3 à 5 joueurs.">
+<meta name="description" content="Capsule Inc réunit deux jeux d'espion à jouer entre potes sur Discord : Spyfall version anime (lieux, objets, groupes, personnages d'animés, champions de League of Legends) et Undercover. Gratuit, sans compte, de 3 à 15 joueurs.">
 <link rel="canonical" href="https://spyfall-anime.vercel.app/">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
@@ -46,7 +46,7 @@
   "@type": "WebApplication",
   "name": "Capsule Inc",
   "url": "https://spyfall-anime.vercel.app/",
-  "description": "Deux jeux d'espion à jouer entre amis sur Discord : Spyfall version anime et Undercover. Sans compte, de 3 à 5 joueurs.",
+  "description": "Deux jeux d'espion à jouer entre amis sur Discord : Spyfall version anime et Undercover. Sans compte, de 3 à 15 joueurs.",
   "applicationCategory": "GameApplication",
   "genre": "Jeu de déduction sociale",
   "inLanguage": "fr",
@@ -181,13 +181,13 @@ input:focus,textarea:focus{border-color:var(--brand-ink);outline:3px solid var(-
 input::placeholder,textarea::placeholder{color:var(--off-ink)}
 textarea{min-height:120px;resize:vertical}
 #j-code{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;line-height:1.2;padding:13px 22px 11px;font:800 1rem var(--display);cursor:pointer;background:var(--brand);color:var(--on-brand);box-shadow:0 3px 0 var(--brand-lip);transition:transform .15s var(--ease),background-color .15s,border-color .15s}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;line-height:1.2;padding:13px 22px 11px;font:800 1rem var(--display);cursor:pointer;background:var(--brand);color:var(--on-brand);box-shadow:0 3px 0 var(--brand-lip);transition:transform .15s var(--ease),background-color .15s,border-color .15s}
 .btn:hover{background:var(--brand-hi)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brand-lip)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--seam);box-shadow:0 2px 0 var(--lip)}
 .btn.ghost:active,.btn.choice:active,.vote:active{box-shadow:0 1px 0 var(--lip)}
 .btn.ghost:hover{border-color:var(--brand-ink);background:var(--brand-soft)}
-.btn.small{padding:9px 14px 7px;font-size:.875rem;border-radius:999px}
+.btn.small{min-height:44px;padding:9px 14px 7px;font-size:.875rem;border-radius:999px}
 .btn.danger:not(:disabled){background:var(--danger);color:var(--on-danger);box-shadow:0 3px 0 color-mix(in srgb,var(--danger) 62%,var(--gloss-shade))}.btn.danger:not(:disabled):hover{background:color-mix(in srgb,var(--danger) 86%,var(--gloss-shade))}.btn.danger:not(:disabled):active{box-shadow:0 1px 0 color-mix(in srgb,var(--danger) 62%,var(--gloss-shade))}
 .btn .ico{flex:none}
 .btn.choice{flex:1 1 160px;background:var(--machine);color:var(--ink);border:2px solid var(--edge);box-shadow:0 2px 0 var(--lip)}
@@ -402,7 +402,7 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
   .top.in-room .status{order:3;flex:1 0 100%;flex-wrap:nowrap;min-width:0}
   .top.in-room .status>span:first-child{min-width:0;flex:0 1 auto}
   .top.in-room #s-name{max-width:100%}
-  .top.in-room .snd{width:36px;height:36px}
+  .top.in-room .snd{width:44px;height:44px}
   .panel,.showcase{padding:18px}
   .panel{padding-top:26px}
   :root{--tex-rivets:var(--tex-rivets-top)}
@@ -417,6 +417,7 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 .seat::before{content:"No. " counter(seat);flex:none;min-width:3.4em}
 .seat{counter-increment:seat;display:flex;align-items:center;gap:12px;border:1px solid var(--seam);border-radius:12px;padding:10px 14px;background:var(--machine);min-height:52px}
 .seat .capsule{--cs:28px;margin:-4px 0}
+.seats.many .seat .capsule{--cs:22px;margin:-2px 0}
 .seat.empty{border-style:dashed;color:var(--muted)}
 .seat b{font-weight:800}
 .tag{margin-left:auto;font-family:var(--display);font-size:.8rem;line-height:1.3;font-weight:800;color:var(--muted);border:1px solid var(--seam-hi);border-radius:999px;padding:3px 10px 1px;white-space:nowrap}
@@ -509,10 +510,37 @@ li.confirm{list-style:none}
 .field-foot .hint{font-size:.8rem;min-height:1.2em}
 .counter.max{color:var(--ink);font-weight:800}
 .counter{font-size:.8rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.seat .btn.small{margin-left:0;padding:5px 10px 3px}
+.seat .btn.small{margin-left:0;padding:5px 10px 3px;flex:none;white-space:nowrap}
 .seat .tags{margin-left:auto}
 .seat.off{color:var(--muted)}
 .seat.off .capsule{opacity:.5}
+.spies-line{font-family:var(--display);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+#l-spies-hint{margin-top:-6px}
+.seats li.confirm{grid-column:1/-1}
+.seat.more{grid-column:1/-1;counter-increment:none}
+.seat.more::before{content:none}
+.seats.many .seat{padding:8px 10px;gap:8px;min-height:46px}
+.seat .btn.small{min-height:44px}
+@media(max-width:400px){.seat{gap:6px}.seat::before{min-width:0}.seat .btn.small{padding:5px 8px 3px;font-size:.8rem}.seat .capsule{display:none}.seat b{overflow-wrap:break-word}}
+@media (min-width:560px){.seats.many{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vote-grid.many{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.vote-grid.many .vote{padding:9px 8px;font-size:.9rem}
+@media (max-width:520px){.vote-grid.many{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vote:disabled{opacity:.6;cursor:default}
+.res-rows{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.res-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;border:1px solid var(--seam);border-radius:12px;padding:8px 12px;background:var(--machine);min-width:0}
+.res-rows li.gone{color:var(--muted)}
+.res-rows li.found{border:2px solid var(--seam-hi);padding:7px 11px}
+.res-name{font-weight:800;min-width:0;overflow-wrap:anywhere}
+.res-pts{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.3;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.res-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.rchip{border:1px solid var(--seam-hi);border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.rchip.spy{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.rchip.ok{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.jrow{display:flex;flex-direction:column;gap:8px;border:1px solid var(--seam);border-radius:12px;padding:12px;background:var(--machine);min-width:0}
+.jtext{font:800 1.05rem/1.4 var(--body);overflow-wrap:anywhere}
+#g-guess{display:flex;flex-direction:column;gap:10px}
+#g-guess[hidden]{display:none}
 .host-tools{background:var(--tex-rivets),repeating-linear-gradient(-45deg,var(--stripe-n) 0 6px,transparent 6px 12px) top/100% 6px no-repeat,var(--shell);border:1.5px solid var(--seam);box-shadow:0 3px 0 var(--lip);border-radius:var(--r);padding:20px 22px 14px}
 .host-tools[open]{padding-bottom:6px}
 .host-tools>summary{display:flex;align-items:center;gap:10px;font-weight:800}.host-tools>summary:hover{color:var(--brand-ink)}.host-tools .chev{flex:none;transition:transform .2s var(--ease)}.host-tools[open] .chev{transform:rotate(90deg)}
@@ -541,7 +569,7 @@ details.log>div{padding:0 12px 12px}
 #g-actions:not(:has(>:not([hidden]))){display:none}
 /* Accueil par mode, onglets, sélection des thèmes, réglages du salon, scores, son */
 .top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
-.snd{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--machine);border:1px solid var(--seam);color:var(--ink);cursor:pointer;padding:0}
+.snd{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--machine);border:1px solid var(--seam);color:var(--ink);cursor:pointer;padding:0}
 .tools{display:flex;align-items:center;gap:6px;flex:none}
 .snd:hover{border-color:var(--edge)}
 .snd[aria-pressed="true"] .s-off,.snd[aria-pressed="false"] .s-on{display:none}
@@ -591,7 +619,10 @@ table.board{width:100%;border-collapse:separate;border-spacing:0;background:var(
 table.board th,table.board td{padding:8px 12px;text-align:left;border-top:1px solid var(--seam);overflow-wrap:anywhere}
 table.board thead th{border-top:0;color:var(--muted);font-size:.8rem;font-weight:800}
 table.board td:nth-child(n+2),table.board th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.board tbody th{font-weight:800}
+table.board tbody th{font-weight:800;min-width:9ch}
+table.board thead th:nth-child(n+2){white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;vertical-align:bottom}
+@media (max-width:520px){table.board th,table.board td{padding:8px 6px}table.board th:first-child,table.board td:first-child{padding-left:10px}}
+@media (max-width:400px){table.board{font-size:.85rem}table.board th,table.board td{padding:8px 4px}table.board tbody th{min-width:10.5ch}table.board thead th{font-size:.72rem}}
 .board-box{display:flex;flex-direction:column;gap:10px}
 ol.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 ol.hist li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--seam);border-radius:12px;padding:10px 12px;background:var(--machine);min-width:0;overflow-wrap:anywhere}
@@ -659,7 +690,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         </div>
         <p class="err" id="c-err" role="alert"></p>
         <button class="btn big" type="submit" id="c-go">Créer le salon</button>
-        <p class="hint">Tu recevras un code de 4 lettres à envoyer à tes potes. De 3 à 5 joueurs.</p>
+        <p class="hint">Tu recevras un code de 4 lettres à envoyer à tes potes. De 3 à 15 joueurs.</p>
       </form>
 
       <form id="join" class="panel" role="tabpanel" aria-labelledby="tab-join" hidden>
@@ -756,7 +787,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
 
       <div class="showcase" id="showcase">
         <h1>Capsule Inc, les jeux d'espion entre potes</h1>
-        <p class="lead" id="h-lead">Chaque manche, tout le monde tire la même capsule : un <strong>lieu</strong>, un <strong>objet</strong>, un <strong>groupe</strong> ou un <strong>personnage</strong> tiré d'un animé. Sauf l'<strong>espion</strong>, qui tombe sur une capsule vide. Il y a aussi des thèmes <strong>League of Legends</strong>, <strong>personnalités</strong> et <strong>objets du quotidien</strong>.</p>
+        <p class="lead" id="h-lead">Chaque manche, tout le monde tire la même capsule : un <strong>lieu</strong>, un <strong>objet</strong>, un <strong>groupe</strong> ou un <strong>personnage</strong> tiré d'un animé. Sauf les <strong>espions</strong> (1 à 3 selon le nombre de joueurs), qui tombent sur une capsule vide. Il y a aussi des thèmes <strong>League of Legends</strong>, <strong>personnalités</strong> et <strong>objets du quotidien</strong>.</p>
         <div class="plastics" id="h-plastics" aria-label="Les capsules du labo">
           <div class="plastic" data-cat="L"><span class="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>Lieu</b><small>Un endroit d'un animé</small></div>
           <div class="plastic" data-cat="O"><span class="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>Objet</b><small>Un objet culte</small></div>
@@ -765,13 +796,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
           <div class="plastic"><span class="capsule clear" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span><span class="q">?</span></span><b>Espion</b><small>Sait seulement la catégorie</small></div>
         </div>
         <div class="howto" id="h-howto">
-          <div class="step"><span class="phase">Discussion</span><p>Chacun pose 2 questions, toujours dans le même ordre, et on y répond par oui ou par non. Pose des questions qui prouvent que tu sais, <strong>sans aider l'espion</strong>.</p></div>
-          <div class="step"><span class="phase">Vote</span><p>Le vote s'ouvre tout seul après les questions. Chacun vote contre un autre joueur, les votes s'affichent quand tout le monde a voté.</p></div>
-          <div class="step"><span class="phase">Résultat</span><p>Celui qui a le plus de voix est accusé. Égalité en tête ou innocent accusé : l'espion gagne. Démasqué, il a <strong>une seule chance</strong> de deviner la capsule.</p></div>
+          <div class="step"><span class="phase">Discussion</span><p>Chacun pose 2 questions, toujours dans le même ordre, et on y répond par oui ou par non. Pose des questions qui prouvent que tu sais, <strong>sans aider les espions</strong>. Il y a 1 espion de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15 : ils ne se connaissent pas.</p></div>
+          <div class="step"><span class="phase">Vote</span><p>Le vote s'ouvre tout seul après les questions. Chacun donne <strong>autant de votes qu'il y a d'espions</strong>, à des joueurs différents, et peut les changer tant que le vote est ouvert.</p></div>
+          <div class="step"><span class="phase">Résultat</span><p>Les joueurs les plus votés sont démasqués (égalité à la limite : démasqués seulement si ce sont tous des espions). Chaque agent gagne <strong>1 point par vote sur un vrai espion</strong>, chaque espion <strong>1 point s'il n'est pas démasqué</strong>. Un espion démasqué écrit sa devinette de la capsule : si l'host la valide, +1 point.</p></div>
         </div>
         <div id="h-other">
           <h2>Et le mode Undercover</h2>
-          <p>Tout le monde reçoit le même personnage, sauf un joueur qui en reçoit un autre très proche, et il ne le sait pas. Chacun donne un mot à son tour, deux tours, puis on vote. Animés, jeux vidéo et crossovers.</p>
+          <p>Tout le monde reçoit le même personnage, sauf les espions (1 à 3 selon le nombre de joueurs), qui en reçoivent un autre très proche sans le savoir. Chacun donne un mot à son tour, deux tours, puis on vote. De 3 à 15 joueurs, avec plus d'un espion dès 6 joueurs. Animés, jeux vidéo et crossovers.</p>
           <p class="hint"><a class="rules-link" href="/regles#undercover">Les règles de l'Undercover</a></p>
         </div>
         <p class="hint"><a class="rules-link" href="/regles">Toutes les règles du jeu</a> · <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Trouver des joueurs sur le Discord</a></p>
@@ -790,11 +821,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         <h3>Univers du mode Undercover</h3>
         <ul class="anime-names" id="under-names"></ul>
         <dl class="faq">
-          <div><dt>Combien de joueurs ?</dt><dd>De 3 à 5, chacun sur son téléphone ou son PC, en vocal sur Discord ou ailleurs. Pas besoin de partager son écran.</dd></div>
+          <div><dt>Combien de joueurs ?</dt><dd>De 3 à 15, chacun sur son téléphone ou son PC, en vocal sur Discord ou ailleurs. Pas besoin de partager son écran.</dd></div>
           <div><dt>Faut-il un compte ?</dt><dd>Non. Un pseudo suffit. Le salon et les pseudos sont effacés quelques heures après la dernière partie.</dd></div>
           <div><dt>Pas assez de joueurs ?</dt><dd>Rejoins le <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord de Capsule Inc</a> : poste ton code dans #cherche-joueurs et retrouve les autres dans un vocal Partie 1, 2 ou 3.</dd></div>
-          <div><dt>Comment marche le vote ?</dt><dd>Chacun vote contre un autre joueur. Celui qui a le plus de voix est accusé. S'il y a égalité en tête, personne n'est accusé et l'espion gagne.</dd></div>
-          <div><dt>C'est quoi le mode Undercover ?</dt><dd>Un deuxième mode de jeu : tout le monde a le même personnage, sauf un joueur qui en a un autre sans le savoir. Chacun donne deux mots, puis on vote. Tu le choisis en créant le salon.</dd></div>
+          <div><dt>Comment marche le vote ?</dt><dd>Il y a 1 espion de 3 à 5 joueurs, 2 de 6 à 10 et 3 de 11 à 15 (recalculé à chaque manche). Chacun donne autant de votes qu'il y a d'espions, à des joueurs différents, et peut les changer tant que le vote est ouvert. Les joueurs les plus votés sont démasqués ; s'il y a égalité à la limite, ils ne le sont que si ce sont tous des espions. Un agent marque 1 point par vote sur un vrai espion, un espion marque 1 point s'il n'est pas démasqué.</dd></div>
+          <div><dt>C'est quoi le mode Undercover ?</dt><dd>Un deuxième mode de jeu : tout le monde a le même personnage, sauf les espions (1, 2 ou 3 selon le nombre de joueurs) qui ont tous un autre personnage très proche, sans le savoir et sans se connaître. Chacun donne deux mots, puis on vote. Tu le choisis en créant le salon.</dd></div>
           <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et aux champions de League of Legends) et inspiré des parties de Sunroof Geeky et Reyd. Le nom Capsule Inc est un clin d'œil de fan à un manga culte, et le site reste non officiel.</dd></div>
         </dl>
       </div>
@@ -827,6 +858,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
           <h2 id="l-title">Joueurs</h2>
           <span class="net" id="l-net"></span>
         </div>
+        <p class="spies-line" id="l-spies" aria-live="polite"></p>
+        <p class="hint" id="l-spies-hint">1 espion de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15.</p>
         <ul class="seats" id="l-seats"></ul>
         <p class="err" id="l-err" role="alert"></p>
         <button class="btn" id="l-start" hidden>Lancer la partie</button>
@@ -913,7 +946,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         <p class="first" id="w-who">—</p>
 
         <form class="col" id="w-form" style="gap:12px" hidden>
-          <p class="hint">Donne un mot qui fait penser à ton personnage, sans le nommer. Pas trop précis : l'espion écoute, et c'est peut-être toi.</p>
+          <p class="hint" id="w-intro">Donne un mot qui fait penser à ton personnage, sans le nommer. Pas trop précis : les espions écoutent, et c'est peut-être toi.</p>
           <div class="field">
             <label for="w-word">Ton mot</label>
             <input id="w-word" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ton mot" aria-describedby="w-hint">
@@ -941,6 +974,15 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
 
       <div class="panel" id="p-result" hidden>
         <div id="result" class="col" style="gap:14px"></div>
+        <form id="g-guess" hidden novalidate>
+          <div class="field">
+            <label for="g-text">Ta réponse</label>
+            <input id="g-text" type="text" maxlength="60" autocomplete="off" placeholder="Ce que tu penses qu'il y a dans la capsule" aria-describedby="g-guess-hint">
+            <p class="hint" id="g-guess-hint">Écris ce que tu penses qu'il y a dans la capsule. Les autres espions ne verront pas ta réponse.</p>
+          </div>
+          <p class="err" id="g-guess-err" role="alert"></p>
+          <button class="btn" type="submit" id="g-guess-go">Envoyer ma réponse</button>
+        </form>
         <div class="score" id="score"></div>
         <div class="row" id="g-actions">
           <button class="dial" id="g-next" type="button" aria-describedby="g-few" hidden><span class="knob" aria-hidden="true"></span>Manche suivante</button>
@@ -948,7 +990,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         </div>
         <p class="hint" id="g-few" hidden></p>
         <p class="wait" id="g-wait" hidden></p>
-        <ul class="voted-list" id="tally" aria-label="Nombre de voix"></ul>
+        <ul class="res-rows" id="tally" aria-label="Résultat de chaque joueur"></ul>
         <ul class="ballots" id="ballots" aria-label="Les votes"></ul>
         <div id="board"></div>
         <details class="log" id="r-details">
@@ -1320,7 +1362,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   renderUnivers();
 
   // ---------- Mode de jeu ----------
-  var MODE_HINT={spyfall:"Tout le monde a la même capsule, sauf l'espion qui doit la deviner.",undercover:"Tout le monde a le même personnage, sauf un joueur qui en a un autre sans le savoir. Un mot chacun, puis on vote."};
+  var MODE_HINT={spyfall:"Tout le monde a la même capsule, sauf les espions (1 de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15) qui doivent la deviner.",undercover:"Tout le monde a le même personnage, sauf les espions (1 de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15) qui en ont un autre très proche sans le savoir. Un mot chacun, puis on vote."};
   function setMode(m){
     mode=m==="undercover"?"undercover":"spyfall";
     keep("spyfall-mode",mode);
@@ -1338,12 +1380,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   var CAP='<span class="capsule silver" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span>';
   var HOME={spyfall:{lead:$("h-lead").innerHTML,plastics:$("h-plastics").innerHTML,how:$("h-howto").innerHTML,other:$("h-other").innerHTML,uc:false}};
   HOME.undercover={
-    lead:'Chaque manche, tout le monde tire une capsule avec un <strong>personnage</strong> d\'animé ou de jeu vidéo. Presque tout le monde a le même, sauf un joueur, l\'<strong>espion</strong>, qui en a un autre <strong>très proche</strong> et qui ne le sait pas. À vous de le démasquer, sans trop en dire.',
+    lead:'Chaque manche, tout le monde tire une capsule avec un <strong>personnage</strong> d\'animé ou de jeu vidéo. Presque tout le monde a le même, sauf les <strong>espions</strong> (1 à 3 selon le nombre de joueurs), qui ont tous un autre personnage <strong>très proche</strong> sans le savoir et sans se connaître. À vous de les démasquer, sans trop en dire.',
     plastics:'<div class="plastic">'+CAP+'</div><div class="plastic">'+CAP+'</div><p class="plastics-cap">Deux capsules identiques : tu ne sais pas laquelle tu as.</p>',
-    how:'<div class="step"><span class="phase">Mots</span><p>À tour de rôle, chacun écrit <strong>un mot</strong> (ou une courte expression) qui fait penser à son personnage, sans le nommer. Deux tours. Pas trop précis : l\'espion écoute, et c\'est peut-être toi.</p></div>'
-      +'<div class="step"><span class="phase">Vote</span><p>Le vote s\'ouvre tout seul après les mots. Vote contre celui qui, pour toi, a un autre personnage. Les votes s\'affichent quand tout le monde a voté.</p></div>'
-      +'<div class="step"><span class="phase">Résultat</span><p>Celui qui a le plus de voix est accusé. Égalité en tête ou innocent accusé : l\'espion gagne. Démasqué, <strong>les agents gagnent</strong>. Les deux personnages sont révélés.</p></div>',
-    other:'<h2>Et le mode Spyfall</h2><p>Tout le monde a la même capsule : un lieu, un objet, un groupe ou un personnage. Sauf l\'espion, qui n\'a rien et doit deviner laquelle. On se pose des questions à oui ou non, puis on vote.</p><p class="hint"><a class="rules-link" href="/regles">Les règles du Spyfall</a></p>',
+    how:'<div class="step"><span class="phase">Mots</span><p>À tour de rôle, chacun écrit <strong>un mot</strong> (ou une courte expression) qui fait penser à son personnage, sans le nommer. Deux tours. Pas trop précis : les espions écoutent, et c\'est peut-être toi.</p></div>'
+      +'<div class="step"><span class="phase">Vote</span><p>Le vote s\'ouvre tout seul après les mots. Chacun donne autant de votes qu\'il y a d\'espions, sur ceux qui, pour toi, ont un autre personnage. Tu peux les changer tant que le vote est ouvert.</p></div>'
+      +'<div class="step"><span class="phase">Résultat</span><p>Les joueurs les plus votés sont démasqués (égalité à la limite : seulement si ce sont tous des espions). Un agent marque <strong>1 point par vote sur un vrai espion</strong>, un espion <strong>1 point s\'il n\'est pas démasqué</strong>. Les deux personnages sont révélés.</p></div>',
+    other:'<h2>Et le mode Spyfall</h2><p>Tout le monde a la même capsule : un lieu, un objet, un groupe ou un personnage. Sauf les espions, qui n\'ont rien et doivent deviner laquelle. On se pose des questions à oui ou non, puis on vote.</p><p class="hint"><a class="rules-link" href="/regles">Les règles du Spyfall</a></p>',
     uc:true
   };
   function renderHome(){
@@ -1491,6 +1533,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   function nameOf2(s,id){var p=s.players.filter(function(x){return x.id===id;})[0];return p?p.name:"Un joueur";}
   function roundPlayers(s){var ids=s.roundIds;return s.players.filter(function(p){return !p.gone||!ids||ids.indexOf(p.id)>=0;});}
+  function idOf(x){return x&&typeof x==="object"?x.id:x;}
+  function idList(a){return Array.isArray(a)?a.map(idOf):[];}
+  function spyK(s){return s.spyCount||(s.result&&s.result.spies&&s.result.spies.length)||1;}
+  function ptsTxt(n){return "+"+n+" point"+(n>1?"s":"");}
+  function spyWord(k){return k>1?k+" espions":"1 espion";}
+  function spyPrefix(k){return "Cette manche : "+k+" espion"+(k>1?"s":"")+". ";}
   function activeCount(s){return s.players.filter(function(p){return !p.gone;}).length;}
   function turns(s,q){var act=s.players.filter(function(p){return !p.gone;}),done=0;act.forEach(function(p){done+=Math.min(s.questions[p.id]||0,q);});return{done:done,total:q*act.length};}
 
@@ -1547,20 +1595,42 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     return{t:'<b>Mode Spyfall</b> · '+plural(C.pool(s.mask).length,"capsule","capsules")+' dans le labo.',label:th.length>1?"Voir les "+th.length+" thèmes":"Voir le thème",chips:th,aria:"Thèmes en jeu",w:w};
   }
   // Scores de la salle et manches passées (depuis les données du serveur).
-  var WHY={tie:"Égalité au vote",guessed:"Démasqué, capsule devinée",missed:"Démasqué, capsule non devinée",caught:"Espion démasqué","spy-left":"Espion parti","spy-kicked":"Espion retiré",few:"Pas assez de joueurs"};
-  var WIN={spy:"L'espion gagne",agents:"Les agents gagnent",void:"Manche annulée"};
+  var WHY={"spy-left":"Espion parti","spy-kicked":"Espion retiré",few:"Pas assez de joueurs"};
   function boardHtml(s,idp){
     var b=s.board||[],hs=(s.history||[]).slice().reverse(),h='<div class="board-box">';
     if(b.length){
-      h+='<h3 class="board-t" id="'+idp+'-t">Scores de la salle</h3><table class="board" aria-labelledby="'+idp+'-t"><thead><tr><th scope="col">Joueur</th><th scope="col">Victoires</th><th scope="col">Fois espion</th></tr></thead><tbody>'
-        +b.map(function(r){return '<tr><th scope="row">'+esc(r.name)+'</th><td>'+r.wins+'</td><td>'+r.spy+'</td></tr>';}).join("")+'</tbody></table><p class="hint">Victoires : manches gagnées par le joueur, comme agent ou comme espion.</p>';
+      h+='<h3 class="board-t" id="'+idp+'-t">Scores de la salle</h3><table class="board" aria-labelledby="'+idp+'-t"><thead><tr><th scope="col">Joueur</th><th scope="col">Points</th><th scope="col">Manches</th><th scope="col">Fois espion</th></tr></thead><tbody>'
+        +b.map(function(r){return '<tr><th scope="row">'+esc(r.name)+'</th><td>'+(r.points||0)+'</td><td>'+(r.played||0)+'</td><td>'+(r.spy||0)+'</td></tr>';}).join("")+'</tbody></table><p class="hint">Points : 1 par vote sur un vrai espion ; pour un espion, 1 s\'il n\'est pas démasqué, 1 s\'il devine la capsule.</p>';
     }
     if(hs.length){
       h+='<details class="log"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>Manches passées ('+hs.length+')</span></summary><div><ol class="hist">'
         +hs.map(function(e){
           var what=e.pair?esc(e.pair.agents.name)+" / "+esc(e.pair.spy.name):(e.card?esc(e.card.name)+" ("+esc(e.card.anime)+")":"");
-          var v=e.winner==="void",wy=WHY[e.why],why=e.why==="wrong"?esc(e.accusedName||"?")+" accusé à tort":wy;
-          return '<li><span class="h-top">Manche '+e.n+' · '+(e.mode==="undercover"?"Undercover":"Spyfall")+(v?" · Manche annulée":"")+'</span><span class="h-sub">'+what+'</span><span class="h-sub">Espion : '+esc(e.spyName||"?")+(v?"":" · "+(WIN[e.winner]||""))+'</span>'+(why?'<span class="h-sub">'+why+'</span>':"")+'</li>';
+          var vr=e.void?(typeof e.void==="object"?e.void.reason:e.void):"",v=!!e.void,wy=v?WHY[vr]:"";
+          var subs="",nm=function(x){return typeof x==="string"?x:(x&&x.name)||"";},fnd=(e.found||[]).map(nm),gl=Array.isArray(e.guesses)?e.guesses:[];
+          var kk=e.k||(e.spies&&e.spies.length)||1,spn=(e.spies||[]).map(nm);
+          if(spn.length){
+            subs+='<span class="h-sub">'+(spn.length>1?"Espions : ":"Espion : ")+e.spies.map(function(x){
+              var n=nm(x),g=x&&typeof x==="object"?x.guess:null,gg=gl.filter(function(q){return nm(q)===n;})[0]||(g&&typeof g==="object"?g:null);
+              var gt=gg?gg.text:(typeof g==="string"?g:""),gok=gg&&typeof gg.ok==="boolean"?gg.ok:null,isF=x&&typeof x==="object"&&x.found!==undefined?!!x.found:fnd.indexOf(n)>=0;
+              var info="";
+              if(!v){
+                if(!isF)info=" (s'en sort)";
+                else if(gt)info=" (démasqué, a écrit « "+esc(gt)+" »"+(gok===true?", juste":gok===false?", faux":"")+")";
+                else if(gg&&gok!==null)info=gok?" (démasqué, capsule devinée)":" (démasqué, capsule ratée)";
+                else info=" (démasqué)";
+              }
+              return esc(n||"?")+info;
+            }).join(", ")+'</span>';
+          }
+          var acc=(e.accused||[]).map(nm).filter(function(n){return spn.indexOf(n)<0;});
+          if(!v&&acc.length)subs+='<span class="h-sub">Démasqués à tort : '+acc.map(esc).join(", ")+'</span>';
+          if(v&&e.who)subs+='<span class="h-sub">'+esc(e.who)+(e.void==="spy-kicked"||vr==="spy-kicked"?" a été retiré":(vr==="spy-left"?" a quitté la partie":" est parti"))+'</span>';
+          if(!v&&!e.legacy&&e.points){
+            var pe=Array.isArray(e.points)?e.points.map(function(x){return [x.name,x.points];}):Object.keys(e.points).map(function(k){return [k,e.points[k]];});
+            if(pe.length)subs+='<span class="h-sub">Points : '+pe.map(function(x){return esc(x[0])+" +"+x[1];}).join(", ")+'</span>';
+          }
+          return '<li><span class="h-top">Manche '+e.n+' · '+(e.mode==="undercover"?"Undercover":"Spyfall")+(kk>1?" · "+kk+" espions":"")+(v?" · Manche annulée":"")+'</span><span class="h-sub">'+what+'</span>'+subs+(wy?'<span class="h-sub">'+wy+'</span>':"")+'</li>';
         }).join("")+'</ol></div></details>';
     }
     return h+'</div>';
@@ -1570,7 +1640,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     $("l-code").textContent=s.code;
     $("l-title").textContent="Joueurs "+n+"/"+s.maxPlayers+(n>=s.maxPlayers?" · salon complet":"");
     s.players.forEach(function(p){h+=seat(p,s);});
-    for(var i=n;i<s.maxPlayers;i++)h+='<li class="seat empty">'+(i<s.minPlayers?"En attente d'un joueur":"Place libre")+'</li>';
+    for(var i=n;i<s.minPlayers&&i<s.maxPlayers;i++)h+='<li class="seat empty">En attente d\'un joueur</li>';
+    var rest=s.maxPlayers-Math.max(n,s.minPlayers);
+    if(rest>0)h+='<li class="seat empty more">Encore '+rest+' place'+(rest>1?'s':'')+' libre'+(rest>1?'s':'')+'</li>';
+    $("l-seats").className="seats"+(n>6?" many":"");
+    var kk=Math.max(1,Math.ceil(n/5));
+    $("l-spies").textContent=n+" joueur"+(n>1?"s":"")+" · "+spyWord(kk);
     setHtml($("l-seats"),h);
     var key=isHost?"h":"g";
     if(lobbyKey!==key){lobbyKey=key;if(isHost)syncFromRoom(s);}
@@ -1645,30 +1720,30 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function renderGame(s){
     var card=s.me&&s.me.card,c=card?C.catOf(card.cat):null;
     var ok=s.round+"|"+JSON.stringify(card||null),res=s.phase==="result"?s.result:null;
-    var ck=ok+"|"+(!res?"":(res.winner===null&&!res.void?"p":"d"));
+    var resPend=!!(res&&res.status==="pending"&&!res.void),sk=spyK(s),ck=ok+"|"+(!res?"":(resPend?"p":"d"));
     if(cardKey!==ck){
       cardKey=ck;
-      var decided=res&&(res.winner!==null||res.void),revealSpy=!!(card&&card.spy&&decided&&res.answer),rc=revealSpy?C.catOf(res.answer.cat):null;
+      var decided=res&&!resPend,revealSpy=!!(card&&card.spy&&decided&&res.answer),rc=revealSpy?C.catOf(res.answer.cat):null;
       capView=revealSpy?{spy:false,cat:res.answer.cat}:card;
       var uc0=s.mode==="undercover",note="",memoDim="";
       if(card&&card.spy){
-        if(!res)note="Cette manche, c'est "+spyHint(card,c)+". Écoute, bluffe et devine "+(c.art==="une"?"laquelle":"lequel")+".";
-        else if(res.winner===null&&!res.void)note="Cette manche, c'est "+spyHint(card,c)+".";
-        else note="Tu étais l'espion de cette manche.";
-        memoDim=(res&&(res.winner!==null||res.void))?"tu étais l'espion de cette manche":spyHint(card,c);
+        if(!res)note="Cette manche, c'est "+spyHint(card,c)+". Écoute, bluffe et devine "+(c.art==="une"?"laquelle":"lequel")+"."+(sk>1?" Tu ne sais pas qui sont les autres.":"");
+        else if(resPend)note="Cette manche, c'est "+spyHint(card,c)+".";
+        else note=sk>1?"Tu étais espion cette manche.":"Tu étais l'espion de cette manche.";
+        memoDim=(res&&!resPend)?(sk>1?"tu étais espion cette manche":"tu étais l'espion de cette manche"):spyHint(card,c);
       }else if(card&&uc0){
-        note=!res?"Un des joueurs a un personnage différent, et il ne le sait peut-être même pas : ça peut être toi.":(s.me.id===res.spyId?"Tu avais l'autre personnage : l'espion, c'était toi.":"Tu avais le personnage des agents.");
+        note=!res?(sk>1?sk+" joueurs ont un autre personnage (le même entre eux), et ils ne le savent peut-être pas : ça peut être toi.":"Un des joueurs a un personnage différent, et il ne le sait peut-être même pas : ça peut être toi."):(idList(res.spies).indexOf(s.me.id)>=0?"Tu avais l'autre personnage : tu étais espion.":"Tu avais le personnage des agents.");
         memoDim=res?note:"";
       }
       $("ticket").innerHTML=!card?"":revealSpy
-        ? '<span class="ticket-sub">Tu étais l\'espion</span><span class="ticket-note">La capsule était</span><span class="ticket-name">'+esc(res.answer.name)+'</span><span class="ticket-sub" data-cat="'+res.answer.cat+'"><span class="dot" aria-hidden="true"></span>'+rc.label+' · '+esc(res.answer.anime)+'</span>'
+        ? '<span class="ticket-sub">'+(sk>1?"Tu étais espion cette manche":"Tu étais l\'espion")+'</span><span class="ticket-note">La capsule était</span><span class="ticket-name">'+esc(res.answer.name)+'</span><span class="ticket-sub" data-cat="'+res.answer.cat+'"><span class="dot" aria-hidden="true"></span>'+rc.label+' · '+esc(res.answer.anime)+'</span>'
         : card.spy
-        ? '<span class="ticket-name">Tu es l\'espion</span><span class="ticket-sub"><span class="dot clear" aria-hidden="true"></span>Capsule vide</span><p class="ticket-note">'+note+'</p>'
+        ? '<span class="ticket-name">'+(sk>1?"Tu es un des "+sk+" espions":"Tu es l\'espion")+'</span><span class="ticket-sub"><span class="dot clear" aria-hidden="true"></span>Capsule vide</span><p class="ticket-note">'+note+'</p>'
         : '<span class="ticket-name">'+esc(card.name)+'</span><span class="ticket-sub" data-cat="'+card.cat+'"><span class="dot" aria-hidden="true"></span>'+c.label+' · '+esc(card.anime)+'</span>'+(note?'<p class="ticket-note">'+note+'</p>':"");
       $("memo-card").innerHTML=!card?"":revealSpy
-        ? 'Tu étais l\'espion <span class="dim">·</span> <span class="dim">La capsule : </span>'+esc(res.answer.name)
+        ? (sk>1?"Tu étais espion cette manche":"Tu étais l\'espion")+' <span class="dim">·</span> <span class="dim">La capsule : </span>'+esc(res.answer.name)
         : card.spy
-        ? 'Tu es l\'espion <span class="dim">·</span> <span class="dim">'+memoDim+'</span>'
+        ? (sk>1?"Tu es un des "+sk+" espions":"Tu es l\'espion")+' <span class="dim">·</span> <span class="dim">'+memoDim+'</span>'
         : (uc0&&String(card.name).toLowerCase()===String(card.anime).toLowerCase()?esc(card.name)+' <span class="dim">·</span> <span class="dim">univers '+esc(card.anime)+'</span>':esc(card.name)+' <span class="dim">·</span> <span class="dim">'+(uc0?"":c.label+' · ')+esc(card.anime)+'</span>')+(memoDim?' <span class="dim">·</span> <span class="dim">'+memoDim+'</span>':"");
       setOpen($("capsule").classList.contains("open"));
     }
@@ -1728,16 +1803,16 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       act("answer",{yes:k==="ans1"},err).catch(function(){}).then(function(){b.disabled=false;});
     }else if(k.indexOf("kick:")===0){
       var id=k.slice(5),name=nameOf(id);
-      confirmStep(b.closest("li"),"Retirer "+name+" de la partie ? "+name+" ne pourra pas revenir avant le retour au salon. Si c'était l'espion, la manche est annulée.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-ht="'+k+'"]',true);
+      confirmStep(b.closest("li"),"Retirer "+name+" de la partie ? "+name+" ne pourra pas revenir avant le retour au salon. Si c'était un espion, la manche est annulée.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-ht="'+k+'"]',true);
     }else if(k==="lobby"){
-      var r=s.result,inRound=s.phase!=="result"||(r&&r.winner===null);
-      if(inRound)confirmStep(b,"Ramener tout le monde au salon ? La manche en cours est abandonnée. Le score est gardé.","Retour au salon",function(){return goLobby(err);},'[data-ht="lobby"]');
+      var r=s.result,inRound=s.phase!=="result"||(r&&r.status==="pending"&&!r.void);
+      if(inRound)confirmStep(b,"Ramener tout le monde au salon ? La manche en cours est abandonnée. Les points sont gardés.","Retour au salon",function(){return goLobby(err);},'[data-ht="lobby"]');
       else goLobby(err).catch(function(){});
     }
   };
   $("g-quit").onclick=function(){
     var b=this,code=state?state.code:"";
-    confirmStep(b,"Quitter la partie ? Ta place reste réservée : reviens avec le code "+code+" et le même pseudo. Si l'espion part en pleine manche, ou s'il reste moins de 3 joueurs, la manche est annulée pour tout le monde."+(state&&state.mode==="undercover"?" L'espion, c'est peut-être toi.":""),"Quitter la partie",function(){
+    confirmStep(b,"Quitter la partie ? Ta place reste réservée : reviens avec le code "+code+" et le même pseudo. Si un espion part en pleine manche, ou s'il reste moins de 3 joueurs, la manche est annulée pour tout le monde."+(state&&state.mode==="undercover"?" Un espion, c'est peut-être toi.":""),"Quitter la partie",function(){
       return act("leave").catch(function(){}).then(function(){leaveLocal(true);});
     },"#g-quit");
   };
@@ -1762,7 +1837,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     // formulaire de question
     $("t-ask").hidden=!mine;
     if(askKey!==s.round+"|"+s.asks.length){askKey=s.round+"|"+s.asks.length;askTarget=null;$("ask-q").value="";$("ask-err").textContent="";}
-    if(mine)setHtml($("ask-grid"),askButtons(s,me.id));
+    if(mine){$("ask-grid").className="vote-grid"+(s.players.length>7?" many":"");setHtml($("ask-grid"),askButtons(s,me.id));}
     // question en attente de réponse
     $("t-pending").hidden=!pend;
     if(pend){
@@ -1775,7 +1850,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var q=s.questionsPerPlayer,tn=turns(s,q);
     $("t-cap-hint").hidden=capSeen(s);
     setHtml($("t-count"),orderChips(s,q));
-    $("t-rule").textContent="Le premier est tiré au sort, puis on suit l'ordre du salon. Chacun pose "+q+" questions, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en même temps.";
+    $("t-rule").textContent=spyPrefix(spyK(s))+"Le premier est tiré au sort, puis on suit l'ordre du salon. Chacun pose "+q+" questions, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en même temps.";
     $("t-log").innerHTML=qaLog(s);$("t-log").hidden=!s.asks.length&&!!s.pending;
   }
   function wordLog(s,labelId){
@@ -1809,7 +1884,9 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var q=s.questionsPerPlayer||2,tn=turns(s,q);
     $("w-cap-hint").hidden=capSeen(s);
     setHtml($("w-count"),orderChips(s,q));
-    $("w-rule").textContent="Le premier est tiré au sort, puis on suit l'ordre du salon. "+q+" tours chacun, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en vocal.";
+    var wi=$("w-intro"),wt="Donne un mot qui fait penser à ton personnage, sans le nommer. Pas trop précis : "+(spyK(s)>1?"les espions écoutent":"l'espion écoute")+", et c'est peut-être toi.";
+    if(wi.textContent!==wt)wi.textContent=wt;
+    $("w-rule").textContent=spyPrefix(spyK(s))+"Le premier est tiré au sort, puis on suit l'ordre du salon. "+q+" tours chacun, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en vocal.";
     setHtml($("w-log"),wordLog(s));
   }
   $("w-form").onsubmit=function(e){
@@ -1855,14 +1932,36 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   $("pend-buttons").onclick=onAnswer;
 
+  var voteDraft=[],voteKey=null,voteMsg="",voting=false;
+  function sameSet(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0;});}
+  function namesAnd(ids){var n=ids.map(function(id){return "<b>"+esc(nameOf(id))+"</b>";});return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" et "+n[n.length-1];}
   function renderVote(s){
-    var h="",mine=s.me&&s.me.vote;
-    s.players.forEach(function(p){if((s.me&&p.id===s.me.id)||p.gone)return;h+='<button class="vote'+(mine===p.id?" chosen":"")+'" data-t="'+p.id+'" aria-pressed="'+(mine===p.id)+'">'+(mine===p.id?CHECK:'')+esc(p.name)+(mine===p.id?'<small>Ton vote</small>':'')+'</button>';});
-    setHtml($("vote-grid"),h);
+    var me=s.me||{},need=s.votesNeeded||1,srv=me.votes||[],key=s.round+"|"+need;
+    if(voteKey!==key){voteKey=key;voteDraft=srv.slice();voteMsg="";}
+    var ok=s.players.filter(function(p){return !p.gone&&p.id!==me.id;}).map(function(p){return p.id;});
+    voteDraft=voteDraft.filter(function(id){return ok.indexOf(id)>=0;});
+    var h="";
+    s.players.forEach(function(p){
+      if(ok.indexOf(p.id)<0)return;
+      var on=voteDraft.indexOf(p.id)>=0;
+      h+='<button type="button" class="vote'+(on?" chosen":"")+'" data-t="'+p.id+'" aria-pressed="'+on+'">'+(on?CHECK:'')+esc(p.name)+(on?'<small>Ton vote</small>':'')+'</button>';
+    });
+    var g=$("vote-grid");g.className="vote-grid"+(ok.length>6?" many":"");
+    g.setAttribute("role","group");g.setAttribute("aria-label",need+" vote"+(need>1?"s":"")+" à donner");
+    setHtml(g,h);
     var uc=s.mode==="undercover";
-    $("v-hint").textContent=uc?"Vote contre le joueur qui, selon toi, n'a pas le même personnage. Le plus de voix est accusé ; égalité en tête : personne n'est accusé, l'espion gagne.":"Vote contre le joueur que tu crois espion. Le plus de voix est accusé ; égalité en tête : personne n'est accusé, l'espion gagne.";
-    $("v-mine").innerHTML=mine?"Ton vote : <b>"+esc(nameOf(mine))+"</b>. Tu peux encore changer tant que tout le monde n'a pas voté.":"Tu n'as pas encore voté.";
-    if(uc){/* T5: journal des mots */ $("v-log-title").textContent="Les mots de la manche";setHtml($("v-log"),wordLog(s,"v-log-title"));}
+    $("v-hint").textContent=need===1
+      ?(uc?"Vote contre le joueur qui n'a pas le même personnage : 1 point si tu as raison. Le plus de voix est démasqué ; égalité en tête : personne n'est démasqué.":"Vote contre le joueur que tu crois espion : 1 point si tu as raison. Le plus de voix est démasqué ; égalité en tête : personne n'est démasqué.")
+      :"Il y a "+need+" espions : donne "+need+" votes, à "+need+" joueurs différents"+(uc?", qui n'ont pas le même personnage":"")+". 1 point par vote sur un vrai espion. Les "+need+" joueurs les plus votés sont démasqués ; à égalité à la limite, ils ne le sont que si ce sont tous des espions.";
+    var n=voteDraft.length,complete=n>=need&&sameSet(voteDraft,srv)&&srv.length>=need,t;
+    if(voteMsg)t=esc(voteMsg);
+    else if(complete)t=(need>1?"Tes votes : ":"Ton vote : ")+namesAnd(voteDraft)+". Tu peux encore changer tant que tout le monde n'a pas voté.";
+    else if(n===0)t=(need>1?need+" votes à donner.":(srv.length>=need?"Tu n'as rien choisi.":"Tu n'as pas encore voté."))+(srv.length>=need?" Ton vote enregistré reste : "+namesAnd(srv)+".":"");
+    else if(n<need)t="Encore "+(need-n)+" vote"+(need-n>1?"s":"")+" à donner ("+n+"/"+need+")."+(srv.length>=need?" Ton vote enregistré reste : "+namesAnd(srv)+".":"");
+    else t="Envoi de tes votes…";
+    $("v-mine").innerHTML=t;
+    $("p-vote").querySelector("h2").textContent=need>1?"Qui sont les espions ?":"Qui est l'espion ?";
+    if(uc){$("v-log-title").textContent="Les mots de la manche";setHtml($("v-log"),wordLog(s,"v-log-title"));}
     else{$("v-log-title").textContent="Questions et réponses de la manche";setHtml($("v-log"),qaOl(s,"v-log-title"));}
     setHtml($("voted-list"),roundPlayers(s).map(function(p){
       var done=s.voted.indexOf(p.id)>=0,isMe=s.me&&p.id===s.me.id,lab;
@@ -1873,14 +1972,26 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       return '<li class="'+(done?"done":"")+'"><span class="'+dotCls(p)+'" aria-hidden="true"></span>'+lab+'</li>';
     }).join(""));
   }
-  var voting=false;
-  $("vote-grid").onclick=function(e){
-    var b=e.target.closest(".vote");if(!b||voting)return;
-    voting=true;
-    act("vote",{target:b.getAttribute("data-t")},null,{silent:true}).catch(function(err){
+  function sendVotes(){
+    var s=state;if(!s||s.phase!=="vote"||voting)return;
+    var need=s.votesNeeded||1;
+    if(voteDraft.length!==need||sameSet(voteDraft,(s.me&&s.me.votes)||[]))return;
+    voting=true;var sent=voteDraft.slice();
+    act("vote",{targets:sent},null,{silent:true}).catch(function(err){
       if(err.status===409&&(!state||state.phase!=="vote"))return;
-      toast(err.message);
-    }).then(function(){voting=false;});
+      voteDraft=((state&&state.me&&state.me.votes)||[]).slice();voteMsg="";
+      toast(err.message);if(state&&state.phase==="vote")renderVote(state);
+    }).then(function(){voting=false;if(state&&state.phase==="vote"&&!sameSet(voteDraft,sent))sendVotes();});
+  }
+  $("vote-grid").onclick=function(e){
+    var b=e.target.closest(".vote");if(!b||!state)return;
+    var s=state,need=s.votesNeeded||1,id=b.getAttribute("data-t"),i=voteDraft.indexOf(id);
+    voteMsg="";
+    if(need===1)voteDraft=[id];
+    else if(i>=0)voteDraft.splice(i,1);
+    else if(voteDraft.length>=need){voteMsg="Tu as déjà tes "+need+" votes : retire-en un pour changer.";renderVote(s);return;}
+    else voteDraft.push(id);
+    renderVote(s);sendVotes();
   };
 
   // Au résultat, la capsule du verdict part fermée et argentée, puis s'ouvre (voir reveal) ; si c'est déjà fait, elle est directement ouverte.
@@ -1907,70 +2018,123 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   function verdict(kind,big,text,cat,tag){return '<div class="verdict">'+capsuleMini(kind,cat)+'<div class="col" style="gap:4px">'+(tag?'<span class="verdict-tag">'+tag+'</span>':'')+'<h2 class="verdict-big" tabindex="-1" data-vh>'+big+'</h2><p>'+text+'</p></div></div>';}
   // Textes du résultat : jamais de genre imposé, et on s'adresse à toi quand tu es le joueur concerné.
-  function listNames(arr,meId){
-    var n=arr.map(function(p){return "<b>"+(p.id===meId?"toi":esc(p.name))+"</b>";});
+  // Toi passe en dernier (« X et toi »), ou en premier avec une majuscule (« Toi et X ») quand la liste ouvre une phrase.
+  function listNames(arr,meId,front){
+    var me=arr.filter(function(p){return p.id===meId;}),others=arr.filter(function(p){return p.id!==meId;});
+    var n=others.map(function(p){return "<b>"+esc(p.name)+"</b>";});
+    if(me.length)front?n.unshift("<b>Toi</b>"):n.push("<b>toi</b>");
     return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" et "+n[n.length-1];
+  }
+  // États du serveur : waiting | written | judged. Le texte n'arrive qu'au juge et à son auteur ; "written" suffit donc pour savoir qu'il est envoyé.
+  function gInfo(g){
+    var ok=typeof g.ok==="boolean"?g.ok:null,text=g.text||"",judged=g.state==="judged"||ok!==null;
+    return{id:g.id,ok:ok,judged:judged,text:text,oral:false,sent:judged||g.state==="written"||!!text};
+  }
+  function tiedIds(r){return idList(r.tied);}
+  function outcomeTitle(f,k){
+    if(k<=1)return f?"Espion démasqué":"L'espion s'en sort";
+    if(f>=k)return "Tous les espions démasqués";
+    if(!f)return "Aucun espion démasqué";
+    return f+" espion"+(f>1?"s":"")+" sur "+k+" démasqué"+(f>1?"s":"");
+  }
+  var gKey=null;
+  function judgeHtml(r,gs,alt){
+    var an=r.answer,h="";
+    if(an)h+='<div class="asked-card" data-cat="'+an.cat+'"><span class="qa-who">La capsule à comparer</span><b class="pair-name">'+esc(an.name)+'</b><span class="ticket-sub"><span class="dot" aria-hidden="true"></span>'+C.catOf(an.cat).label+' · '+esc(an.anime)+'</span></div>';
+    gs.forEach(function(g){
+      var n=esc(nameOf(g.id)),body;
+      if(g.judged)body='<span class="ans '+(g.ok?"yes":"no")+'">'+(g.ok?"Bonne réponse":"Mauvaise réponse")+'</span>'+(g.text?'<span class="jtext">« '+esc(g.text)+' »</span>':'');
+      else{
+        body=(g.text?'<span class="jtext">« '+esc(g.text)+' »</span>':(g.oral?'<span class="wait">Réponse donnée à voix haute.</span>':'<span class="wait">N\'a pas encore écrit sa réponse.</span>'))
+          +'<div class="row" data-anchor="verdict"><button class="btn choice yes" type="button" data-g="'+g.id+':1"'+(g.sent?'':' disabled')+'><svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg> Bonne réponse</button><button class="btn choice" type="button" data-g="'+g.id+':0"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg> Mauvaise réponse</button></div>';
+      }
+      h+='<div class="jrow"><span class="qa-who"><b>'+n+'</b></span>'+body+'</div>';
+    });
+    return h+'<p class="err" id="r-err" role="alert"></p>';
   }
   function renderResult(s){
     var r=s.result,me=s.me||{},uc=s.mode==="undercover",box=$("result");
-    var iSpy=me.id===r.spyId,iAcc=me.id===r.accusedId;
-    var done0=r.winner!==null,rkey=s.round+"|"+(done0?"d":"p");
+    var spies=idList(r.spies),found=idList(r.found),accused=idList(r.accused),k=spies.length||spyK(s),tied=tiedIds(r);
+    var foundSpies=found.filter(function(id){return spies.indexOf(id)>=0;}),hidden=spies.filter(function(id){return foundSpies.indexOf(id)<0;});
+    var wrong=accused.filter(function(id){return spies.indexOf(id)<0;});
+    var tiedNot=tied.filter(function(id){return accused.indexOf(id)<0&&found.indexOf(id)<0;});
+    var iSpy=spies.indexOf(me.id)>=0;
+    var pending=r.status==="pending"&&!r.void,done0=!pending,rkey=s.round+"|"+(pending?"p":"d");
+    // Tant qu'une réponse est en attente, seuls les espions démasqués sont nommés : les autres restent cachés.
+    if(pending){spies=foundSpies.slice();hidden=[];}
     revealNow=done0&&revealKey!==rkey;
-    var spyN="<b>"+esc(nameOf(r.spyId))+"</b>",accN="<b>"+esc(nameOf(r.accusedId))+"</b>";
+    var ob=function(a){return a.map(function(id){return {id:id,name:nameOf(id)};});};
     var ans=!uc&&r.answer?" La capsule était <em>"+esc(r.answer.name)+"</em> ("+esc(r.answer.anime)+").":"";
     var cat=uc?"P":(r.answer?r.answer.cat:"O"),h;
-    var inRound=(s.roundIds||[]).indexOf(me.id)>=0,tag=(!r.void&&r.winner!==null&&inRound)?(((r.winner==="spy")===iSpy)?"Victoire":"Défaite"):"";
+    var inRound=(s.roundIds||[]).indexOf(me.id)>=0,mp=r.points&&r.points[me.id];
+    var tag=(done0&&!r.void&&inRound&&typeof mp==="number")?ptsTxt(mp):"";
+    var gs=(r.guesses||[]).map(gInfo),myG=gs.filter(function(g){return g.id===me.id;})[0];
+    var judge=r.judgeId&&me.id===r.judgeId;
     if(r.void){
-      var why=r.void.reason==="spy-left"?(iSpy?"Tu as quitté la partie en pleine manche.":"L'espion, "+spyN+", a quitté la partie en pleine manche.")
-        :r.void.reason==="spy-kicked"?(iSpy?"L'host t'a retiré de la partie en pleine manche.":"L'host a retiré l'espion, "+spyN+", de la partie.")
+      var vw=r.void.who,vwp=vw&&s.players.filter(function(p){return p.id===vw;})[0],vwn=vwp?vwp.name:(vw||""),vn="<b>"+esc(vwn||"un joueur")+"</b>",iVw=!!vw&&(vw===me.id||(!vwp&&vw===me.name)),one=k<=1?"l'espion, ":"un des espions, ";
+      var why=r.void.reason==="spy-left"?(iVw?"Tu as quitté la partie en pleine manche.":one.charAt(0).toUpperCase()+one.slice(1)+vn+", a quitté la partie en pleine manche.")
+        :r.void.reason==="spy-kicked"?(iVw?"L'host t'a retiré de la partie en pleine manche.":"L'host a retiré "+one+vn+", de la partie.")
         :"Il ne reste pas assez de joueurs pour continuer la manche.";
       h=verdict("void","Manche annulée",why+" Personne ne marque."+ans,cat);
-    }else if(r.winner===null){
-      var jName=r.judgeId?esc(nameOf(r.judgeId)):"",hostIsSpy=s.hostId===r.spyId,alt=r.judgeId&&r.judgeId!==s.hostId;
-      var vhint=alt?(hostIsSpy?"<b>"+jName+"</b> valide la réponse, parce que l'host est l'espion.":"<b>"+jName+"</b> valide la réponse à la place de l'host."):(jName?"<b>"+jName+"</b> valide la réponse de l'espion.":"");
-      if(iSpy)h='<h2 tabindex="-1" data-vh>Les votes t\'ont trouvé</h2><p>Il te reste une seule chance : annonce à voix haute ce que tu penses qu\'il y a dans la capsule. Les autres diront si c\'est juste.</p><p class="wait">'+(jName?"En attente de la validation de <b>"+jName+"</b>.":"En attente de la validation.")+'</p>';
-      else if(me.id===r.judgeId){
-        var an=r.answer||{name:"",anime:"",cat:"O"};
-        h='<h2 tabindex="-1" data-vh>Espion démasqué</h2><p>'+spyN+' était bien l\'espion. Écoute sa réponse donnée en vocal, puis compare-la à la capsule. C\'est à toi de décider.</p>'+(alt?'<p class="hint">L\'host est l\'espion (ou absent) : c\'est donc à toi de valider.</p>':'')
-          +'<div class="asked-card" data-cat="'+an.cat+'"><span class="qa-who">La capsule à comparer</span><b class="pair-name">'+esc(an.name)+'</b><span class="ticket-sub"><span class="dot" aria-hidden="true"></span>'+C.catOf(an.cat).label+' · '+esc(an.anime)+'</span></div>'
-          +'<div class="row" data-anchor="verdict"><button class="btn choice yes" type="button" data-g="1"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg> Bonne réponse</button><button class="btn choice" type="button" data-g="0"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg> Mauvaise réponse</button></div><p class="err" id="r-err" role="alert"></p>';
-      }else h='<h2 tabindex="-1" data-vh>Espion démasqué</h2><p>'+spyN+' était bien l\'espion et tente sa chance à voix haute.</p>'+(vhint?'<p class="hint">'+vhint+'</p>':"");
-    }else if(r.accusedId&&r.accusedId!==r.spyId){
-      h=verdict("spy",iSpy?"Tu gagnes":"L'espion gagne",(iAcc?"Les votes sont tombés sur toi, à tort.":"Les votes sont tombés sur "+accN+", à tort.")+" "+(iSpy?"C'était toi l'espion.":"L'espion était "+spyN+".")+ans,cat,tag);
-    }else if(!r.accusedId){
-      var cnt0=r.counts||{},max=0,tied;
-      Object.keys(cnt0).forEach(function(k){if(cnt0[k]>max)max=cnt0[k];});
-      tied=roundPlayers(s).filter(function(p){return max>0&&(cnt0[p.id]||0)===max;});
-      var tieTxt=tied.length>=2?"Égalité en tête entre "+listNames(tied,me.id)+" ("+max+" voix chacun) : personne n'est accusé, "+(iSpy?"tu t'en sors":"l'espion s'en sort")+". C'était "+(iSpy?"<b>toi</b>":spyN)+".":"Égalité en tête : les soupçons se sont dispersés, "+(iSpy?"tu t'en sors":"l'espion s'en sort")+". C'était "+(iSpy?"<b>toi</b>":spyN)+".";
-      h=verdict("spy",iSpy?"Égalité : tu gagnes":"Égalité : l'espion gagne",tieTxt+ans,cat,tag);
-    }else if(uc){
-      h=verdict("agents","Les agents gagnent",iSpy?"Les votes t'ont démasqué : c'était toi l'espion.":spyN+" était l'espion, et les votes l'ont démasqué.",cat,tag);
-    }else if(r.winner==="spy"){
-      h=verdict("spy",iSpy?"Tu gagnes quand même":"L'espion gagne quand même",(iSpy?"Les votes t'ont trouvé, mais tu as deviné la capsule.":spyN+" était l'espion : démasqué, mais la capsule a été devinée.")+ans,cat,tag);
     }else{
-      h=verdict("agents","Les agents gagnent",(iSpy?"Les votes t'ont trouvé, et ta réponse n'était pas la bonne.":spyN+" était l'espion : démasqué, et la capsule n'a pas été devinée.")+ans,cat,tag);
+      var lines=[];
+      if(pending)lines.push(k<=1?(iSpy?"L'espion, c'était <b>toi</b>.":"L'espion était <b>"+esc(nameOf(spies[0]))+"</b>."):(spies.length===1?"Espion démasqué : ":"Espions démasqués : ")+listNames(ob(spies),me.id)+".");
+      else lines.push(k<=1?(iSpy?"L'espion, c'était <b>toi</b>.":"L'espion était <b>"+esc(nameOf(spies[0]))+"</b>."):"Les espions étaient "+listNames(ob(spies),me.id)+".");
+      var agree=function(a,one,many,you,you2,cap){var hasMe=a.indexOf(me.id)>=0;
+        if(hasMe&&a.length===1)return "<b>"+(cap?"Tu":"tu")+"</b> "+you;
+        return listNames(ob(a),me.id,cap)+(hasMe?you2:a.length>1?many:one);};
+      if(k>1&&foundSpies.length&&hidden.length)lines.push(agree(foundSpies," est démasqué"," sont démasqués","es démasqué"," êtes démasqués",true)+", "+agree(hidden," s'en sort"," s'en sortent","t'en sors"," vous en sortez",false)+".");
+      if(wrong.length)lines.push(wrong.length===1&&wrong[0]===me.id?"Les votes t'ont aussi désigné à tort.":"Les votes ont aussi désigné à tort "+listNames(ob(wrong),me.id)+".");
+      if(tiedNot.length)lines.push("Égalité à la limite du vote entre "+listNames(ob(tiedNot),me.id)+" : personne de ce groupe n'est démasqué.");
+      var title=outcomeTitle(foundSpies.length,k);
+      if(pending){
+        var alt=r.judgeId&&r.judgeId!==s.hostId,jn=r.judgeId?"<b>"+esc(nameOf(r.judgeId))+"</b>":"";
+        var mine;
+        if(myG&&!myG.judged)mine=myG.sent?"Ta réponse est envoyée : « "+esc(myG.text)+" ». En attente de la validation"+(jn?" de "+jn:"")+".":"Écris ta réponse dans le champ juste en dessous : c'est ta seule chance de deviner la capsule.";
+        else if(judge)mine="Compare chaque réponse à la capsule, puis valide-la. C'est à toi de décider."+(alt?" L'host est un espion (ou absent) : c'est donc à toi de valider.":"");
+        else mine="Les espions démasqués tentent de deviner la capsule ("+gs.map(function(g){var self=me&&g.id===me.id;return (self?"toi":esc(nameOf(g.id)))+(g.judged?(g.ok===true?(self?" : tu as trouvé":" a trouvé"):g.ok===false?(self?" : tu t'es trompé":" s'est trompé"):(self?" : ta réponse est jugée":" : réponse jugée")):(g.sent?(self?" : tu as répondu":" a répondu"):(self?" : tu écris ta réponse":" écrit sa réponse")));}).join(", ")+")."+(jn?" "+jn+" valide les réponses"+(alt?", parce que l'host est un espion.":"."):"");
+        h=verdict("void",title,lines.join(" ")+" "+mine,cat);
+        if(judge)h+=judgeHtml(r,gs,alt);
+      }else{
+        var gl=gs.map(function(g,i){return "<b>"+(g.id===me.id?(i?"tu":"Tu"):esc(nameOf(g.id)))+"</b> "+(g.ok?(g.id===me.id?"as deviné":"a deviné")+" la capsule":(g.id===me.id?"n'as pas trouvé":"n'a pas trouvé")+" la capsule");}).join(" ; ");
+        h=verdict(foundSpies.length?"agents":"spy",title,lines.join(" ")+(gl?" "+gl+".":"")+ans,cat,tag);
+      }
     }
-    if(uc){var pr=r.pair||{agents:{},spy:{}};h+='<dl class="pair"><div><dt>Les agents avaient</dt><dd><b class="pair-name">'+esc(pr.agents.name)+'</b><span>Univers : '+esc(pr.agents.univers)+'</span></dd></div><div><dt>L\'espion avait</dt><dd><b class="pair-name">'+esc(pr.spy.name)+'</b><span>Univers : '+esc(pr.spy.univers)+'</span></dd></div></dl>';}
+    if(uc){var pr=r.pair||{agents:{},spy:{}};h+='<dl class="pair"><div><dt>Les agents avaient</dt><dd><b class="pair-name">'+esc(pr.agents.name)+'</b><span>Univers : '+esc(pr.agents.univers)+'</span></dd></div><div><dt>'+(k>1?"Les espions avaient":"L'espion avait")+'</dt><dd><b class="pair-name">'+esc(pr.spy.name)+'</b><span>Univers : '+esc(pr.spy.univers)+'</span></dd></div></dl>';}
     setHtml(box,h);
+    // Formulaire de réponse de l'espion démasqué : statique, jamais réécrit par un sondage.
+    var gf=$("g-guess"),showG=pending&&!!myG&&!myG.sent&&!myG.judged;
+    if(gKey!==s.round){gKey=s.round;$("g-text").value="";$("g-guess-err").textContent="";}
+    gf.hidden=!showG;
     var isVoid=!!r.void;
-    $("tally").hidden=$("ballots").hidden=isVoid;
+    $("tally").hidden=isVoid;$("ballots").hidden=true;
     if(resultRound!==s.round){resultRound=s.round;$("r-details").open=false;}
     if(uc){$("r-log-title").textContent="Les mots de la manche";setHtml($("r-log"),wordLog(s,"r-log-title"));}
     else{$("r-log-title").textContent="Questions et réponses de la manche ("+s.asks.length+")";setHtml($("r-log"),qaOl(s,"r-log-title"));}
     var counts=r.counts||{};
-    var tmax=0;Object.keys(counts).forEach(function(k){if(counts[k]>tmax)tmax=counts[k];});
     setHtml($("tally"),isVoid?"":roundPlayers(s).map(function(p){
-      var n=counts[p.id]||0,tie=!r.accusedId&&tmax>0&&n===tmax;
-      return '<li class="'+(p.id===r.accusedId?"now":(tie?"tie":(p.gone?"gone":"")))+'"><span class="chip-in">'+rosterName(p)+' <span class="cnt">'+n+' voix</span>'+(tie?' <span class="pres">ex aequo</span>':'')+'</span></li>';
+      var n=counts[p.id]||0,isSpy=spies.indexOf(p.id)>=0,isFound=found.indexOf(p.id)>=0||accused.indexOf(p.id)>=0,tie=tied.indexOf(p.id)>=0&&!isFound,ch=[];
+      if(isSpy)ch.push('<span class="rchip spy">Espion</span>');
+      if(isSpy)ch.push('<span class="rchip">'+(isFound?"démasqué":"s'en sort")+'</span>');
+      else if(isFound)ch.push('<span class="rchip">démasqué à tort</span>');
+      ch.push('<span class="rchip">'+n+' voix</span>');
+      if(tie)ch.push('<span class="rchip">ex aequo</span>');
+      var v=r.votes&&r.votes[p.id];if(v&&!Array.isArray(v))v=v==="none"?[]:[v];
+      if(p.gone||!v||!v.length)ch.push('<span class="rchip">n\'a pas voté</span>');
+      else ch.push('<span class="rchip">a voté : '+v.map(function(t){return esc(nameOf(t));}).join(", ")+'</span>');
+      var gi=gs.filter(function(g){return g.id===p.id;})[0];
+      if(gi){
+        if(gi.judged)ch.push('<span class="rchip'+(gi.ok===true?' ok':'')+'">'+(gi.ok===true?"capsule devinée":gi.ok===false?"capsule ratée":"réponse jugée")+(gi.text?' : « '+esc(gi.text)+' »':'')+'</span>');
+        else ch.push('<span class="rchip">'+(gi.sent?"réponse envoyée":"réponse en cours")+'</span>');
+      }
+      var pt=!pending&&r.points&&typeof r.points[p.id]==="number"?'<span class="res-pts" aria-label="'+r.points[p.id]+' point'+(r.points[p.id]>1?"s":"")+'">+'+r.points[p.id]+'</span>':'<span></span>';
+      return '<li class="'+(isFound?"found":(p.gone?"gone":""))+'"><span class="res-name">'+rosterName(p)+'</span>'+pt+'<span class="res-chips">'+ch.join("")+'</span></li>';
     }).join(""));
-    setHtml($("ballots"),isVoid?"":roundPlayers(s).map(function(p){
-      var t=r.votes[p.id];
-      if(p.gone||t===undefined||t===null||t==="none")return '<li class="'+(p.gone?"gone":"")+'"><b>'+rosterName(p)+"</b> → n'a pas voté</li>";
-      return '<li><b>'+rosterName(p)+'</b> → <span class="'+(t===r.accusedId?"accused":"")+'">'+esc(nameOf(t))+'</span></li>';
-    }).join(""));
+    setHtml($("ballots"),"");
     setHtml($("board"),boardHtml(s,"rb"));
-    $("score").innerHTML='<span class="score-l">Manches gagnées</span><span>Espion <b>'+s.score.spy+'</b></span><span>Agents <b>'+s.score.agents+'</b></span>';
-    var done=r.winner!==null,isHost=me.isHost;
+    var tt=s.totals||{},tf=tt.found||0,tp=tt.hidden||0;
+    $("score").innerHTML='<span class="score-l">Depuis le début</span><span>Espions démasqués <b>'+tf+'</b></span><span>Espions passés <b>'+tp+'</b></span>';
+    var done=done0,isHost=me.isHost;
     var few=activeCount(s)<s.minPlayers;
     $("g-next").hidden=!(done&&isHost);$("g-next").disabled=few;
     $("g-lobby").hidden=!(done&&isHost);$("g-lobby").className=few?"btn":"btn ghost";
@@ -1999,10 +2163,20 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   var resultRound=null;
   // Verdict de la réponse de l'espion : seul le juge voit les boutons, et la décision se confirme.
   $("result").onclick=function(e){
-    var b=e.target.closest("[data-g]");if(!b||!state)return;
-    var found=b.getAttribute("data-g")==="1",err=$("r-err");if(err)err.textContent="";
-    confirmStep(b.closest("[data-anchor]")||b,"Tu confirmes : "+(found?"bonne":"mauvaise")+" réponse ? C'est définitif.","Oui, "+(found?"bonne":"mauvaise")+" réponse",function(){return act("guess",{found:found},err);},'[data-g="'+b.getAttribute("data-g")+'"]');
+    var b=e.target.closest("[data-g]");if(!b||!state||b.disabled)return;
+    var dg=b.getAttribute("data-g"),parts=dg.split(":"),target=parts[0],found=parts[1]==="1",err=$("r-err");if(err)err.textContent="";
+    confirmStep(b.closest("[data-anchor]")||b,"Tu confirmes : "+(found?"bonne":"mauvaise")+" réponse de "+nameOf(target)+" ? C'est définitif.","Oui, "+(found?"bonne":"mauvaise")+" réponse",function(){return act("guess",{target:target,found:found},err);},'[data-g="'+dg+'"]');
   };
+  // Réponse écrite d'un espion démasqué (Spyfall) : confirmation sur place avant l'envoi.
+  $("g-guess").onsubmit=function(e){
+    e.preventDefault();
+    var t=$("g-text").value.trim(),err=$("g-guess-err"),b=$("g-guess-go");
+    if(b._cf)return;
+    if(!t){err.textContent="Écris ta réponse.";$("g-text").focus();return;}
+    err.textContent="";
+    confirmStep(b,"C'est définitif. Tu envoies « "+t+" » : tu ne pourras plus la changer.","Oui, envoyer",function(){return act("guessText",{text:t},err);},"#g-guess-go");
+  };
+  clearErrOnInput($("g-text"),$("g-guess-err"));
   $("g-next").onclick=function(){act("next").then(function(){window.scrollTo(0,0);}).catch(function(){});};
 
   // ---------- C'est ton tour : titre, vibration, focus, petit son ----------
@@ -2057,8 +2231,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       if(s.pending)return s.pending.to===me.id?"answer|"+s.round+"|"+s.asks.length:null;
       return s.turn===me.id?"ask|"+s.round+"|"+s.asks.length:null;
     }
-    if(s.phase==="vote")return me.vote?null:"vote|"+s.round;
-    if(s.phase==="result"&&s.result&&s.result.winner===null&&!s.result.void&&s.result.judgeId===me.id)return "judge|"+s.round;
+    if(s.phase==="vote")return (me.votes||[]).length>=(s.votesNeeded||1)?null:"vote|"+s.round;
+    if(s.phase==="result"&&s.result&&s.result.status==="pending"&&!s.result.void){
+      var gs=(s.result.guesses||[]).map(gInfo),mg=gs.filter(function(g){return g.id===me.id;})[0];
+      if(mg&&!mg.sent&&!mg.judged)return "guess|"+s.round;
+      if(s.result.judgeId===me.id&&gs.some(function(g){return g.sent&&!g.judged;}))return "judge|"+s.round+"|"+gs.filter(function(g){return g.sent||g.judged;}).length;
+    }
     return null;
   }
   function setAwaiting(on){awaiting=on;altTick=false;document.title=on?AWAIT:baseTitle;}
@@ -2083,11 +2261,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     if(gest()){if(navigator.vibrate){try{navigator.vibrate(80);}catch(e){}}
     if(soundOn)blip();}
     var kind=k.split("|")[0];
-    var ctl={ask:$("t-ask"),answer:$("pend-buttons"),word:$("w-form"),vote:$("vote-grid"),judge:document.querySelector("#result [data-g]")}[kind];
+    var ctl={ask:$("t-ask"),answer:$("pend-buttons"),word:$("w-form"),vote:$("vote-grid"),judge:document.querySelector("#result [data-g]"),guess:$("g-guess")}[kind];
     if(offscreen(ctl))toPhases();
     var fine=window.matchMedia&&matchMedia("(pointer: fine)").matches;
     if(fine&&!fieldBusy()){
-      var inp=kind==="ask"?$("ask-q"):(kind==="word"?$("w-word"):null);   // jamais Oui/Non : on ne répond pas par erreur
+      var inp=kind==="ask"?$("ask-q"):(kind==="word"?$("w-word"):(kind==="guess"?$("g-text"):null));   // jamais Oui/Non : on ne répond pas par erreur
       if(inp&&!inp.closest("[hidden]"))inp.focus({preventScroll:true});
     }
   }

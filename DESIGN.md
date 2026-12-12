@@ -269,7 +269,7 @@ The system is rounded, chunky and playful, built for a tab sitting next to Disco
 - White enamel panels with rivets and a solid 3px lip, on a blueprint-grid floor; seams, lips and rivets, never blurred shadows.
 - Blue hazard stripes on frames and bands (top bar, game-code plates, host tools), halftone and capsule-pattern bands on the showcase.
 - One blue for every action, the focus ring and the brand pill.
-- Capsule plastics as the category system, clear for the spy, silver while closed.
+- Capsule plastics as the category system, clear for the spies, silver while closed.
 - Pale blue label plates with dark ink for everything read as an outcome.
 - Two bold rounded families: Baloo 2 (800) for display and Nunito (600 body, 800 emphasis) for reading, with small uppercase spec tags and tabular numerals.
 - Two themes, light and dark: the system setting by default, a header toggle (aria-pressed sun/moon button) and a saved choice; every colour is a token with a light and a dark value.
@@ -356,7 +356,7 @@ Two complete themes, each composed rather than inverted. Light is the default lo
 
 ## Layout
 
-Single page, max width 1180px, 20px side padding. Desktop (900px and up): a sticky left work area (the capsule machine, 260px capsule in the lobby and result, 190px during talk and vote) and a flexible right work area (phase stepper, "Ta carte" memo, phase panel with the one primary action, round navigation, host tools). Below 900px the machine becomes a thin bar with the capsule at 58px beside its label so the action stays visible at 375x812. Breakpoints: 520px (phone), 640px (reflow of plastics and showcase), 900px (split). Spacing is a 4px-based rhythm: tight groups of 8 to 12px, panels padded 22px, 24px between columns, more space above a heading than below. Pages never scroll horizontally.
+Single page, max width 1180px, 20px side padding. Desktop (900px and up): a sticky left work area (the capsule machine, 260px capsule in the lobby and result, 190px during talk and vote) and a flexible right work area (phase stepper, "Ta carte" memo, phase panel with the one primary action, round navigation, host tools). Below 900px the machine becomes a thin bar with the capsule at 58px beside its label so the action stays visible at 375x812. Breakpoints: 520px (phone), 640px (reflow of plastics and showcase), 900px (split). Spacing is a 4px-based rhythm: tight groups of 8 to 12px, panels padded 22px, 24px between columns, more space above a heading than below. Pages never scroll horizontally. In the lobby the seat plates are capped at the room size: empty placeholder seats are drawn up to the 3-player minimum, after that a line reads "Encore N places libres" instead of a wall of empty seats, and a `.many` density class (above 6 players) tightens seat padding and type so 15 capsules fit without a tall scroll. The lobby also shows the spy count that will apply ("7 joueurs · 2 espions") and the hint "1 espion de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15".
 
 ## Elevation & Depth
 
@@ -401,19 +401,19 @@ Controls, chips, tabs and the status pills are full pills (999px). Panels are 20
 Lipped pills: solid blue with white text, 13px 22px 11px, resting on a solid 3px `--brand-lip` lip (`0 3px 0`); hover Capsule Blue Deep; active moves down 1px and the lip shortens, as if pressed into the panel; disabled drops to a 45 degree hatch with a dashed edge and Disabled Ink. Ghost and choice buttons: outlined pills on a 2px `--lip` lip, ink text, blue border and blue wash on hover. The danger confirm pill is solid `--danger` with `--on-danger` text on a darker red lip; it is used only to confirm removing a player (lobby and host tools), every other confirmation stays blue. The Coin Dial is a blue pill with a paper knob carrying a chevron mark (`--knob-mark`, pointing right, not a bar) that makes a full turn on hover, used only for "Manche suivante"; disabled, the chevron takes the floor colour.
 
 ### The Capsule
-Signature object. A clear tinted top half and a plastic bottom half, each with an inked rim and a band; the closed capsule is silver; the spy's is clear with an ink outline and a "?". Desktop machines carry a printed numbered "No. n" plate. The halves rotate apart to open (0.7s, one exponential ease).
+Signature object. A clear tinted top half and a plastic bottom half, each with an inked rim and a band; the closed capsule is silver; a spy's is clear with an ink outline and a "?". Desktop machines carry a printed numbered "No. n" plate. The halves rotate apart to open (0.7s, one exponential ease).
 
 ### Label Plates, Code Plates and Numbered Plates
 Ticket, verdict and the "Ta carte" memo: Label Plate Blue, 1.5px blue border, 12px radius, spec tag in Plate Muted, content in Plate Ink. The game code (create and lobby) is a code plate: the same Label Plate Blue fill framed by a 5px blue hazard stripe, so the code is the most hazard-marked thing on screen. Numbered plates are the small printed "No. n" tags (capsule and seat numbers, "Unité de jeu"): `--plate` fill, seam border, 6px radius, spec type. Panels, the machine and host tools are riveted plates.
 
 ### Inputs, Tabs and Tiles
-Fields: floor fill (lab floor or deep slate floor), Control Edge border, 14px radius; focus turns the border blue with a soft halo and the 3px outline. Tabs and the mode switch: pill track, selected segment is an enamel white pill. Vote tiles: 14px, tabular; the chosen tile is solid `--brand` with `--on-brand` text and a check mark (not just a border), also for the question target grid, so it reads in dark.
+Fields: floor fill (lab floor or deep slate floor), Control Edge border, 14px radius; focus turns the border blue with a soft halo and the 3px outline. Tabs and the mode switch: pill track, selected segment is an enamel white pill. Vote tiles: 14px, tabular; the chosen tile is solid `--brand` with `--on-brand` text and a check mark (not just a border), also for the question target grid, so it reads in dark. The vote grid is multi-select: each tile is a toggle exposing `aria-pressed`, the player picks k tiles (k = number of spies), a counter in tabular numerals reads "N votes à donner" before any tile is chosen (e.g. "2 votes à donner"), then "Encore X vote(s) à donner (Y/N)" while the ballot is partial, and once k tiles are on and saved it switches to "Tes votes : A et B. Tu peux encore changer tant que tout le monde n'a pas voté." (singular "Ton vote : …" with one spy), so the counter never shows a zero state; the other tiles stay reachable so a choice can be swapped while the vote is open. With 15 players the grid keeps a 2-column minimum at 320px and never scrolls horizontally.
 
 ### Theme Toggle
 A round button next to the sound toggle in the header, same size, border and style. `id="thm"`, `aria-label="Thème sombre"`, `aria-pressed` true while dark is on, an inline authored SVG with the same stroke as the sound icon: a sun while the dark theme is on (to go back to light) and a moon while light is on. Present on the home, rules and 404 pages (same `capsule-theme` key).
 
 ### Header, Skip Link and Verdict Tag
-The sticky header sits at `z-index` 10, above capsules (each capsule is its own stacking context via `isolation`); toasts stay above it at 20 and the "Aller au contenu" skip link at 30, visible only on focus, first element of `index.html` and `regles.html`. On the result, a spec tag "Victoire" or "Défaite" sits above the verdict headline for every player of the round (text, never colour alone); nothing for a cancelled round, a pending guess validation or a player outside the round.
+The sticky header sits at `z-index` 10, above capsules (each capsule is its own stacking context via `isolation`); toasts stay above it at 20 and the "Aller au contenu" skip link at 30, visible only on focus, first element of `index.html` and `regles.html`. On the result, a spec tag "+X point(s)" ("+0 point", "+2 points") sits above the verdict headline for every player of the round (text, never colour alone, tabular numerals); there is no victory or defeat wording because no team wins. Nothing for a cancelled round, pending guess judging or a player outside the round. The verdict headline describes the outcome ("Espion démasqué", "1 espion sur 2 démasqué"). Result rows are merged per player: name, role chip (spy or agent, text), a found/hidden chip, the votes received, the Spyfall guess as a text chip with its judgement, and the round points in a tabular right-aligned column, so 15 rows stay one line each on desktop and wrap into two lines on phones.
 
 ### Phase Stepper
 Three-segment track: current phase solid blue with white text, done phases in ink, upcoming muted.
@@ -426,7 +426,7 @@ The name "Capsule Inc" is a playful fan nod, and the site is an unofficial tribu
 ## Do's and Don'ts
 
 ### Do
-- **Do** give every card category its plastic and draw the spy as a clear capsule with an ink outline.
+- **Do** give every card category its plastic and draw each spy as a clear capsule with an ink outline.
 - **Do** keep the closed capsule silver until the player opens it; category color appears only after the twist.
 - **Do** put the card name, the verdict and the game code on a label plate.
 - **Do** keep one solid blue action per phase panel; navigation and quit stay small ghost pills.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Règles de Capsule Inc : comment jouer au Spyfall et à l'Undercover en ligne</title>
-<meta name="description" content="Les règles complètes des deux modes de Capsule Inc, Spyfall et Undercover : questions oui ou non, mots à donner, vote contre l'espion, dernière chance de l'espion et score. De 3 à 5 joueurs, chacun sur son téléphone ou son PC.">
+<meta name="description" content="Les règles complètes des deux modes de Capsule Inc, Spyfall et Undercover : questions oui ou non, mots à donner, vote contre les espions, dernière chance des espions démasqués et points. De 3 à 15 joueurs (1 espion de 3 à 5, 2 de 6 à 10, 3 de 11 à 15), chacun sur son téléphone ou son PC.">
 <link rel="canonical" href="https://spyfall-anime.vercel.app/regles">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Capsule Inc">
 <meta property="og:title" content="Règles de Capsule Inc">
-<meta property="og:description" content="Comment jouer sur Capsule Inc : questions oui ou non, mode Undercover, vote, dernière chance de l'espion.">
+<meta property="og:description" content="Comment jouer sur Capsule Inc : questions oui ou non, mode Undercover, vote, points. De 3 à 15 joueurs, 1 à 3 espions.">
 <meta property="og:url" content="https://spyfall-anime.vercel.app/regles">
 <meta property="og:image" content="https://spyfall-anime.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,13 +30,13 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Combien de joueurs faut-il pour jouer sur Capsule Inc ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "De 3 à 5 joueurs, chacun sur son téléphone ou son PC. On parle en vocal, sur Discord par exemple, sans partager son écran."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "De 3 à 15 joueurs, chacun sur son téléphone ou son PC, avec 1 espion de 3 à 5 joueurs, 2 de 6 à 10 et 3 de 11 à 15. On parle en vocal, sur Discord par exemple, sans partager son écran."}},
     {"@type": "Question", "name": "Que sait l'espion au début de la manche ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Seulement la catégorie de la capsule (lieu, objet, groupe, personnage, champion ou personnalité) et, sauf pour les objets, d'où elle vient : un animé, League of Legends, une vraie personne ou la vraie vie. Jamais le titre de l'animé."}},
-    {"@type": "Question", "name": "Quand l'espion gagne-t-il ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "L'espion gagne s'il n'est pas le joueur qui reçoit le plus de voix (une égalité en tête le sauve), ou si, une fois démasqué, il devine la capsule du premier coup."}},
+    {"@type": "Question", "name": "Comment marque-t-on des points ?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Chaque joueur a autant de votes que d'espions et les donne à des joueurs différents. Un agent marque 1 point par vote posé sur un vrai espion. Un espion marque 1 point s'il n'est pas démasqué. En Spyfall, un espion démasqué peut aussi marquer 1 point en devinant la capsule du premier coup. Les points dépendent du vote de chacun, pas d'un camp vainqueur."}},
     {"@type": "Question", "name": "Comment marche le mode Undercover ?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Tout le monde reçoit le même personnage, sauf un joueur qui en reçoit un autre très proche, sans le savoir. Chacun donne un mot à son tour, deux tours de suite, puis on vote. Si le joueur le plus voté est l'espion, les agents gagnent. Sinon, l'espion gagne."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Tout le monde reçoit le même personnage, sauf les espions (1 à 3 selon le nombre de joueurs) qui reçoivent tous un même autre personnage très proche, sans le savoir. Chacun donne un mot à son tour, deux tours de suite, puis on vote. Les points se comptent comme au Spyfall : 1 point par vote sur un vrai espion pour un agent, 1 point pour un espion non démasqué. Il n'y a pas de dernière chance."}}
   ]
 }
 </script>
@@ -183,14 +183,14 @@ footer a{color:var(--ink)}
 <main id="main" tabindex="-1">
   <div class="hero">
   <h1>Les règles de Capsule Inc</h1>
-  <p class="lead">Tout le monde reçoit la même capsule, sauf l'espion qui tombe sur une capsule vide. Les agents doivent le démasquer sans lui donner la réponse. L'espion, lui, doit se fondre dans la masse et deviner ce qu'il y a dans la capsule. Il y a deux modes : le <strong>Spyfall</strong>, détaillé ci-dessous, et l'<strong>Undercover</strong>, où chacun donne un mot au lieu de poser des questions (<a href="#undercover">voir ses règles</a>).</p>
+  <p class="lead">Tout le monde reçoit la même capsule, sauf les espions qui tombent sur une capsule vide. Les agents doivent les démasquer sans leur donner la réponse. Les espions, eux, doivent se fondre dans la masse et deviner ce qu'il y a dans la capsule. Il y a deux modes : le <strong>Spyfall</strong>, détaillé ci-dessous, et l'<strong>Undercover</strong>, où chacun donne un mot au lieu de poser des questions (<a href="#undercover">voir ses règles</a>).</p>
 
   <nav class="toc" aria-label="Sommaire"><ul>
     <li><a class="tag" href="#avant">Avant de jouer</a></li>
     <li><a class="tag" href="#capsule">La capsule</a></li>
     <li><a class="tag" href="#discussion">Deux questions chacun</a></li>
-    <li><a class="tag" href="#vote">Qui est l'espion ?</a></li>
-    <li><a class="tag" href="#resultat">Qui gagne ?</a></li>
+    <li><a class="tag" href="#vote">Qui sont les espions ?</a></li>
+    <li><a class="tag" href="#resultat">Qui marque ?</a></li>
     <li><a class="tag" href="#partir">Partir et revenir</a></li>
     <li><a class="tag" href="#undercover">Mode Undercover</a></li>
   </ul></nav>
@@ -199,7 +199,8 @@ footer a{color:var(--ink)}
   <section class="panel" id="avant">
     <h2>Avant de jouer</h2>
     <ul>
-      <li>De <strong>3 à 5 joueurs</strong>, chacun sur son téléphone ou son PC. On parle en vocal, sur Discord par exemple. Personne ne partage son écran, sinon l'espion verrait la réponse.</li>
+      <li>De <strong>3 à 15 joueurs</strong>, chacun sur son téléphone ou son PC. On parle en vocal, sur Discord par exemple. Personne ne partage son écran, sinon les espions verraient la réponse.</li>
+      <li>Le nombre d'espions suit le nombre de joueurs au début de chaque manche : <strong>1 espion de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15</strong>. Le salon affiche le nombre d'espions qui s'appliquera.</li>
       <li>L'host choisit le mode de jeu (Spyfall ou Undercover) en créant le salon, puis les thèmes ou les univers dans l'onglet « Thèmes ». En Spyfall, les thèmes sont des animés, League of Legends, des personnalités ou des objets et lieux du quotidien, et il peut régler la chance de tomber de chaque famille de thèmes.</li>
       <li>Il crée le salon avec son pseudo et envoie le code de 4 lettres. Les autres vont dans « Rejoindre » et entrent le code et leur pseudo.</li>
       <li>Tant que la partie n'est pas lancée, l'host peut encore changer le mode, les thèmes ou les univers depuis le salon. Les autres voient en direct ce qui est coché.</li>
@@ -218,8 +219,8 @@ footer a{color:var(--ink)}
       <li style="--c:var(--champion)"><span class="dot"></span>Champion</li>
       <li style="--c:var(--people)"><span class="dot"></span>Personnalité</li>
     </ul>
-    <p>Les <strong>agents</strong> voient le nom exact et d'où il vient. L'<strong>espion</strong> ne voit que la catégorie et, sauf pour les objets, la famille : un animé, League of Legends, une vraie personne ou un lieu de la vraie vie. Il ne voit jamais le titre de l'animé. Pour un objet, il sait juste que c'est un objet.</p>
-    <p>Dans un même salon, une capsule ne retombe pas tant que les autres cartes de sa famille ne sont pas toutes sorties. L'espion est tiré au sort à chaque manche : ça peut retomber sur le même joueur.</p>
+    <p>Les <strong>agents</strong> voient le nom exact et d'où il vient. Chaque <strong>espion</strong> ne voit que la catégorie et, sauf pour les objets, la famille : un animé, League of Legends, une vraie personne ou un lieu de la vraie vie. Il ne voit jamais le titre de l'animé. Pour un objet, il sait juste que c'est un objet. Quand il y a plusieurs espions, <strong>ils ne se connaissent pas</strong> : chacun joue seul.</p>
+    <p>Dans un même salon, une capsule ne retombe pas tant que les autres cartes de sa famille ne sont pas toutes sorties. Les espions sont tirés au sort à chaque manche : ça peut retomber sur les mêmes joueurs.</p>
   </section>
 
   <section class="panel" id="discussion">
@@ -232,30 +233,30 @@ footer a{color:var(--ink)}
       <li>Chacun pose <strong>2 questions</strong>. L'historique des questions et des réponses reste affiché jusqu'à la fin de la manche.</li>
       <li>Si quelqu'un est absent, l'host peut répondre à sa place ou passer son tour, depuis « Outils de l'host » (avec une confirmation). Un tour passé est perdu : le joueur aura posé une question de moins.</li>
     </ul>
-    <p>L'astuce : pose des questions qui prouvent que tu connais la capsule, sans être assez précis pour que l'espion la devine. Trop vague, on te soupçonne. Trop précis, tu aides l'espion.</p>
+    <p>L'astuce : pose des questions qui prouvent que tu connais la capsule, sans être assez précis pour que les espions la devinent. Trop vague, on te soupçonne. Trop précis, tu aides les espions.</p>
   </section>
 
   <section class="panel" id="vote">
     <span class="tag">2 · Vote</span>
-    <h2>Qui est l'espion ?</h2>
+    <h2>Qui sont les espions ?</h2>
     <ul>
       <li>Le vote s'ouvre tout seul quand tout le monde a posé ses 2 questions. On ne peut pas le forcer avant, mais rien n'empêche de débattre en vocal pendant les questions.</li>
-      <li>Chacun vote sur sa page contre un autre joueur. On ne peut pas voter contre soi, et il n'y a pas de vote blanc. Tu peux changer ton vote tant que tout le monde n'a pas voté.</li>
-      <li>Ton choix reste affiché (« Ton vote : … ») tant que tu peux le changer. Les votes de chacun s'affichent quand tout le monde a voté, avec le nombre de voix de chaque joueur, zéro compris.</li>
-      <li>Si le plus de voix est partagé, personne n'est accusé : une égalité en tête sauve l'espion.</li>
+      <li>Chacun a <strong>autant de votes que d'espions</strong> (1, 2 ou 3) et les donne à des <strong>joueurs différents</strong>, sur sa page. On ne peut pas voter contre soi, ni deux fois contre le même joueur, et il n'y a ni « Je ne sais pas » ni vote blanc. Tu peux changer tes votes tant que tout le monde n'a pas fini de voter. Il n'y a qu'un seul vote : pas de second tour.</li>
+      <li>Tes choix restent affichés tant que tu peux les changer. Les votes de chacun s'affichent quand tout le monde a voté, avec le nombre de voix de chaque joueur, zéro compris.</li>
     </ul>
   </section>
 
   <section class="panel" id="resultat">
     <span class="tag">3 · Résultat</span>
-    <h2>Qui gagne ?</h2>
+    <h2>Qui marque ?</h2>
     <ul>
-      <li>Le joueur qui a <strong>le plus de voix</strong> est accusé, même sans la moitié des votes. S'il y a <strong>égalité en tête</strong>, personne n'est accusé.</li>
-      <li>Si l'espion n'est pas l'accusé (égalité ou innocent accusé), <strong>l'espion gagne</strong>.</li>
-      <li>S'il est démasqué, il a <strong>une seule chance</strong> : il annonce à voix haute ce qu'il pense qu'il y a dans la capsule. C'est <strong>l'host</strong> qui dit dans la page s'il a trouvé ou non (si l'host est l'espion, c'est le premier agent dans l'ordre du salon). Il confirme son choix, et ce choix est définitif. Les autres attendent sa décision.</li>
-      <li>Il a trouvé : <strong>l'espion gagne</strong> quand même. Il s'est trompé : <strong>les agents gagnent</strong>.</li>
+      <li><strong>Qui est démasqué ?</strong> Avec k espions, les <strong>k joueurs les plus votés</strong> sont démasqués. Si une égalité à la limite déborde de ces k places, ses joueurs ne sont démasqués que s'ils sont <strong>tous espions</strong> ; si l'égalité mêle un espion et un agent, personne de ce groupe n'est démasqué. Avec 1 seul espion, une égalité en tête ne démasque personne.</li>
+      <li><strong>Un agent</strong> marque <strong>1 point par vote</strong> posé sur un vrai espion (de 0 à k points).</li>
+      <li><strong>Un espion</strong> marque <strong>1 point s'il n'est pas démasqué</strong>.</li>
+      <li>En Spyfall, chaque espion démasqué a <strong>une seule chance</strong> : il écrit lui-même dans la page ce qu'il pense qu'il y a dans la capsule, sans voir la réponse des autres espions. C'est <strong>l'host</strong> qui dit pour chaque espion, séparément, s'il a trouvé ou non (si l'host est espion, c'est le premier joueur non espion dans l'ordre du salon). Chaque bonne réponse vaut <strong>1 point</strong> à son espion. La manche est finale quand toutes les réponses sont jugées.</li>
+      <li>Il n'y a pas de camp vainqueur : seuls comptent les points de chacun.</li>
     </ul>
-    <p>Les scores et l'historique des manches (qui était l'espion, qui a gagné, victoires par joueur) sont gardés tant que le salon existe, c'est-à-dire jusqu'à son expiration. Un retour au salon ne les efface pas. L'host lance la manche suivante, avec une nouvelle capsule et un nouvel espion.</p>
+    <p>Les points, l'historique des manches (qui étaient les espions, qui a été démasqué, points par joueur) et les manches jouées sont gardés tant que le salon existe, c'est-à-dire jusqu'à son expiration. Un retour au salon ne les efface pas. L'host lance la manche suivante, avec une nouvelle capsule et de nouveaux espions.</p>
   </section>
 
   <section class="panel" id="partir">
@@ -264,7 +265,7 @@ footer a{color:var(--ink)}
       <li>Si tu quittes la page ou la partie en pleine manche, ta place t'attend (au salon, elle est libérée) : reviens avec <strong>le même code et le même pseudo</strong> et tu reprends où tu en étais.</li>
       <li>Les joueurs sont marqués « hors ligne » quand leur page ne répond plus depuis quelques secondes.</li>
       <li>L'host peut retirer un joueur du salon ou de la partie, avec une confirmation. Un joueur retiré en pleine manche ne peut revenir qu'après le retour au salon.</li>
-      <li>La manche est <strong>annulée</strong>, sans point pour personne, si l'espion part ou est retiré, ou s'il reste moins de 3 joueurs. Dans les autres cas, le tour et le vote continuent sans le joueur parti.</li>
+      <li>La manche est <strong>annulée</strong>, sans point pour personne, si <strong>un espion</strong> part ou est retiré pendant la discussion ou le vote, ou s'il reste moins de 3 joueurs. Dans les autres cas, le tour et le vote continuent sans le joueur parti. Si un espion démasqué part pendant que l'host juge les réponses, sa réponse compte comme fausse et la manche se termine normalement.</li>
       <li>S'il reste moins de 3 joueurs à la fin d'une manche, l'host ramène tout le monde au salon.</li>
       <li>Un petit bouton de son (activé par défaut) te prévient, en haut de la page, quand c'est à toi de jouer.</li>
     </ul>
@@ -273,19 +274,19 @@ footer a{color:var(--ink)}
   <section class="panel" id="undercover">
     <h2>Le mode Undercover</h2>
     <ul>
-      <li>De <strong>3 à 5 joueurs</strong>, même déroulé que le Spyfall : salon, code de 4 lettres, l'host lance la manche.</li>
-      <li>Tout le monde reçoit le <strong>même personnage</strong>, sauf un joueur qui en reçoit un <strong>très proche</strong>. Celui-là ne sait pas qu'il est l'espion : ça peut être toi.</li>
+      <li>De <strong>3 à 15 joueurs</strong>, même déroulé que le Spyfall : salon, code de 4 lettres, l'host lance la manche, avec le même nombre d'espions (1 de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15).</li>
+      <li>Tout le monde reçoit le <strong>même personnage</strong>, sauf les espions, qui reçoivent tous le <strong>même autre personnage, très proche</strong>. Les espions ne savent pas qu'ils sont espions et ne se connaissent pas : ça peut être toi.</li>
       <li>La discussion se fait en <strong>2 tours d'un mot chacun</strong>, toujours dans le même ordre. À ton tour, tu tapes <strong>un mot</strong> (ou une courte expression) dans la page : 30 caractères maximum, au moins une lettre ; les espaces, les chiffres, le trait d'union et l'apostrophe sont permis (arc-en-ciel, l'épée, C-17, grand frère). Tu ne peux pas redonner un mot déjà dit dans la manche, même au pluriel ou avec « l' » devant, ni écrire le nom de ton propre personnage (ou un morceau de son nom, même à une ou deux lettres près). Les mots s'affichent pour tout le monde. L'host peut passer un tour bloqué.</li>
-      <li>Le vote s'ouvre tout seul quand tout le monde a donné ses 2 mots. Il suit la même règle que le Spyfall : le plus de voix est accusé, une égalité en tête ne fait accuser personne et sauve l'espion.</li>
-      <li>Si l'accusé est l'espion, <strong>les agents gagnent</strong>. Sinon, <strong>l'espion gagne</strong>. Il n'y a pas de dernière chance.</li>
-      <li>À la fin, la page révèle les deux personnages, celui des agents et celui de l'espion.</li>
+      <li>Le vote s'ouvre tout seul quand tout le monde a donné ses 2 mots. Il suit la même règle que le Spyfall : k votes sur k joueurs différents, les k plus votés sont démasqués, avec la même règle d'égalité.</li>
+      <li>Les points se comptent pareil : <strong>1 point par vote</strong> sur un vrai espion pour un agent, <strong>1 point</strong> pour un espion non démasqué. Il n'y a pas de dernière chance.</li>
+      <li>À la fin, la page révèle les deux personnages, celui des agents et celui des espions.</li>
       <li>L'host choisit les univers à la création du salon, et peut encore les changer depuis le salon : des animés, des jeux vidéo, et des crossovers entre deux univers. Une paire ne retombe pas tant que toute la sélection n'est pas sortie.</li>
     </ul>
-    <p>L'astuce : donne un mot assez précis pour qu'on te croie dans le même camp, mais pas au point de dire à l'espion ce que les autres ont.</p>
+    <p>L'astuce : donne un mot assez précis pour qu'on te croie dans le même camp, mais pas au point de dire aux espions ce que les autres ont.</p>
   </section>
 
   <section class="panel">
-    <h2>Conseils pour l'espion</h2>
+    <h2>Conseils pour les espions</h2>
     <ul>
       <li>Écoute les premières questions avant de te mouiller : elles en disent souvent beaucoup.</li>
       <li>Pose des questions assez larges pour coller à plusieurs réponses possibles.</li>

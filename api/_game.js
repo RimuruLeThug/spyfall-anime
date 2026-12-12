@@ -4,7 +4,7 @@ const cards = require("../cards.js");
 const under = require("../undercover.js");
 
 const MIN_PLAYERS = 3;
-const MAX_PLAYERS = 5;
+const MAX_PLAYERS = 15;
 const QUESTIONS = 2; // questions par joueur avant le vote
 const LETTERS = "ABCDEFGHJKLMNPRSTUVWXYZ";
 
@@ -40,7 +40,7 @@ function modeOf(room) { return room.mode === "undercover" ? "undercover" : "spyf
 function playedOf(room) {
   if (Number.isInteger(room.played)) return room.played;
   const b = room.base || legacyBase(room);
-  return b.spy + b.agents + (room.log || []).length;
+  return (b.spy || 0) + (b.agents || 0) + (room.log || []).length;
 }
 
 function newRoom(code, name, mask, weights, mode, off) {
@@ -56,10 +56,10 @@ function newRoom(code, name, mask, weights, mode, off) {
     roomMask = cleanMask(mask);
   }
   const room = {
-    v: 1, code, seed: token(16), mode: m, mask: roomMask, off: cleanedOff, weights: cards.cleanWeights(weights), createdAt: Date.now(),
+    v: 2, code, seed: token(16), mode: m, mask: roomMask, off: cleanedOff, weights: cards.cleanWeights(weights), createdAt: Date.now(),
     hostId: host.id, players: [host], status: "lobby", round: 0, phase: "talk",
-    votes: {}, guess: null, history: {}, words: [],
-    base: { spy: 0, agents: 0 }, log: [], stats: {}, played: 0,
+    votes: {}, guesses: {}, words: [],
+    base: { found: 0, hidden: 0 }, log: [], stats: {}, played: 0,
   };
   return { room, player: host };
 }
@@ -99,7 +99,7 @@ function join(room, name, now) {
       same.seen = now;
       return same;
     }
-    if (room.players.length >= MAX_PLAYERS) throw new GameError(409, "Le salon est plein (5 joueurs maximum).");
+    if (room.players.length >= MAX_PLAYERS) throw new GameError(409, "Le salon est plein (15 joueurs maximum).");
   } else {
     if (!same) throw new GameError(409, "La partie est en cours. Si tu y jouais, reprends exactement le même pseudo ; sinon, attends que l'host ramène tout le monde au salon.");
     if (same.gone === "kicked") throw new GameError(403, KICKED_MSG, "kicked");
@@ -141,12 +141,15 @@ function takeHost(room, player, now) {
   room.hostId = player.id;
 }
 
-// Qui valide la réponse de l'espion : l'host, sinon le premier agent actif dans l'ordre du salon.
+// Nombre d'espions pour n joueurs : 1 de 3 à 5, 2 de 6 à 10, 3 de 11 à 15.
+function spyCount(n) { return Math.max(1, Math.ceil(n / 5)); }
+
+// Qui valide les réponses des espions : l'host s'il n'est pas espion, sinon le premier joueur actif qui ne l'est pas.
 function judgeOf(room) {
-  const spy = roundDeal(room).spy;
+  const spies = roundDeal(room).spies;
   const host = room.players.find((p) => p.id === room.hostId);
-  if (host && !host.gone && host.id !== spy) return host;
-  return active(room).find((p) => p.id !== spy) || null;
+  if (host && !host.gone && !spies.includes(host.id)) return host;
+  return active(room).find((p) => !spies.includes(p.id)) || null;
 }
 
 function requireHost(room, player) {
@@ -190,7 +193,7 @@ function start(room, player) {
   freezeDeal(room);
 }
 
-function resetRound(room) { delete room.void; room.phase = "talk"; room.votes = {}; room.guess = null; room.turn = null; room.lastAsker = null; room.asks = []; room.pending = null; room.words = []; }
+function resetRound(room) { delete room.void; room.phase = "talk"; room.votes = {}; room.guesses = {}; delete room.guess; room.turn = null; room.lastAsker = null; room.asks = []; room.pending = null; room.words = []; }
 
 // "draw" compte toutes les manches du salon, parties relancées comprises :
 // une nouvelle partie dans le même salon ne retombe ni sur la même carte ni sur le même tirage d'espion.
@@ -222,17 +225,18 @@ function legacyDeal(room) { return modeOf(room) === "undercover" ? dealUndercove
 // Tirage figé au début de la manche : les départs et retours de joueurs ne le changent plus.
 function frozen(room, legacy, draw) {
   const ids = active(room).map((p) => p.id);
+  const spies = legacy.spies ? legacy.spies.slice() : [legacy.spy];
   if (modeOf(room) === "undercover") {
     const chars = [legacy.agents.name, legacy.other.name];
     return {
-      draw, spy: legacy.spy, first: legacy.first, ids,
+      draw, spies, k: spies.length, first: legacy.first, ids,
       agents: { name: legacy.agents.name, univers: legacy.agents.univers },
       other: { name: legacy.other.name, univers: legacy.other.univers },
       key: chars.slice().sort().join("|"), chars,
     };
   }
   const t = legacy.target;
-  return { draw, spy: legacy.spy, first: legacy.first, ids, target: { name: t.name, anime: t.anime, cat: t.cat, kind: t.kind } };
+  return { draw, spies, k: spies.length, first: legacy.first, ids, target: { name: t.name, anime: t.anime, cat: t.cat, kind: t.kind } };
 }
 
 const pairKey = (p) => [p.a, p.b].sort().join("|");
@@ -302,104 +306,205 @@ function freezeDeal(room) {
   const r = cards.rng(room.seed + (uc ? "|undercover|manche|" : "|manche|") + draw);
   const spy = act[Math.floor(r() * act.length)].id;
   const first = act[Math.floor(r() * act.length)].id;
+  let legacy;
   if (uc) {
     seedSeenPairs(room, draw);
     const pair = pickPairStateful(room, draw);
     const s = under.sides(pair), flip = r() < 0.5;
-    room.deal = frozen(room, { spy, first, agents: s[flip ? 1 : 0], other: s[flip ? 0 : 1] }, draw);
+    legacy = { first, agents: s[flip ? 1 : 0], other: s[flip ? 0 : 1] };
   } else {
     let target;
     if (room.weights) { seedSeenCards(room, draw); target = pickCardStateful(room, draw); }
     else target = pickTarget(room, draw);
-    room.deal = frozen(room, { spy, first, target }, draw);
+    legacy = { first, target };
   }
+  // Espions 2 à k : tirés après les appels historiques, parmi les joueurs restants.
+  const spies = [spy];
+  const pool = act.map((p) => p.id).filter((id) => id !== spy);
+  for (let i = 1; i < spyCount(act.length) && pool.length; i++) spies.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
+  legacy.spies = spies;
+  room.deal = frozen(room, legacy, draw);
+}
+
+// Ancien tirage (un seul espion, champ spy) -> forme actuelle (spies, k).
+function normDeal(d) {
+  if (d.spies) return d;
+  const { spy, ...rest } = d;
+  return Object.assign({}, rest, { spies: [spy], k: 1 });
 }
 
 function roundDeal(room) {
-  if (room.deal && room.deal.draw === (room.draw || room.round)) return room.deal;
-  return legacyDeal(room);
+  if (room.deal && room.deal.draw === (room.draw || room.round)) return normDeal(room.deal);
+  return normDeal(legacyDeal(room));
 }
 
-// Remet un salon (éventuellement ancien) dans la forme attendue par le code actuel.
-function upgrade(room) {
-  if (room.status === "playing" && !(room.deal && room.deal.draw === (room.draw || room.round))) {
-    room.deal = frozen(room, legacyDeal(room), room.draw || room.round);
-  }
-  if (!room.log) room.log = [];
-  if (!room.stats) room.stats = {};
-  if (room.status === "playing" && room.phase === "result" && room.history && room.history[room.round] && room.recordedDraw == null) room.recordedDraw = room.draw || room.round;
-  if (!room.base) {
-    const base = { spy: 0, agents: 0 };
-    Object.values(room.history || {}).forEach((w) => { if (w in base) base[w] += 1; });
-    room.base = base;
-  }
-  if (!Number.isInteger(room.played)) room.played = playedOf(room);
-  return room;
+// Bulletin d'un joueur : liste d'identifiants (l'ancienne forme était un seul identifiant).
+function ballotOf(room, id) {
+  const v = (room.votes || {})[id];
+  if (Array.isArray(v)) return v.filter((t) => typeof t === "string" && t);
+  return typeof v === "string" && v && v !== "none" ? [v] : [];
 }
 
-// Accusé : le joueur qui a le plus de votes, à condition que ce sommet soit unique.
+// Nombre de votes que chacun doit donner : k, sans dépasser le nombre d'autres joueurs présents.
+function needVotes(room) {
+  return Math.max(1, Math.min(roundDeal(room).k, active(room).length - 1));
+}
+
+// Joueurs démasqués : on classe par votes reçus (au moins 1) ; c = votes de la k-ième place ; au-dessus de c : démasqués ;
+// le palier à c entre en entier s'il tient dans les k places, ou s'il n'est fait que d'espions ; sinon personne du palier (tied).
+function foundSet(counts, spies, k) {
+  const spySet = new Set(spies || []);
+  const ranked = Object.keys(counts || {}).filter((id) => counts[id] >= 1).sort((a, b) => counts[b] - counts[a]);
+  if (!ranked.length) return { accused: [], tied: [] };
+  const c = counts[ranked[Math.min(k, ranked.length) - 1]];
+  const above = ranked.filter((id) => counts[id] > c);
+  const tier = ranked.filter((id) => counts[id] === c);
+  if (above.length + tier.length <= k || tier.every((id) => spySet.has(id))) return { accused: above.concat(tier), tied: [] };
+  return { accused: above, tied: tier };
+}
+
 function tally(room) {
+  const d = roundDeal(room);
   const ids = new Set(room.players.map((p) => p.id));
   const counts = {};
-  Object.values(room.votes).forEach((t) => { if (ids.has(t)) counts[t] = (counts[t] || 0) + 1; });
-  let top = 0, accused = null;
-  Object.keys(counts).forEach((id) => {
-    if (counts[id] > top) { top = counts[id]; accused = id; }
-    else if (counts[id] === top) accused = null;
-  });
-  return { counts, accused };
+  Object.keys(room.votes || {}).forEach((by) => ballotOf(room, by).forEach((t) => { if (ids.has(t)) counts[t] = (counts[t] || 0) + 1; }));
+  const fs = foundSet(counts, d.spies, d.k);
+  return {
+    counts, accused: fs.accused, tied: fs.tied,
+    found: d.spies.filter((id) => fs.accused.includes(id)),
+    hidden: d.spies.filter((id) => !fs.accused.includes(id)),
+  };
 }
 
-// Gagnant de la manche, ou null tant que l'espion démasqué n'a pas tenté sa chance (Spyfall).
-function outcome(room) {
+// null hors du résultat ; "void" ; "pending" tant qu'une réponse d'espion attend le juge ; sinon "final".
+function roundStatus(room) {
   if (room.phase !== "result") return null;
   if (room.void) return "void";
-  const { spy } = roundDeal(room);
-  const { accused } = tally(room);
-  if (modeOf(room) === "undercover") return accused === spy ? "agents" : "spy";
-  if (accused !== spy) return "spy";
-  if (room.guess === null) return null;
-  return room.guess ? "spy" : "agents";
+  return Object.values(room.guesses || {}).some((g) => g.ok === null || g.ok === undefined) ? "pending" : "final";
 }
 
-// Une fois par tirage : journal des manches, statistiques par pseudo. Le score = base + journal.
+// Points de la manche (null tant qu'elle n'est pas finale) : agent +1 par vote sur un vrai espion ;
+// espion +1 s'il n'est pas démasqué, +1 si sa réponse est bonne.
+function roundPoints(room) {
+  if (roundStatus(room) !== "final") return null;
+  const d = roundDeal(room);
+  const ids = (d.ids && d.ids.length) ? d.ids : room.players.map((p) => p.id);
+  const t = tally(room), gs = room.guesses || {};
+  const out = {};
+  ids.forEach((id) => {
+    if (d.spies.includes(id)) out[id] = (t.found.includes(id) ? 0 : 1) + (gs[id] && gs[id].ok === true ? 1 : 0);
+    else out[id] = ballotOf(room, id).filter((x) => d.spies.includes(x)).length;
+  });
+  return out;
+}
+
+// Totaux d'une entrée du journal : espions démasqués / restés cachés (rien pour une manche annulée).
+function entryTotals(e) {
+  if (e.void || !Array.isArray(e.spies)) return { found: 0, hidden: 0 };
+  const f = e.spies.filter((s) => s.found).length;
+  return { found: f, hidden: e.spies.length - f };
+}
+
+// Une fois par tirage, quand la manche est finie : journal des manches et statistiques par pseudo.
 function record(room) {
-  const w = outcome(room);
-  if (!w) return;
+  const st = roundStatus(room);
+  if (st !== "final" && st !== "void") return;
   const draw = room.draw || room.round;
   if (room.recordedDraw === draw) return;
   room.recordedDraw = draw;
-  upgrade(room);
+  if (!room.log) room.log = [];
+  if (!room.stats) room.stats = {};
+  if (!room.base || room.base.found === undefined) room.base = { found: 0, hidden: 0 };
   const d = roundDeal(room);
   const nameOf = (id) => { const p = room.players.find((x) => x.id === id); return p ? p.name : ""; };
-  const entry = { n: room.round, mode: modeOf(room), winner: w, spyName: nameOf(d.spy) };
+  const gs = room.guesses || {};
+  const voidRound = st === "void";
+  const t = tally(room);
+  const entry = { n: room.round, mode: modeOf(room), k: d.k };
   if (modeOf(room) === "undercover") entry.pair = { agents: { name: d.agents.name, univers: d.agents.univers }, spy: { name: d.other.name, univers: d.other.univers } };
   else entry.card = { name: d.target.name, anime: d.target.anime };
-  const t = tally(room);
-  if (w === "void") entry.why = room.void.reason;
-  else if (!t.accused) entry.why = "tie";
-  else if (t.accused !== d.spy) { entry.why = "wrong"; entry.accusedName = nameOf(t.accused); }
-  else if (modeOf(room) === "undercover") entry.why = "caught";
-  else entry.why = room.guess ? "guessed" : "missed";
+  entry.spies = d.spies.map((id) => {
+    const o = { name: nameOf(id), found: !voidRound && t.found.includes(id) };
+    if (!voidRound && gs[id]) o.guess = { text: gs[id].text || "", ok: gs[id].ok === true };
+    return o;
+  });
+  const pts = voidRound ? null : roundPoints(room);
+  if (voidRound) entry.void = room.void.reason;
+  else {
+    entry.accused = t.accused.filter((id) => !d.spies.includes(id)).map(nameOf);
+    entry.points = {};
+    Object.keys(pts).forEach((id) => { if (pts[id] > 0) entry.points[nameOf(id)] = pts[id]; });
+  }
   const played = playedOf(room);
   room.log.push(entry);
   room.played = played + 1;
   while (room.log.length > 100) {
-    const old = room.log.shift();
-    if (old.winner === "spy" || old.winner === "agents") room.base[old.winner] += 1;
+    const old = entryTotals(room.log.shift());
+    room.base.found += old.found;
+    room.base.hidden += old.hidden;
   }
-  if (w === "void") return;
+  if (voidRound) return;
   (d.ids || []).forEach((id) => {
     const p = room.players.find((x) => x.id === id);
     if (!p) return;
     const k = p.name.toLowerCase();
-    const st = room.stats[k] || (room.stats[k] = { name: p.name, played: 0, wins: 0, spy: 0 });
-    st.name = p.name;
-    st.played += 1;
-    const isSpy = id === d.spy;
-    if (isSpy) st.spy += 1;
-    if (w === "spy" ? isSpy : (!isSpy && !p.gone)) st.wins += 1;
+    const s = room.stats[k] || (room.stats[k] = { name: p.name, played: 0, points: 0, spy: 0 });
+    s.name = p.name;
+    s.played += 1;
+    if (d.spies.includes(id)) s.spy += 1;
+    s.points += pts[id] || 0;
   });
+}
+
+// Remet un salon (éventuellement ancien) dans la forme attendue par le code actuel. Idempotent.
+function upgrade(room) {
+  const legacy = room.v !== 2;
+  const draw = room.draw || room.round;
+  if (!Number.isInteger(room.played)) room.played = playedOf(room); // avec l'ancienne base
+  if (!room.log) room.log = [];
+  if (!room.stats) room.stats = {};
+  if (room.deal && !room.deal.spies) room.deal = normDeal(room.deal);
+  if (room.status === "playing" && !(room.deal && room.deal.draw === draw)) room.deal = frozen(room, legacyDeal(room), draw);
+  if (!room.votes) room.votes = {};
+  Object.keys(room.votes).forEach((by) => {
+    const b = ballotOf(room, by);
+    if (b.length) room.votes[by] = b; else delete room.votes[by];
+  });
+  const b = room.base || legacyBase(room);
+  room.base = b.found === undefined ? { found: b.agents || 0, hidden: b.spy || 0 } : b;
+  delete room.history;
+  if (!room.guesses) room.guesses = {};
+  if ("guess" in room) {
+    const g = room.guess;
+    delete room.guess;
+    if (room.status === "playing" && room.phase === "result" && !room.void && modeOf(room) === "spyfall") {
+      const t = tally(room);
+      t.found.forEach((id) => { room.guesses[id] = { text: "", ok: g === null || g === undefined ? null : Boolean(g), oral: true }; });
+    }
+  }
+  Object.values(room.stats).forEach((s) => {
+    if ("wins" in s) { s.points = (s.points || 0) + (s.wins || 0); delete s.wins; }
+    if (s.points === undefined) s.points = 0;
+  });
+  room.log.forEach((e) => {
+    if (!("winner" in e)) return;
+    const why = e.why;
+    const guessed = why === "guessed" || why === "missed";
+    const sp = { name: e.spyName || "", found: why === "caught" || guessed };
+    if (guessed) sp.guess = { text: "", ok: why === "guessed" };
+    if (e.winner === "void") e.void = why || "few";
+    e.spies = [sp];
+    e.accused = why === "wrong" && e.accusedName ? [e.accusedName] : [];
+    e.k = 1;
+    e.legacy = true;
+    delete e.winner; delete e.spyName; delete e.why; delete e.accusedName;
+  });
+  if (legacy && room.status === "playing" && room.phase === "result" && room.recordedDraw == null) {
+    const st = roundStatus(room);
+    if (st === "final" || st === "void") room.recordedDraw = draw;
+  }
+  room.v = 2;
+  return room;
 }
 
 function requirePlaying(room) {
@@ -474,7 +579,7 @@ function say(room, player, word) {
   if (player.id !== currentTurn(room)) throw new GameError(403, "Ce n'est pas ton tour de donner un mot.");
   const w = cleanText(word, 200);
   const d = roundDeal(room);
-  const own = player.id === d.spy ? d.other.name : d.agents.name;
+  const own = d.spies.includes(player.id) ? d.other.name : d.agents.name;
   const given = (room.words || []).map((e) => e[1]).filter(Boolean);
   const problem = cards.wordProblem(w, given, own);
   if (problem) throw new GameError(400, problem);
@@ -509,10 +614,12 @@ function settle(room, removed) {
   const act = active(room);
   if (act.length && !act.some((p) => p.id === room.hostId)) room.hostId = act[0].id;
   const d = roundDeal(room);
-  if (removed && (room.phase === "talk" || room.phase === "vote") && (removed === d.spy || act.length < MIN_PLAYERS)) {
+  if (removed && (room.phase === "talk" || room.phase === "vote") && (d.spies.includes(removed) || act.length < MIN_PLAYERS)) {
     const gone = room.players.find((p) => p.id === removed);
-    room.void = { reason: removed === d.spy ? (gone && gone.gone === "kicked" ? "spy-kicked" : "spy-left") : "few" };
+    if (d.spies.includes(removed)) room.void = { reason: gone && gone.gone === "kicked" ? "spy-kicked" : "spy-left", who: removed };
+    else room.void = { reason: "few" };
     room.phase = "result";
+    room.guesses = {};
     room.pending = null;
     room.turn = null;
     record(room);
@@ -520,8 +627,13 @@ function settle(room, removed) {
   }
   const isGone = (id) => { const p = room.players.find((x) => x.id === id); return !p || Boolean(p.gone); };
   if (room.phase === "vote") {
-    Object.keys(room.votes).forEach((by) => { if (isGone(by) || isGone(room.votes[by])) delete room.votes[by]; });
-    if (act.length && act.every((p) => room.votes[p.id])) { room.phase = "result"; record(room); }
+    // Seuls les bulletins complets restent : un départ (ou un nombre de votes qui change) les invalide.
+    const need = needVotes(room);
+    Object.keys(room.votes).forEach((by) => {
+      const b = room.votes[by];
+      if (isGone(by) || !Array.isArray(b) || b.length !== need || b.some(isGone)) delete room.votes[by];
+    });
+    if (allVoted(room)) closeVote(room);
   } else if (room.phase === "talk") {
     if (room.pending && (isGone(room.pending.from) || isGone(room.pending.to))) room.pending = null;
     const counts = questionCounts(room);
@@ -536,40 +648,90 @@ function settle(room, removed) {
       }
     }
   } else if (room.phase === "result" && !room.void && modeOf(room) === "spyfall") {
-    if (removed === d.spy && tally(room).accused === d.spy && room.guess === null) { room.guess = false; record(room); }
-  }
-}
-
-function vote(room, player, target) {
-  requirePlaying(room);
-  if (room.phase !== "vote") throw new GameError(409, "Le vote n'est pas ouvert.");
-  if (target === player.id) throw new GameError(400, "Tu ne peux pas voter contre toi.");
-  if (!active(room).some((p) => p.id === target)) throw new GameError(400, "Vote pour un autre joueur.");
-  room.votes[player.id] = target;
-  if (active(room).every((p) => room.votes[p.id])) {
-    room.phase = "result";
+    // Un espion démasqué qui s'en va voit sa réponse comptée fausse ; sans juge, toutes les réponses en attente sont fausses.
+    const gs = room.guesses || (room.guesses = {});
+    if (removed && gs[removed] && gs[removed].ok === null) gs[removed].ok = false;
+    if (!judgeOf(room)) Object.values(gs).forEach((g) => { if (g.ok === null) g.ok = false; });
     record(room);
   }
 }
 
-function guess(room, player, found) {
+function allVoted(room) {
+  const act = active(room), need = needVotes(room);
+  return act.length > 0 && act.every((p) => ballotOf(room, p.id).length === need);
+}
+
+// Tous les bulletins sont complets : résultat. Spyfall : chaque espion démasqué devra écrire sa réponse.
+function closeVote(room) {
+  room.phase = "result";
+  room.guesses = {};
+  if (modeOf(room) === "spyfall") {
+    const judge = judgeOf(room);
+    tally(room).found.forEach((id) => { room.guesses[id] = { text: "", ok: judge ? null : false }; });
+  }
+  record(room);
+}
+
+function vote(room, player, targets) {
+  requirePlaying(room);
+  if (room.phase !== "vote") throw new GameError(409, "Le vote n'est pas ouvert.");
+  const list = (Array.isArray(targets) ? targets : [targets]).map(String);
+  if (list.length > MAX_PLAYERS) throw new GameError(400, "Vote pour un autre joueur.");
+  if (list.includes(player.id)) throw new GameError(400, "Tu ne peux pas voter contre toi.");
+  const act = active(room);
+  if (list.some((t) => !act.some((p) => p.id === t))) throw new GameError(400, "Vote pour un autre joueur.");
+  if (new Set(list).size !== list.length) throw new GameError(400, "Tu ne peux pas voter deux fois contre le même joueur.");
+  const need = needVotes(room);
+  if (list.length !== need) throw new GameError(400, need > 1 ? "Il te faut exactement " + need + " votes." : "Vote pour un autre joueur.");
+  room.votes[player.id] = list;
+  if (allVoted(room)) closeVote(room);
+}
+
+// Un espion démasqué écrit sa propre réponse, une seule fois (que seuls le juge et lui voient).
+function guessText(room, player, text) {
   requirePlaying(room);
   if (modeOf(room) === "undercover") throw new GameError(409, "Pas de réponse à deviner en mode Undercover.");
   if (room.phase !== "result") throw new GameError(409, "Ce n'est pas le moment.");
   if (room.void) throw new GameError(409, "La manche a été annulée.");
-  const { spy } = roundDeal(room);
-  if (tally(room).accused !== spy) throw new GameError(409, "L'espion n'a pas été démasqué.");
-  if (room.guess !== null) throw new GameError(409, "Le résultat est déjà donné.");
+  const g = (room.guesses || {})[player.id];
+  if (!g) throw new GameError(403, "Tu n'as pas de réponse à donner.");
+  if (g.ok !== null || g.text) throw new GameError(409, "Tu as déjà donné ta réponse.");
+  const t = cleanText(text, 60);
+  if (!t) throw new GameError(400, "Écris ta réponse.");
+  g.text = t;
+}
+
+// Le juge valide (Bonne réponse) ou refuse (Mauvaise réponse) la réponse d'un espion démasqué, un espion à la fois.
+function guess(room, player, target, found) {
+  requirePlaying(room);
+  if (modeOf(room) === "undercover") throw new GameError(409, "Pas de réponse à deviner en mode Undercover.");
+  if (room.phase !== "result") throw new GameError(409, "Ce n'est pas le moment.");
+  if (room.void) throw new GameError(409, "La manche a été annulée.");
+  const gs = room.guesses || {}, ids = Object.keys(gs);
+  if (!ids.length) throw new GameError(409, "Aucun espion n'a été démasqué.");
+  const pend = ids.filter((id) => gs[id].ok === null);
+  let id = target;
+  if (!id) {
+    if (pend.length === 1) id = pend[0];
+    else if (!pend.length) throw new GameError(409, "Le résultat est déjà donné.");
+  }
+  if (!id || !gs[id]) throw new GameError(400, "Ce joueur n'a pas de réponse à valider.");
+  if (gs[id].ok !== null) throw new GameError(409, "Le résultat est déjà donné.");
   const judge = judgeOf(room);
-  if (!judge || player.id !== judge.id) throw new GameError(403, judge ? "C'est " + judge.name + " qui valide la réponse de l'espion." : "Personne ne peut valider la réponse.");
-  room.guess = Boolean(found);
+  if (!judge || player.id !== judge.id) throw new GameError(403, judge ? "C'est " + judge.name + " qui valide les réponses des espions." : "Personne ne peut valider la réponse.");
+  if (found === true && !gs[id].text && !gs[id].oral) {
+    const sp = room.players.find((p) => p.id === id);
+    throw new GameError(409, (sp ? sp.name : "L'espion") + " n'a pas encore écrit sa réponse.");
+  }
+  gs[id].ok = found === true;
   record(room);
 }
 
 function next(room, player) {
   requirePlaying(room);
   requireHost(room, player);
-  if (room.phase !== "result" || !outcome(room)) throw new GameError(409, "La manche n'est pas terminée.");
+  const st = roundStatus(room);
+  if (st !== "final" && st !== "void") throw new GameError(409, "La manche n'est pas terminée.");
   if (active(room).length < MIN_PLAYERS) throw new GameError(409, "Il faut au moins 3 joueurs présents pour continuer.");
   room.round += 1;
   room.draw = (room.draw || room.round - 1) + 1;
@@ -586,7 +748,7 @@ function backToLobby(room, player) {
   resetRound(room);
 }
 
-// Ce que voit un joueur : jamais les secrets, jamais la carte des autres, l'espion seulement au résultat.
+// Ce que voit un joueur : jamais les secrets, jamais la carte des autres, les espions seulement au résultat.
 function legacyBase(room) {
   const base = { spy: 0, agents: 0 };
   Object.values(room.history || {}).forEach((w) => { if (w in base) base[w] += 1; });
@@ -598,22 +760,23 @@ function view(room, viewer, now) {
   const pub = {
     code: room.code, status: room.status, round: room.round, phase: room.phase, mode: modeOf(room), off: under.cleanOff(room.off), mask: room.mask, weights: room.weights || null,
     hostId: room.hostId, players: room.players.map((p) => ({ id: p.id, name: p.name, online: !p.gone && (p.seen == null || now - p.seen < OFFLINE_MS), gone: p.gone || null })),
-    minPlayers: MIN_PLAYERS, maxPlayers: MAX_PLAYERS, updatedAt: room.updatedAt || room.createdAt,
-    score: { spy: 0, agents: 0 },
+    minPlayers: MIN_PLAYERS, maxPlayers: MAX_PLAYERS, spyCount: spyCount(room.players.length), updatedAt: room.updatedAt || room.createdAt,
+    totals: { found: 0, hidden: 0 },
     history: [], board: [],
     build: process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || "local",
   };
   const base = room.base || legacyBase(room);
-  pub.score = { spy: base.spy, agents: base.agents };
-  (room.log || []).forEach((e) => { if (e.winner in pub.score) pub.score[e.winner] += 1; });
+  pub.totals = { found: base.found !== undefined ? base.found : (base.agents || 0), hidden: base.hidden !== undefined ? base.hidden : (base.spy || 0) };
+  (room.log || []).forEach((e) => { const t = entryTotals(e); pub.totals.found += t.found; pub.totals.hidden += t.hidden; });
   pub.history = (room.log || []).slice(-20);
-  pub.board = Object.values(room.stats || {}).map((s) => ({ name: s.name, played: s.played, wins: s.wins, spy: s.spy }))
-    .sort((a, b) => b.wins - a.wins || a.played - b.played || a.name.localeCompare(b.name));
+  pub.board = Object.values(room.stats || {}).map((s) => ({ name: s.name, played: s.played, points: s.points !== undefined ? s.points : (s.wins || 0), spy: s.spy }))
+    .sort((a, b) => b.points - a.points || a.played - b.played || a.name.localeCompare(b.name));
   if (viewer) pub.me = { id: viewer.id, name: viewer.name, isHost: viewer.id === room.hostId };
   if (room.status !== "playing") return pub;
 
   const uc = modeOf(room) === "undercover";
   const d = roundDeal(room);
+  pub.spyCount = d.k;
   pub.roundIds = (d.ids && d.ids.length) ? d.ids.slice() : room.players.map((p) => p.id);
   pub.first = d.first;
   pub.turn = room.turn || d.first;
@@ -623,38 +786,48 @@ function view(room, viewer, now) {
   if (uc) pub.words = room.words || [];
   pub.questions = questionCounts(room);
   pub.questionsPerPlayer = QUESTIONS;
-  pub.voted = Object.keys(room.votes);
+  const need = needVotes(room);
+  pub.votesNeeded = need;
+  pub.voted = Object.keys(room.votes || {}).filter((id) => ballotOf(room, id).length === need);
   if (viewer) {
-    pub.me.vote = room.votes[viewer.id] || null;
+    pub.me.votes = ballotOf(room, viewer.id);
+    const isSpy = d.spies.includes(viewer.id);
     if (uc) {
-      const c = viewer.id === d.spy ? d.other : d.agents;
+      const c = isSpy ? d.other : d.agents;
       pub.me.card = { cat: "P", name: c.name, anime: c.univers };
-    } else pub.me.card = viewer.id === d.spy
+    } else pub.me.card = isSpy
       ? { spy: true, cat: d.target.cat, kind: d.target.kind, theme: d.target.kind === "anime" ? null : d.target.anime }
       : { spy: false, cat: d.target.cat, name: d.target.name, anime: d.target.anime };
   }
   if (room.phase === "result") {
+    const status = roundStatus(room), pending = status === "pending", isVoid = status === "void";
     const t = tally(room);
-    if (uc) pub.result = {
-      spyId: d.spy, accusedId: t.accused, counts: t.counts, votes: room.votes,
-      pair: { agents: { name: d.agents.name, univers: d.agents.univers }, spy: { name: d.other.name, univers: d.other.univers } },
-      guess: null, winner: outcome(room), void: room.void || null, judgeId: null,
+    const judge = uc ? null : judgeOf(room);
+    const vid = viewer ? viewer.id : null;
+    const isJudge = Boolean(vid && judge && judge.id === vid);
+    const votes = {};
+    if (!isVoid) Object.keys(room.votes || {}).forEach((by) => { votes[by] = ballotOf(room, by); });
+    const res = pub.result = {
+      status, void: room.void ? { reason: room.void.reason, who: room.void.who || null } : null,
+      spies: d.spies.slice(), found: isVoid ? [] : t.found, accused: isVoid ? [] : t.accused, tied: isVoid ? [] : t.tied,
+      counts: isVoid ? {} : t.counts, votes, points: roundPoints(room), guesses: [],
+      judgeId: pending && judge ? judge.id : null,
     };
-    else pub.result = {
-      spyId: d.spy, accusedId: t.accused, counts: t.counts, votes: room.votes,
-      guess: room.guess, winner: outcome(room), void: room.void || null, judgeId: null,
-    };
-    if (!uc) {
-      const pending = pub.result.winner === null && !room.void;
-      // Tant que l'espion démasqué n'a pas tenté sa chance, la réponse reste cachée à l'espion (et à qui n'est pas dans le salon).
-      if (!pending || (viewer && viewer.id !== d.spy)) pub.result.answer = { cat: d.target.cat, name: d.target.name, anime: d.target.anime };
-      if (pending) pub.result.judgeId = (judgeOf(room) || {}).id || null;
-    }
+    const gs = room.guesses || {};
+    Object.keys(gs).forEach((id) => {
+      const g = gs[id], judged = g.ok === true || g.ok === false;
+      const o = { id, state: judged ? "judged" : (g.text ? "written" : "waiting") };
+      if (!pending || isJudge || vid === id) o.text = g.text || "";
+      if (judged && (!pending || isJudge)) o.ok = g.ok;
+      res.guesses.push(o);
+    });
+    if (uc) res.pair = { agents: { name: d.agents.name, univers: d.agents.univers }, spy: { name: d.other.name, univers: d.other.univers } };
+    else if (!pending || (viewer && !d.spies.includes(viewer.id))) res.answer = { cat: d.target.cat, name: d.target.name, anime: d.target.anime };
   }
   return pub;
 }
 
 module.exports = {
   GameError, MIN_PLAYERS, MAX_PLAYERS, randomCode, newRoom, findPlayer, join, comeBack, leave, kick, takeHost, judgeOf, active, upgrade, settle, setMode, setMask, setOff, start, _pickPairStateful: pickPairStateful, _pickCardStateful: pickCardStateful,
-  ask, answer, skip, say, vote, guess, next, backToLobby, view, deal, roundDeal, dealUndercover, modeOf, tally, outcome,
+  ask, answer, skip, say, vote, guess, guessText, next, backToLobby, view, deal, roundDeal, dealUndercover, modeOf, tally, spyCount, foundSet, needVotes, roundStatus, roundPoints,
 };

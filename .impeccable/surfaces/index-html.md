@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: the single page of Capsule Inc: home (Créer, Animés, Rejoindre) and the game screen. Visitor mode: Operate. Build path: code-led (no image generation).
 
-Audience and job: friends on a Discord call, each in their own Chrome tab on PC, no screen sharing. Host sets up in under a minute; players join with code + number, read their card, run the three phases, vote for another player (most votes is accused, a tie at the top saves the spy), see the verdict, move on together. The host can change the mode, themes and universes from the lobby.
+Audience and job: friends on a Discord call, each in their own Chrome tab on PC, no screen sharing. Host sets up in under a minute; players join with code + number, read their card, run the three phases, vote for k other players (k = number of spies, 1 to 3; the k most voted are unmasked, a tie at the cutoff unmasks only if every tied player is a spy; points per vote, no winning team), see the verdict, move on together. The host can change the mode, themes and universes from the lobby.
 
 In Undercover mode the talk phase is a words panel: one word per turn typed in the page, and a word log table (Tour 1, Tour 2) shared by everyone.
 
