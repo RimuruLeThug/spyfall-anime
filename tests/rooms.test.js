@@ -610,7 +610,7 @@ async function wordRules() {
   assert.ok(wp("Ligh", [], "Light Yagami").startsWith("Tu ne peux pas donner le nom"));
   assert.strictEqual(wp("night", [], "Light Yagami"), null);
   assert.strictEqual(wp("lumiere", [], "Light Yagami"), null);
-  // via l'API : un seul mot, doublon, nom de sa propre carte, messages identiques pour tous, rien sur les autres cartes
+  // via l'API : mot avec espaces, doublon, nom de sa propre carte, messages identiques pour tous, rien sur les autres cartes
   const { code, ps } = await setup("undercover", 3, []);
   const r = await raw(code); const d = game.roundDeal(r);
   const cur = ps.find((p) => p.id === r.turn || p.id === d.first);
