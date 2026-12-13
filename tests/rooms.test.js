@@ -685,19 +685,20 @@ async function statefulSpyfall() {
   for (const weights of [cards.cleanWeights(undefined), { anime: 5, jeu: 1, people: 3, objects: 2 }, { anime: 0, jeu: 4, people: 1, objects: 1 }]) {
     const { room, player } = game.newRoom("ABCD", "A", cards.FULL, weights, "spyfall", []);
     game.join(room, "B"); game.join(room, "C");
+    const w = cards.cleanWeights(weights); let prevCat = null;
     for (let d = 1; d <= 30; d++) {
       room.status = "lobby"; game.start(room, player);
-      const legacy = cards.pickCard(room.mask, room.seed, room.draw, room.weights);
       assert.strictEqual(room.draw, d);
-      assert.strictEqual(room.deal.target.name, legacy.name, "draw " + d + " == pickCard");
-      assert.strictEqual(room.deal.target.anime, legacy.anime);
+      const t = room.deal.target;
+      assert.ok(cards.pool(room.mask).some((c) => c.name === t.name && c.anime === t.anime), "draw " + d + " in pool");
+      assert.notStrictEqual(t.cat, prevCat, "draw " + d + " new category"); prevCat = t.cat;
+      assert.ok(w[t.kind] > 0, "draw " + d + " family has weight");
     }
     // salon ancien sans seenCards : on rejoue et on retombe sur la même suite
     const clone = JSON.parse(JSON.stringify(room)); delete clone.seenCards;
     for (let d = 31; d <= 45; d++) {
       for (const rm of [room, clone]) { rm.status = "lobby"; game.start(rm, rm.players[0]); }
       assert.strictEqual(clone.deal.target.name, room.deal.target.name);
-      assert.strictEqual(room.deal.target.name, cards.pickCard(room.mask, room.seed, room.draw, room.weights).name);
     }
   }
   // sans poids (salon ancien) : formule d'origine
@@ -1835,6 +1836,18 @@ async function legacyMulti() {
 }
 
 // ---------- 10. aucune fuite avant le résultat ----------
+async function noSameCat() {
+  for (const mask of [cards.DEFAULT_MASK, cards.FULL]) {
+    const room = { mask, seed: "cat" + mask, weights: null };
+    let prev = null;
+    for (let d = 1; d <= 200; d++) { const c = game._pickCardStateful(room, d); assert.notStrictEqual(c.cat, prev, "draw " + d); prev = c.cat; }
+  }
+  // un seul animé coché : toujours au moins deux catégories, donc pas de répétition non plus
+  const one = { mask: 1, seed: "one", weights: null }; let prev = null;
+  const cats = new Set(cards.pool(1).map((c) => c.cat));
+  for (let d = 1; d <= 40; d++) { const c = game._pickCardStateful(one, d); if (cats.size > 1) assert.notStrictEqual(c.cat, prev); prev = c.cat; }
+}
+
 async function noLeaks() {
   for (const mode of ["spyfall", "undercover"]) {
     const { code, ps } = await setup(mode, 6);
@@ -1923,6 +1936,7 @@ async function noLeaks() {
   await section("vote shrinks when a player leaves", voteShrink);
   await section("legacy single-spy rooms upgrade", legacyMulti);
   await section("no leaks before the result", noLeaks);
+  await section("spyfall never repeats a category twice in a row", noSameCat);
   console.log(failed ? "\n" + failed + " section(s) FAILED" : "\nALL GREEN");
   process.exit(failed ? 1 : 0);
 })();

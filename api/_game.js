@@ -280,22 +280,38 @@ function seedSeenPairs(room, draw) {
 }
 
 // Spyfall : même famille que pickCard, puis première carte du mélange de la famille pas encore vue.
+// Spyfall : jamais la même catégorie (lieu, objet, personnage, personnalité...) deux manches de suite,
+// quand le pool coché le permet. Si la famille tirée n'a que cette catégorie, on prend une autre famille.
 function pickCardStateful(room, draw) {
-  const fam = cards.pickCard(room.mask, room.seed, draw, room.weights).kind;
-  const byFam = cards.pool(room.mask).filter((c) => c.kind === fam);
+  const all = cards.pool(room.mask);
+  const last = room.lastCat || null;
+  const okCat = (c) => !last || c.cat !== last;
+  let fam = cards.pickCard(room.mask, room.seed, draw, room.weights).kind;
+  if (last && !all.some((c) => c.kind === fam && okCat(c))) {
+    const w = cards.cleanWeights(room.weights);
+    const fams = [...new Set(all.filter(okCat).map((c) => c.kind))];
+    const live = fams.filter((f) => w[f] > 0);
+    const from = live.length ? live : fams;
+    if (from.length) fam = from[Math.floor(cards.rng(room.seed + "|autre-cat|" + draw)() * from.length)];
+  }
+  const byFam = all.filter((c) => c.kind === fam);
   const order = cards.shuffle(byFam, cards.rng(room.seed + "|ordre|" + fam));
   const seenAll = room.seenCards || (room.seenCards = {});
   let seen = new Set(seenAll[fam] || []);
-  let cand = order.filter((c) => !seen.has(cardKey(c)));
+  let cand = order.filter((c) => !seen.has(cardKey(c)) && okCat(c));
+  if (!cand.length && order.some(okCat)) { seen = new Set(); cand = order.filter(okCat); }
+  if (!cand.length) { cand = order.filter((c) => !seen.has(cardKey(c))); }
   if (!cand.length) { seen = new Set(); cand = order; }
   const card = cand[0];
   seen.add(cardKey(card));
   seenAll[fam] = Array.from(seen);
+  room.lastCat = card.cat;
   return card;
 }
 function seedSeenCards(room, draw) {
   if (room.seenCards) return;
   room.seenCards = {};
+  room.lastCat = null;
   for (let d = 1; d < draw; d++) pickCardStateful(room, d);
 }
 
