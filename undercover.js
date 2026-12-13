@@ -38,7 +38,6 @@ var UNIVERS = [
  {id:"sxf",name:"Spy x Family",kind:"anime"},
  {id:"tg",name:"Tokyo Ghoul",kind:"anime"},
  // Jeux vidéo
- {id:"amongus",name:"Among Us",kind:"jeu"},
  {id:"ac",name:"Assassin's Creed",kind:"jeu"},
  {id:"brawl",name:"Brawl Stars",kind:"jeu"},
  {id:"cr",name:"Clash Royale",kind:"jeu"},
@@ -131,8 +130,7 @@ var PAIRS = [
  P("p5","Joker","Ryuji Sakamoto"), P("p5","Ann Takamaki","Makoto Niijima"), P("undertale","Toriel","Asgore"), P("undertale","Undyne","Papyrus"),
  P("brawl","El Primo","Bull"), P("cr","P.E.K.K.A","Méga chevalier"), P("hsr","Kafka","Blade"), P("genshin","Zhongli","Shogun Raiden"),
  P("ac","Ezio Auditore","Edward Kenway"), P("witcher","Geralt de Riv","Ciri"), P("sonic","Shadow","Silver"), P("mgs","Raiden","Gray Fox"),
- P("re","Ada Wong","Jill Valentine"), P("ow","Reaper","Soldier: 76"), P("valorant","Sova","Cypher"),
- P("amongus","Ingénieur","Scientifique"), P("elden","Malenia","Radahn"), P("elden","Ranni","Melina"), P("elden","Godrick le Greffé","Margit"), P("rdr2","Arthur Morgan","John Marston"), P("rdr2","Dutch van der Linde","Hosea Matthews"), P("zelda","Link","Zelda"), P("zelda","Link","Ganondorf"), P("zelda","Zelda","Midona"), P("souls","Artorias","Ornstein"), P("souls","Gwyn","Nito"), P("fortnite","Midas","Meowscles"), P("gow","Zeus","Odin"), P("gow","Baldur","Thor"), P("gta","Trevor","Franklin"), P("gta","Franklin","Lamar"), P("minecraft","Creeper","Enderman"), P("minecraft","Zombie","Squelette"), P("tekken","Paul Phoenix","Marshall Law"), P("mario","Wario","Waluigi"), P("lol","Garen","Darius"), P("lol","Thresh","Blitzcrank"), P("kh","Kairi","Naminé"), P("sf","Zangief","E. Honda"),
+ P("re","Ada Wong","Jill Valentine"), P("ow","Reaper","Soldier: 76"), P("valorant","Sova","Cypher"), P("elden","Malenia","Radahn"), P("rdr2","Arthur Morgan","John Marston"), P("zelda","Link","Zelda"), P("zelda","Link","Ganondorf"), P("fortnite","Midas","Meowscles"), P("gow","Zeus","Odin"), P("gta","Trevor","Franklin"), P("gta","Franklin","Lamar"), P("minecraft","Creeper","Enderman"), P("minecraft","Zombie","Squelette"), P("mario","Wario","Waluigi"),
  // ---------- Crossovers ----------
  P("naruto op","Naruto Uzumaki","Monkey D. Luffy"), P("db op","Son Goku","Monkey D. Luffy"), P("db sf","Son Goku","Ryu"), P("csm naruto","Denji","Naruto Uzumaki"),
  P("jjk naruto","Satoru Gojo","Kakashi Hatake"), P("dn geass","Light Yagami","Lelouch"), P("db naruto","Vegeta","Sasuke Uchiha"), P("mha db","Katsuki Bakugo","Vegeta"), P("naruto tekken","Sasuke Uchiha","Jin Kazama"), P("jojo ds","Dio Brando","Muzan Kibutsuji"), P("ds mha","Tanjiro Kamado","Izuku Midoriya"), P("ds op","Kyojuro Rengoku","Portgas D. Ace"), P("ds aot","Giyu Tomioka","Livaï Ackerman"), P("sxf aot","Yor Forger","Mikasa Ackerman"),
@@ -142,8 +140,8 @@ var PAIRS = [
  P("mario sonic","Mario","Sonic"), P("mario sonic","Bowser","Docteur Robotnik"), P("sf mk","Ryu","Liu Kang"), P("tekken sf","Kazuya Mishima","Akuma"),
  P("gow witcher","Kratos","Geralt de Riv"), P("solo sao","Sung Jin-Woo","Kirito"), P("hxh naruto","Killua Zoldyck","Sasuke Uchiha"),
  P("p5 dn","Akechi","Light Yagami"), P("valorant lol","Jett","Yasuo"), P("valorant ow","Sova","Hanzo"), P("ft op","Natsu Dragneel","Monkey D. Luffy"),
- P("7ds mha","Escanor","All Might"), P("hsr genshin","Dan Heng","Xiao"),
- P("mario zelda","Peach","Zelda"), P("valorant ow","Sage","Mercy"), P("ow valorant","Reaper","Omen"), P("sonic db","Shadow","Vegeta")
+ P("7ds mha","Escanor","All Might"),
+ P("mario zelda","Peach","Zelda"), P("sonic db","Shadow","Vegeta")
 ];
 
 var BY_ID = {};

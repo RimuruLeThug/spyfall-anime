@@ -1986,8 +1986,10 @@ async function themesData() {
   assert.deepStrictEqual(cards.ALL_IDS.slice(25), GAME_IDS, "les nouveaux thèmes sont ajoutés à la fin, dans l'ordre");
   GAME_IDS.forEach((id) => {
     const a = cards.ANIME.find((x) => x.id === id), u = under.UNIVERS.find((x) => x.id === id);
-    assert.ok(a && u, id + " présent des deux côtés");
-    assert.strictEqual(a.name, u.name, id + " même nom que dans Undercover"); assert.strictEqual(a.kind, "jeu"); assert.strictEqual(u.kind, "jeu");
+    assert.ok(a, id + " présent dans Spyfall"); assert.strictEqual(a.kind, "jeu");
+    if (id === "amongus") { assert.strictEqual(u, undefined, "Among Us n'a plus de paire Undercover"); return; }
+    assert.ok(u, id + " présent des deux côtés");
+    assert.strictEqual(a.name, u.name, id + " même nom que dans Undercover"); assert.strictEqual(u.kind, "jeu");
   });
   assert.strictEqual(cards.FULL, undefined); assert.strictEqual(cards.DEFAULT_MASK, undefined);
   assert.strictEqual(cards.FAMILIES.find((f) => f.k === "jeu").label, "Jeux vidéo");
@@ -2000,7 +2002,7 @@ async function themesData() {
   assert.deepStrictEqual(cards.themeIds("5"), ["csm", "ds"]); assert.deepStrictEqual(cards.themeIds(5), ["csm", "ds"]);
   const copy = cards.themeIds(cards.ALL_IDS); copy.push("x"); assert.strictEqual(cards.ALL_IDS.length, 41, "themeIds renvoie une copie");
   assert.strictEqual(cards.legacyMask(["mario"]), 0); assert.strictEqual(cards.legacyMask(["mario", "csm", "objets"]), 1 + 16777216);
-  // les 16 thèmes jeux donnent un pool de cartes de jeux uniquement
+  // les 13 thèmes jeux donnent un pool de cartes de jeux uniquement
   assert.ok(cards.pool(GAME_IDS).length > 0 && cards.pool(GAME_IDS).every((c) => c.kind === "jeu"));
   assert.strictEqual(cards.pool(cards.ALL_IDS).length, cards.pool(cards.LEGACY_IDS).length + cards.pool(GAME_IDS).length);
 }
@@ -2027,8 +2029,8 @@ async function themesApi() {
   }
   // 41 thèmes : sélection, mask de compatibilité
   const code = c.state.code, host = { id: c.id, secret: c.secret };
-  const games17 = GAME_IDS.concat(["lol"]);
-  let st = await okAct(code, host, "setMask", { themes: games17 });
+  const games14 = GAME_IDS.concat(["lol"]);
+  let st = await okAct(code, host, "setMask", { themes: games14 });
   assert.strictEqual(st.themes.length, 17); assert.strictEqual(st.mask, 16384);
   st = await okAct(code, host, "setMask", { themes: ["mario", "zelda"] });
   assert.deepStrictEqual(st.themes, ["mario", "zelda"]); assert.strictEqual(st.mask, 0);
