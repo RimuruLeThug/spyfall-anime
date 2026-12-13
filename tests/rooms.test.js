@@ -1939,12 +1939,12 @@ async function noLeaks() {
 }
 
 // ---------- Thèmes : listes d'ids (ancien masque numérique conservé pour les anciens salons et clients) ----------
-// Valeurs de référence relevées sur le code d'avant la migration : mêmes masques, mêmes tirages.
+// Valeurs de référence (migration validée le 2026-12-13 ; FULL, MIX et LOL recalculées après le tri des lieux de LoL).
 const GOLD = {
   DEFAULT: { m: 8372223, len: 219, ph: 985554405, pk: [-723856019, 380769574, 655396890], pw: [-723856019, 380769574, 655396890], st: [2072727934, 2072727934, -218501028, -218501028], f3: ["L'Enfer", "L'Akatsuki", "Pierre"] },
-  FULL: { m: 33554431, len: 549, ph: -786107013, pk: [617230554, -132332680, -457510399], pw: [-327519569, -594437395, -1090513123], st: [-1894432690, 764502603, 1373252750, -337720098], f3: ["Warwick", "David Lisnard", "Fildrong"] },
-  MIX: { m: 25183233, len: 357, ph: 503283213, pk: [587443309, -975712900, -495469881], pw: [650013334, -3384808, -1779036967], st: [-1025974075, 24187641, -996097985, 977723671], f3: ["Warwick", "David Lisnard", "Fildrong"] },
-  LOL: { m: 16384, len: 235, ph: -1392322887, pk: [-1240021539, 1524683200, -914769010], pw: [-1240021539, 1524683200, -914769010], st: [211617894, 211617894, -654562091, -654562091], f3: ["Warwick", "Targon", "Le Fléau de liche"] },
+  FULL: { m: 33554431, len: 542, ph: -1427100198, pk: [1355278814, 16002910, -833375107], pw: [1718520637, 1737285984, -1559884769], st: [368410799, 1529981430, 2138640342, -345895944], f3: ["Nocturne", "David Lisnard", "Fildrong"] },
+  MIX: { m: 25183233, len: 350, ph: -576865625, pk: [1947429257, -1663431545, 1065782636], pw: [-265719214, -2074023632, -1105190147], st: [1116546722, -957712176, -516461391, 167522099], f3: ["Nocturne", "David Lisnard", "Fildrong"] },
+  LOL: { m: 16384, len: 228, ph: 15421056, pk: [-1571094899, 382007910, -1728257109], pw: [-1571094899, 382007910, -1728257109], st: [-87233219, -87233219, -394657755, -394657755], f3: ["Nocturne", "Briar", "Anivia"] },
 };
 const GOLD_W = { anime: 3, jeu: 1, people: 0, objects: 2 };
 

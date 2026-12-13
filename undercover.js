@@ -101,7 +101,7 @@ var PAIRS = [
  P("csm","Makima","Reze"), P("sxf","Yor Forger","Fiona Frost"), P("frieren","Frieren","Serie"),
  P("solo","Igris","Beru"), P("tg","Ken Kaneki","Kisho Arima"),
  // ---------- Jeux vidéo ----------
- P("lol","Jinx","Vi"), P("lol","Yasuo","Yone"), P("lol","Akali","Zed"),
+ P("lol","Jinx","Vi"), P("lol","Garen","Darius"), P("lol","Yasuo","Yone"), P("lol","Akali","Zed"),
  P("valorant","Jett","Reyna"), P("valorant","Phoenix","Raze"), P("valorant","Omen","Brimstone"),
  P("ow","Mercy","Ana"), P("ow","Widowmaker","Hanzo"), P("ow","Genji","Hanzo"),
  P("mario","Mario","Luigi"), P("mario","Bowser","Wario"), P("mario","Peach","Daisy"),
@@ -126,7 +126,7 @@ var PAIRS = [
  P("undertale","Sans","Papyrus"),
  P("brawl","Shelly","Colt"), P("brawl","Mortis","Crow"),
  P("cr","Sorcier électrique","Sorcier de glace"), P("cr","Prince","Prince noir"),
- P("gow","Kratos","Thor"), P("minecraft","Ender Dragon","Wither"), P("fortnite","Peely","Fishstick"), P("souls","Solaire","Siegmeyer"),
+ P("gow","Kratos","Thor"), P("minecraft","Ender Dragon","Wither"), P("souls","Solaire","Siegmeyer"),
  P("p5","Joker","Ryuji Sakamoto"), P("p5","Ann Takamaki","Makoto Niijima"), P("undertale","Toriel","Asgore"), P("undertale","Undyne","Papyrus"),
  P("brawl","El Primo","Bull"), P("cr","P.E.K.K.A","Méga chevalier"), P("hsr","Kafka","Blade"), P("genshin","Zhongli","Shogun Raiden"),
  P("ac","Ezio Auditore","Edward Kenway"), P("witcher","Geralt de Riv","Ciri"), P("sonic","Shadow","Silver"), P("mgs","Raiden","Gray Fox"),
