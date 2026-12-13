@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capsule Inc : Spyfall et Undercover en ligne, les jeux d'espion gratuits entre potes</title>
 <meta name="google-site-verification" content="FXNucFOmjgJsSqCRxr1B4mwXIPBhR-nKRSwwFx9r3So">
-<meta name="description" content="Capsule Inc réunit deux jeux d'espion à jouer entre potes sur Discord : Spyfall version anime (lieux, objets, groupes, personnages d'animés, champions de League of Legends) et Undercover. Gratuit, sans compte, de 3 à 15 joueurs.">
+<meta name="description" content="Capsule Inc réunit deux jeux d'espion à jouer entre potes sur Discord : Spyfall version anime (lieux, objets, groupes et personnages d'animés, de jeux vidéo, personnalités, objets du quotidien) et Undercover. Gratuit, sans compte, de 3 à 15 joueurs.">
 <link rel="canonical" href="https://spyfall-anime.vercel.app/">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
@@ -372,7 +372,8 @@ ol.steps li::marker{font-weight:800;color:var(--brand-ink)}
 .anime:hover{border-color:var(--seam-hi)}
 .anime input{width:18px;height:18px;margin:3px 0 0;flex:none}
 .anime b{display:block;font-weight:800}
-.anime small{display:flex;gap:10px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
+.anime>span{min-width:0}
+.anime small{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
 .anime small i{display:inline-flex;align-items:center;gap:4px;font-style:normal}
 .anime small .dot{width:9px;height:9px}
 .anime:has(input:not(:checked)){background:var(--shell);border-style:dashed}
@@ -628,7 +629,7 @@ details.log>div{padding:0 12px 12px}
 #h-other{display:flex;flex-direction:column;gap:8px}
 #h-other .hint{margin-top:2px}
 @media (min-width:900px){.col.side-sticky.sel-on{top:calc(var(--top-h,60px) + 14px);max-height:calc(100vh - var(--top-h,60px) - 28px);overflow:auto;scrollbar-width:thin}}
-@media (max-width:520px){.sel-grids .anime-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.sel-strip .btn{white-space:nowrap}}
+@media (max-width:520px){.sel-grids .anime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-strip .btn{white-space:nowrap}}
 .sel-panel{gap:14px}
 .sel-strip{position:sticky;top:var(--top-h,58px);z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--shell);border:1px solid var(--seam);border-radius:12px;padding:8px 8px 8px 14px;grid-column:1/-1}
 .sel-strip .count-line{font-weight:700;font-size:.9rem;overflow-wrap:anywhere;min-width:0}
@@ -641,6 +642,16 @@ details.log>div{padding:0 12px 12px}
 .bulk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bulk .btn{white-space:normal;text-align:center}
 .anime:has(input:disabled){cursor:not-allowed}
 .sel-grids{display:flex;flex-direction:column;gap:12px}
+.grp-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;padding:12px 8px 8px 14px;border:1px solid var(--seam);border-radius:12px;background:repeating-linear-gradient(-45deg,var(--stripe-n) 0 6px,transparent 6px 12px) top/100% 6px no-repeat,var(--shell)}
+.grp-h:first-child{margin-top:0}
+.grp-h h3{flex:1 1 9rem;min-width:0;font-size:1.1rem;overflow-wrap:anywhere}
+.grp-n{font-size:1.1rem;white-space:nowrap}
+.grp-btns{display:flex;gap:6px;margin-left:auto}
+.grp-btns .btn.small{min-height:44px;padding:9px 12px 7px}
+.grp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.anime b{overflow-wrap:break-word;hyphens:manual}
+@media (max-width:360px){.sel-grids .anime-grid{grid-template-columns:minmax(0,1fr)}.sel-grids .anime{align-items:center}}
+@media (max-width:520px){.grp-btns{flex:1 1 100%}.grp-btns .btn.small{flex:1}}
 .anime.cross-tile{background:var(--machine);border-color:var(--seam-hi)}
 .anime.cross-tile small{display:block;font-size:.85rem;line-height:1.4}
 .anime.nopair small{color:var(--muted)}
@@ -775,7 +786,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
             </div>
             <div class="bulk">
               <button class="btn small ghost" type="button" id="a-anime">Que les animés</button>
-              <button class="btn small ghost" type="button" id="a-lol">Que League of Legends</button>
+              <button class="btn small ghost" type="button" id="a-games">Que les jeux vidéo</button>
               <button class="btn small ghost" type="button" id="a-people">Que les personnalités</button>
               <button class="btn small ghost" type="button" id="a-objects">Que le quotidien</button>
               <button class="btn small ghost" type="button" id="a-all">Tout</button>
@@ -799,14 +810,14 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
               <p class="hint">Les chiffres comptent les cartes.</p>
             </div>
           </div>
-          <div class="sel-grids">
-            <h3>Animés</h3>
+          <div class="sel-grids" id="a-grids">
+            <div class="grp-h" data-grp="anime"><h3>Animés</h3><span class="grp-n count" id="gn-anime"></span><span class="grp-btns"><button class="btn small ghost" type="button" data-grp="anime" data-act="all" aria-label="Tout cocher : Animés">Tout</button><button class="btn small ghost" type="button" data-grp="anime" data-act="none" aria-label="Tout décocher : Animés">Rien</button></span></div>
             <div class="anime-grid" id="a-grid"></div>
-            <h3>Jeux vidéo</h3>
+            <div class="grp-h" data-grp="jeu"><h3>Jeux vidéo</h3><span class="grp-n count" id="gn-jeu"></span><span class="grp-btns"><button class="btn small ghost" type="button" data-grp="jeu" data-act="all" aria-label="Tout cocher : Jeux vidéo">Tout</button><button class="btn small ghost" type="button" data-grp="jeu" data-act="none" aria-label="Tout décocher : Jeux vidéo">Rien</button></span></div>
             <div class="anime-grid" id="a-grid-games"></div>
-            <h3>Personnalités</h3>
+            <div class="grp-h" data-grp="people"><h3>Personnalités</h3><span class="grp-n count" id="gn-people"></span><span class="grp-btns"><button class="btn small ghost" type="button" data-grp="people" data-act="all" aria-label="Tout cocher : Personnalités">Tout</button><button class="btn small ghost" type="button" data-grp="people" data-act="none" aria-label="Tout décocher : Personnalités">Rien</button></span></div>
             <div class="anime-grid" id="a-grid-people"></div>
-            <h3>Objets et lieux du quotidien</h3>
+            <div class="grp-h" data-grp="objects"><h3>Objets et lieux du quotidien</h3><span class="grp-n count" id="gn-objects"></span><span class="grp-btns"><button class="btn small ghost" type="button" data-grp="objects" data-act="all" aria-label="Tout cocher : Objets et lieux du quotidien">Tout</button><button class="btn small ghost" type="button" data-grp="objects" data-act="none" aria-label="Tout décocher : Objets et lieux du quotidien">Rien</button></span></div>
             <div class="anime-grid" id="a-grid-objects"></div>
           </div>
         </div>
@@ -837,7 +848,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
 
       <div class="showcase" id="showcase">
         <h1>Capsule Inc, les jeux d'espion entre potes</h1>
-        <p class="lead" id="h-lead">Chaque manche, tout le monde tire la même capsule : un <strong>lieu</strong>, un <strong>objet</strong>, un <strong>groupe</strong> ou un <strong>personnage</strong> tiré d'un animé. Sauf les <strong>espions</strong> (1 à 3 selon le nombre de joueurs), qui tombent sur une capsule vide. Il y a aussi des thèmes <strong>League of Legends</strong>, <strong>personnalités</strong> et <strong>objets du quotidien</strong>.</p>
+        <p class="lead" id="h-lead">Chaque manche, tout le monde tire la même capsule : un <strong>lieu</strong>, un <strong>objet</strong>, un <strong>groupe</strong> ou un <strong>personnage</strong> tiré d'un animé ou d'un jeu vidéo. Sauf les <strong>espions</strong> (1 à 3 selon le nombre de joueurs), qui tombent sur une capsule vide. Il y a aussi des thèmes <strong>personnalités</strong> et <strong>objets du quotidien</strong>.</p>
         <div class="plastics" id="h-plastics" aria-label="Les capsules du labo">
           <div class="plastic" data-cat="L"><span class="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>Lieu</b><small>Un endroit d'un animé</small></div>
           <div class="plastic" data-cat="O"><span class="capsule" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>Objet</b><small>Un objet culte</small></div>
@@ -876,7 +887,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
           <div><dt>Pas assez de joueurs ?</dt><dd>Rejoins le <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord de Capsule Inc</a> : poste ton code dans #cherche-joueurs et retrouve les autres dans un vocal Partie 1, 2 ou 3.</dd></div>
           <div><dt>Comment marche le vote ?</dt><dd>Il y a 1 espion de 3 à 5 joueurs, 2 de 6 à 10 et 3 de 11 à 15 (recalculé à chaque manche). Chacun donne autant de votes qu'il y a d'espions, à des joueurs différents, et peut les changer tant que le vote est ouvert. Les joueurs les plus votés sont démasqués ; s'il y a égalité à la limite, ils ne le sont que si ce sont tous des espions. Un agent marque 1 point par vote sur un vrai espion, un espion marque 1 point s'il n'est pas démasqué.</dd></div>
           <div><dt>C'est quoi le mode Undercover ?</dt><dd>Un deuxième mode de jeu : tout le monde a le même personnage, sauf les espions (1, 2 ou 3 selon le nombre de joueurs) qui ont tous un autre personnage très proche, sans le savoir et sans se connaître. Chacun donne deux mots, puis on vote. Tu le choisis en créant le salon.</dd></div>
-          <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et aux champions de League of Legends) et inspiré des parties de Sunroof Geeky et Reyd. Le nom Capsule Inc est un clin d'œil de fan à un manga culte, et le site reste non officiel.</dd></div>
+          <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et à des jeux vidéo comme League of Legends, Minecraft ou Zelda) et inspiré des parties de Sunroof Geeky et Reyd. Le nom Capsule Inc est un clin d'œil de fan à un manga culte, et le site reste non officiel.</dd></div>
         </dl>
       </div>
     </div>
@@ -1074,7 +1085,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
 <script src="/undercover.js"></script>
 <script>
 (function(){
-  var C=window.SpyfallCards,ANIME=C.ANIME,FULL=C.FULL,U=window.SpyfallUndercover;
+  var C=window.SpyfallCards,ANIME=C.ANIME,U=window.SpyfallUndercover;
   var $=function(id){return document.getElementById(id);};
   function store(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function read(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
@@ -1082,10 +1093,19 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
 
   var session=read("spyfall-session");   // {code,id,secret}
   var capView=null, live=false, phaseSeen=null, shownScreen="home", state=null, busy=false, timer=null, openRound=null, cardKey=null, hostOffSince=null, lastName=read("spyfall-name")||"";
-  var selMask=read("spyfall-anime-mask");
-  if(!(selMask>=1&&selMask<=FULL))selMask=C.DEFAULT_MASK;
-  // Ancienne sélection « tous les animés » (avant JoJo et L'Attaque des Titans) : on y ajoute les nouveaux.
-  if(selMask===16383||selMask===114687){selMask=C.DEFAULT_MASK;store("spyfall-anime-mask",selMask);}
+  // Thèmes cochés : liste d'ids. On migre l'ancien masque numérique (clé « spyfall-anime-mask », laissée en place).
+  function loadSel(){
+    var s=read("spyfall-themes"),t=Array.isArray(s)?C.themeIds(s):[];
+    if(t.length)return t;
+    var m=read("spyfall-anime-mask");
+    if(typeof m==="number"&&Number.isInteger(m)&&m>=1&&m<=33554431){
+      // Ancienne sélection « tous les animés » (avant JoJo et L'Attaque des Titans) : on y ajoute les nouveaux.
+      t=(m===16383||m===114687)?C.DEFAULT_IDS.slice():C.themeIds(m);
+      if(t.length){store("spyfall-themes",t);return t;}
+    }
+    return C.DEFAULT_IDS.slice();
+  }
+  var selThemes=loadSel();
   var mode=read("spyfall-mode")==="undercover"?"undercover":"spyfall";
   var selOff=U.cleanOff(read("spyfall-undercover-off")||[]);
   $("c-name").value=lastName;$("j-name").value=lastName;
@@ -1338,31 +1358,50 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   $("people-names").innerHTML=ANIME.filter(isPeople).map(function(a){return "<li>"+esc(a.name)+"</li>";}).join("");
   $("under-names").innerHTML=U.UNIVERS.map(function(u){return u.name;}).sort(function(a,b){return a.localeCompare(b,"fr");}).map(function(n){return "<li>"+esc(n)+"</li>";}).join("");
   $("anime-names").innerHTML=ANIME.filter(isAnime).sort(byName).map(function(a){return "<li>"+esc(a.name)+"</li>";}).join("");
-  $("game-names").innerHTML=ANIME.filter(isGame).map(function(a){return "<li>"+esc(a.name)+" (champions, régions et objets)</li>";}).join("");
-  function animeCount(mask){var k=0;for(var i=0;i<ANIME.length;i++)if(mask&(1<<i))k++;return k;}
-  function themeLabel(mask){
-    var a=0,g=[];ANIME.forEach(function(x,i){if(!(mask&(1<<i)))return;if(isAnime(x))a++;else g.push(x.name);});
-    var parts=[];if(a)parts.push(a+" animé"+(a>1?"s":""));if(g.length)parts.push(g.join(", "));
+  $("game-names").innerHTML=ANIME.filter(isGame).sort(byName).map(function(a){return "<li>"+esc(a.name)+(a.id==="lol"?" (champions, régions et objets)":"")+"</li>";}).join("");
+  var GRPS=["anime","jeu","people","objects"];
+  function grpOf(a){return a.kind==="jeu"?"jeu":a.kind==="people"?"people":a.kind==="objects"?"objects":"anime";}
+  function byGrpName(x,y){return GRPS.indexOf(grpOf(x))-GRPS.indexOf(grpOf(y))||byName(x,y);}
+  function has(id){return selThemes.indexOf(id)>=0;}
+  function setSel(ids){selThemes=C.themeIds(ids);}
+  function toggle(id,on){setSel(selThemes.filter(function(x){return x!==id;}).concat(on?[id]:[]));}
+  function idsOf(test){return ANIME.filter(test).map(function(a){return a.id;});}
+  function themeLabel(sel){
+    var ids=C.themeIds(sel),a=0,g=[],p=0,o=0;
+    ANIME.forEach(function(x){if(ids.indexOf(x.id)<0)return;var k=grpOf(x);if(k==="anime")a++;else if(k==="jeu")g.push(x.name);else if(k==="people")p++;else o++;});
+    var parts=[];
+    if(a)parts.push(a+" animé"+(a>1?"s":""));
+    if(g.length)parts.push(g.length===1?g[0]:g.length+" jeux vidéo");
+    if(p)parts.push("Personnalités");
+    if(o)parts.push("Objets et lieux du quotidien");
     return parts.join(" + ")||"aucun thème";
   }
-  function themeCard(a,i){
-    var on=!!(selMask&(1<<i)),counts=C.CATS.filter(function(c){return a[c.k]&&a[c.k].length;}).map(function(c){return '<i data-cat="'+c.k+'" title="'+c.plural+'"><span class="dot"></span>'+a[c.k].length+'</i>';}).join("");
-    return '<label class="anime"><input type="checkbox" data-i="'+i+'"'+(on?" checked":"")+'><span><b>'+esc(a.name)+'</b><small>'+counts+'</small></span></label>';
+  function themeCard(a){
+    var counts=C.CATS.filter(function(c){return a[c.k]&&a[c.k].length;}).map(function(c){return '<i data-cat="'+c.k+'" title="'+c.plural+'"><span class="dot"></span>'+a[c.k].length+'</i>';}).join("");
+    return '<label class="anime"><input type="checkbox" data-id="'+esc(a.id)+'"'+(has(a.id)?" checked":"")+'><span><b>'+esc(a.name)+'</b><small>'+counts+'</small></span></label>';
   }
+  var GRID={anime:"a-grid",jeu:"a-grid-games",people:"a-grid-people",objects:"a-grid-objects"};
   function renderAnime(){
-    var h1="",h2="",h3="",h4="";
-    ANIME.map(function(a,i){return{a:a,i:i};}).sort(function(x,y){return byName(x.a,y.a);}).forEach(function(x){if(isGame(x.a))h2+=themeCard(x.a,x.i);else if(isPeople(x.a))h3+=themeCard(x.a,x.i);else if(isObjects(x.a))h4+=themeCard(x.a,x.i);else h1+=themeCard(x.a,x.i);});
-    $("a-grid").innerHTML=h1;$("a-grid-games").innerHTML=h2;$("a-grid-people").innerHTML=h3;$("a-grid-objects").innerHTML=h4;updateCounts();
+    var h={anime:"",jeu:"",people:"",objects:""};
+    ANIME.slice().sort(byName).forEach(function(a){h[grpOf(a)]+=themeCard(a);});
+    GRPS.forEach(function(g){$(GRID[g]).innerHTML=h[g];});
+    updateCounts();
+  }
+  function groupCounts(){
+    GRPS.forEach(function(g){
+      var all=ANIME.filter(function(a){return grpOf(a)===g;}),n=all.filter(function(a){return has(a.id);}).length,el=$("gn-"+g);
+      el.innerHTML='<span aria-hidden="true">'+n+'/'+all.length+'</span><span class="grp-sr">'+n+' thème'+(n>1?'s':'')+' coché'+(n>1?'s':'')+' sur '+all.length+'</span>';
+    });
   }
   function updateCounts(){
-    var cards=C.pool(selMask).length;
+    var cards=C.pool(selThemes).length;
     $("a-count").textContent=cards;$("a-count-t").textContent=cards>1?"capsules en jeu":"capsule en jeu";
     $("a-empty").textContent=(cards||ctxLobby())?"":"Aucune capsule en jeu : coche au moins un thème.";
-    renderSummary();updateStrip();drawerLabel();
+    groupCounts();renderSummary();updateStrip();drawerLabel();
     if(typeof renderWeights==="function")renderWeights();
   }
   function plural(n,one,many){return n+" "+(n>1?many:one);}
-  function drawerLabel(){$("l-themes-l").textContent=mode==="undercover"?"Modifier les univers · "+plural(ucInfo(selOff).pool.length,"paire en jeu","paires en jeu"):"Modifier les thèmes · "+plural(C.pool(selMask).length,"capsule en jeu","capsules en jeu");}
+  function drawerLabel(){$("l-themes-l").textContent=mode==="undercover"?"Modifier les univers · "+plural(ucInfo(selOff).pool.length,"paire en jeu","paires en jeu"):"Modifier les thèmes · "+plural(C.pool(selThemes).length,"capsule en jeu","capsules en jeu");}
   // Les univers « en jeu » sont ceux qui ont au moins une paire dans la sélection (One Punch Man et Zelda n'existent que par les crossovers).
   function ucInfo(off){
     off=U.cleanOff(off);
@@ -1372,7 +1411,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   function updateStrip(){
     var t,empty=false;
     if(mode==="undercover"){var i=ucInfo(selOff);empty=!i.pool.length;t=empty?"Aucune paire en jeu : coche au moins un univers.":plural(i.pool.length,"paire","paires")+" · "+plural(i.nu,"univers","univers");}
-    else{var n=C.pool(selMask).length;empty=!n;t=empty?"Aucune capsule en jeu : coche au moins un thème.":plural(n,"capsule","capsules")+" · "+plural(animeCount(selMask),"thème","thèmes");}
+    else{var n=C.pool(selThemes).length;empty=!n;t=empty?"Aucune capsule en jeu : coche au moins un thème.":plural(n,"capsule","capsules")+" · "+plural(selThemes.length,"thème","thèmes");}
     $("strip-count").textContent=t;$("strip-count").classList.toggle("err",empty);
   }
   function renderSummary(){
@@ -1381,32 +1420,37 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
       var inf=ucInfo(selOff),pool=inf.pool,nu=inf.nu,cross=inf.cross;
       el.innerHTML='<span class="count">'+plural(nu,"univers","univers")+'</span> · <span class="count">'+plural(pool.length,"paire","paires")+'</span> dans le labo'+(cross?", crossovers compris":"");
     }else{
-      el.innerHTML='<span class="count">'+esc(themeLabel(selMask))+'</span> · <span class="count">'+C.pool(selMask).length+'</span> capsules dans le labo';
+      el.innerHTML='<span class="count">'+esc(themeLabel(selThemes))+'</span> · <span class="count">'+C.pool(selThemes).length+'</span> capsules dans le labo';
     }
   }
   function onTheme(e){
-    var i=+e.target.getAttribute("data-i");
-    if(e.target.checked)selMask|=(1<<i);else selMask&=~(1<<i);
-    if(selMask)keep("spyfall-anime-mask",selMask);updateCounts();selChanged("mask");
+    var id=e.target.getAttribute("data-id");if(!id)return;
+    toggle(id,e.target.checked);
+    if(selThemes.length)keep("spyfall-themes",selThemes);updateCounts();selChanged("mask");
   }
-  $("a-grid").onchange=onTheme;$("a-grid-games").onchange=onTheme;$("a-grid-people").onchange=onTheme;$("a-grid-objects").onchange=onTheme;
-  function maskOf(test){return ANIME.reduce(function(m,a,i){return test(a)?(m|(1<<i)):m;},0);}
-  function setMask(m){selMask=m;if(m)keep("spyfall-anime-mask",m);renderAnime();selChanged("mask");}
+  // Un seul écouteur pour les quatre groupes : cases (change) et boutons Tout / Rien (click).
+  $("a-grids").onchange=onTheme;
+  $("a-grids").onclick=function(e){
+    var b=e.target.closest("[data-act]");if(!b)return;
+    var g=b.getAttribute("data-grp"),ids=idsOf(function(a){return grpOf(a)===g;});
+    setMask(b.getAttribute("data-act")==="all"?selThemes.concat(ids):selThemes.filter(function(id){return ids.indexOf(id)<0;}));
+  };
+  function setMask(ids){setSel(ids);if(selThemes.length)keep("spyfall-themes",selThemes);renderAnime();selChanged("mask");}
   var weights=C.cleanWeights(read("spyfall-weights")||{});
-  function famsIn(mask){var f={};C.pool(mask).forEach(function(c){f[c.kind]=1;});return C.FAMILIES.filter(function(x){return f[x.k];});}
+  function famsIn(sel){var f={};C.pool(sel).forEach(function(c){f[c.kind]=1;});return C.FAMILIES.filter(function(x){return f[x.k];});}
   function pct(mask,w){var fs=famsIn(mask),live=fs.filter(function(f){return w[f.k]>0;});if(!live.length)live=fs;var t=live.reduce(function(a,f){return a+(w[f.k]||1);},0),out={};fs.forEach(function(f){out[f.k]=live.indexOf(f)>=0?Math.round(100*(w[f.k]||1)/t):0;});return out;}
   function renderWeights(){
-    var fs=famsIn(selMask);$("weights").hidden=fs.length<2;if(fs.length<2)return;
-    var p=pct(selMask,weights);
+    var fs=famsIn(selThemes);$("weights").hidden=fs.length<2;if(fs.length<2)return;
+    var p=pct(selThemes,weights);
     $("weight-rows").innerHTML=fs.map(function(f){return '<div class="weight-row"><label for="w-'+f.k+'">'+f.label+'</label><input id="w-'+f.k+'" type="range" min="0" max="4" step="1" value="'+weights[f.k]+'" data-k="'+f.k+'"><output for="w-'+f.k+'">'+p[f.k]+' %</output></div>';}).join("");
   }
-  $("weight-rows").oninput=function(e){var k=e.target.getAttribute("data-k");if(!k)return;weights[k]=+e.target.value;keep("spyfall-weights",weights);selChanged("mask");var p=pct(selMask,weights);document.querySelectorAll("#weight-rows output").forEach(function(o){var kk=o.getAttribute("for").slice(2);o.textContent=p[kk]+" %";});};
-  $("a-anime").onclick=function(){setMask(C.DEFAULT_MASK);};
-  $("a-lol").onclick=function(){setMask(maskOf(isGame));};
-  $("a-people").onclick=function(){setMask(maskOf(isPeople));};
-  $("a-objects").onclick=function(){setMask(maskOf(isObjects));};
-  $("a-all").onclick=function(){setMask(FULL);};
-  $("a-none").onclick=function(){setMask(0);};
+  $("weight-rows").oninput=function(e){var k=e.target.getAttribute("data-k");if(!k)return;weights[k]=+e.target.value;keep("spyfall-weights",weights);selChanged("mask");var p=pct(selThemes,weights);document.querySelectorAll("#weight-rows output").forEach(function(o){var kk=o.getAttribute("for").slice(2);o.textContent=p[kk]+" %";});};
+  $("a-anime").onclick=function(){setMask(idsOf(isAnime));};
+  $("a-games").onclick=function(){setMask(idsOf(isGame));};
+  $("a-people").onclick=function(){setMask(idsOf(isPeople));};
+  $("a-objects").onclick=function(){setMask(idsOf(isObjects));};
+  $("a-all").onclick=function(){setMask(C.ALL_IDS);};
+  $("a-none").onclick=function(){setMask([]);};
 
   // ---------- Mode Undercover : univers ----------
   var uTile={};
@@ -1490,18 +1534,18 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
 
   // ---------- Réglages de la partie depuis le salon (host) ----------
   var pendSend={},sending=false,lobbyKey=null,starting=false;
-  function selInvalid(){return mode==="spyfall"?!selMask:!ucInfo(selOff).pool.length;}
+  function selInvalid(){return mode==="spyfall"?!selThemes.length:!ucInfo(selOff).pool.length;}
   function sendPending(){return sending||!!(pendSend.mode||pendSend.mask||pendSend.off);}
   function selChanged(kind){if(ctxLobby()){pendSend[kind]=1;if(!sending)flushSend();updateStart();}}
   // Les changements s'envoient l'un après l'autre : pendant qu'une requête part, les nouveaux clics s'accumulent et partent ensemble.
   function flushSend(){
     var err=$("l-set-err"),p=pendSend,seq=[];pendSend={};
     if(!p.mode&&!p.mask&&!p.off)return;
-    var okMode=mode==="spyfall"?selMask>0:ucInfo(selOff).pool.length>0;
+    var okMode=mode==="spyfall"?selThemes.length>0:ucInfo(selOff).pool.length>0;
     if(!okMode){err.textContent=mode==="spyfall"?"Aucun thème coché : coches-en au moins un. La partie garde la sélection précédente.":"Aucune paire en jeu : coche au moins un univers. La partie garde la sélection précédente.";pendSend=Object.assign(p,pendSend);updateStart();return;}
     err.textContent="";
     if(p.off&&ucInfo(selOff).pool.length)seq.push(["setOff",{off:selOff}]);
-    if(p.mask&&selMask>0)seq.push(["setMask",{mask:selMask,weights:weights}]);
+    if(p.mask&&selThemes.length>0)seq.push(["setMask",{themes:selThemes,weights:weights}]);
     if(p.mode)seq.push(["setMode",{mode:mode}]);
     if(!seq.length)return;
     sending=true;updateStart();
@@ -1511,14 +1555,14 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   }
   // À l'arrivée en salon, l'host reprend les réglages de la partie ; ensuite les sondages ne touchent plus à ses cases.
   function syncFromRoom(sr){
-    if(sr.mask>=1&&sr.mask<=FULL)selMask=sr.mask;
+    var st=C.themeIds(sr.themes!=null?sr.themes:sr.mask);if(st.length)selThemes=st;
     selOff=U.cleanOff(sr.off);weights=C.cleanWeights(sr.weights||{});
     $("l-set-err").textContent="";
     setMode(sr.mode);renderAnime();renderUnivers();
   }
   // Retour à l'accueil : on remet les réglages gardés sur cet appareil.
   function loadPrefs(){
-    var m=read("spyfall-anime-mask");selMask=(m>=1&&m<=FULL)?m:C.DEFAULT_MASK;
+    selThemes=loadSel();
     selOff=U.cleanOff(read("spyfall-undercover-off")||[]);weights=C.cleanWeights(read("spyfall-weights")||{});
     setMode(read("spyfall-mode"));renderAnime();renderUnivers();
   }
@@ -1540,8 +1584,8 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
       if(!U.pool(selOff).length){err.textContent="Aucune paire en jeu. Coche au moins un univers dans l'onglet Thèmes.";return;}
       body={action:"create",name:name,mode:"undercover",off:selOff};
     }else{
-      if(!selMask){err.textContent="Aucun thème coché. Coches-en au moins un dans l'onglet Thèmes.";return;}
-      body={action:"create",name:name,mode:"spyfall",mask:selMask,weights:weights};
+      if(!selThemes.length){err.textContent="Aucun thème coché. Coches-en au moins un dans l'onglet Thèmes.";return;}
+      body={action:"create",name:name,mode:"spyfall",themes:selThemes,weights:weights};
     }
     err.textContent="";lock($("c-go"),true,"Création…");
     api("POST",body)
@@ -1686,9 +1730,9 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
       if(inf.cross)names.push("Crossovers");
       return{t:'<b>Mode Undercover</b> · '+plural(inf.nu,"univers","univers")+', '+plural(inf.pool.length,"paire","paires")+' dans le labo'+(inf.cross?", crossovers compris":", sans crossovers")+'.',label:inf.nu>1?"Voir les "+inf.nu+" univers":"Voir l'univers",chips:names,aria:"Univers en jeu",w:""};
     }
-    var fs=famsIn(s.mask),th=ANIME.filter(function(a,i){return s.mask&(1<<i);}).sort(byName).map(function(a){return a.name;}),w="";
-    if(fs.length>1&&s.weights){var p=pct(s.mask,s.weights);w='Chances de tirage : '+fs.map(function(x){return x.label+" "+p[x.k]+" %";}).join(", ")+'.';}
-    return{t:'<b>Mode Spyfall</b> · '+plural(C.pool(s.mask).length,"capsule","capsules")+' dans le labo.',label:th.length>1?"Voir les "+th.length+" thèmes":"Voir le thème",chips:th,aria:"Thèmes en jeu",w:w};
+    var sel=C.themeIds(s.themes!=null?s.themes:s.mask),fs=famsIn(sel),th=ANIME.filter(function(a){return sel.indexOf(a.id)>=0;}).sort(byGrpName).map(function(a){return a.name;}),w="";
+    if(fs.length>1&&s.weights){var p=pct(sel,s.weights);w='Chances de tirage : '+fs.map(function(x){return x.label+" "+p[x.k]+" %";}).join(", ")+'.';}
+    return{t:'<b>Mode Spyfall</b> · '+plural(C.pool(sel).length,"capsule","capsules")+' dans le labo.',label:th.length>1?"Voir les "+th.length+" thèmes":"Voir le thème",chips:th,aria:"Thèmes en jeu",w:w};
   }
   // Scores de la salle et manches passées (depuis les données du serveur).
   var WHY={"spy-left":"Espion parti","spy-kicked":"Espion retiré",few:"Pas assez de joueurs"};
@@ -1773,7 +1817,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
     var fail=function(){toast("Copie bloquée : recopie le code à la main.");};
     try{navigator.clipboard.writeText($("l-code").textContent).then(function(){b.textContent="Copié";toast("Code copié.");setTimeout(function(){b.textContent="Copier le code";},1500);},fail);}catch(e){fail();}
   };
-  function serverDiffers(s){return mode!==s.mode||(mode==="spyfall"?selMask!==s.mask:U.cleanOff(selOff).slice().sort().join()!==U.cleanOff(s.off).slice().sort().join());}
+  function serverDiffers(s){return mode!==s.mode||(mode==="spyfall"?C.themeIds(s.themes!=null?s.themes:s.mask).join()!==selThemes.join():U.cleanOff(selOff).slice().sort().join()!==U.cleanOff(s.off).slice().sort().join());}
   $("l-start").onclick=function(){
     if(starting||selInvalid()||sendPending())return;
     if(serverDiffers(state)){pendSend.mode=pendSend.mask=pendSend.off=1;flushSend();updateStart();return;}
@@ -1816,13 +1860,13 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
     setOpen(true);
   };
 
-  // Ce que l'espion sait : la catégorie et d'où vient la carte (un animé, League of Legends, les personnalités) ; pour un objet, rien que « un objet ».
+  // Ce que l'espion sait : la catégorie et d'où vient la carte (un animé, un jeu vidéo, les personnalités) ; pour un objet, rien que « un objet ».
   function spyHint(card,c){
     if(card.kind==="people")return "<b>une personnalité</b> (une vraie personne)";
     if(card.cat==="O")return "<b>un objet</b>";
     if(card.kind==="objects")return "<b>"+(c.art||"un")+" "+c.label.toLowerCase()+"</b> de la <b>vraie vie</b>";
     var what="<b>"+(c.art||"un")+" "+c.label.toLowerCase()+"</b>";
-    if(card.kind==="jeu")return what+" de <b>"+esc(card.theme||"League of Legends")+"</b>";
+    if(card.kind==="jeu"){var t=card.theme;if(!t)return what+" d'un <b>jeu vidéo</b>";return what+" "+(/^[aeiouyàâéèêîôû]/i.test(t)?"d'":"de ")+"<b>"+esc(t)+"</b>";}
     return what+" tiré d'un <b>animé</b>";
   }
   function renderGame(s){

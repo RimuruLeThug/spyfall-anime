@@ -116,13 +116,113 @@ var ANIME = [
   F:["Squeezie", "Inoxtag", "Michou", "Tibo InShape", "Cyprien",  "Amixem", "Natoo", "Mister V", "ZeratoR", "Gotaga", "Kameto", "HugoDécrypte","Alderiate","Sardoche","Fildrong","Skyart", "Emmanuel Macron", "Jean-Luc Mélenchon", "Marine Le Pen", "Jordan Bardella", "Sébastien Lecornu", "François Hollande", "Nicolas Sarkozy", "Raphaël Glucksmann","Sarah Knafo","David Guiraud","Alice Cordier","Clémence Guetté","Rima Hassan","Antoine Léaument","Gabriel Attal","David Lisnard", "Édouard Philippe", "Kylian Mbappé", "Zinedine Zidane","Thierry Henry", "Antoine Griezmann", "Teddy Riner",  "Léon Marchand", "Victor Wembanyama", "Tony Parker", "Jean-Jacques Goldman", "Aya Nakamura", "Jul", "Ninho", "Orelsan", "Gims", "Louane", "Florent Pagny", "Omar Sy", "Jean Dujardin", "Cyril Hanouna","Pascal Praud","Nagui", "Thomas Pesquet", "Vincent Bolloré","Bernard Arnault","Xavier Niel","Donald Trump","Zohran Mamdani","Charlie Kirk","Quentin Deranque"]},
  {id:"objets",name:"Objets et lieux du quotidien",kind:"objects",
   L:["France Travail", "Tasty Crousty"],
-  O:["La Xbox", "La Nintendo DS", "La PS5", "La Nintendo Switch", "La Game Boy", "La Wii", "La PlayStation 2", "L'iPhone", "Les AirPods", "Le Nokia 3310","Le Pirate Token", "La Joconde", "Le trophée de la Coupe du monde", "Le Ballon d'or", "La flamme olympique", "Le Rubik's Cube", "Le Monopoly", "Le Uno", "Les Lego", "La Barbie", "Les cartes Pokémon", "Le jeu d'échecs", "La baguette", "Le croissant", "Le Nutella", "Le Coca-Cola", "Le kebab", "La Twingo", "Le préservatif", "La brosse à dents", "La carte Vitale"]}
+  O:["La Xbox", "La Nintendo DS", "La PS5", "La Nintendo Switch", "La Game Boy", "La Wii", "La PlayStation 2", "L'iPhone", "Les AirPods", "Le Nokia 3310","Le Pirate Token", "La Joconde", "Le trophée de la Coupe du monde", "Le Ballon d'or", "La flamme olympique", "Le Rubik's Cube", "Le Monopoly", "Le Uno", "Les Lego", "La Barbie", "Les cartes Pokémon", "Le jeu d'échecs", "La baguette", "Le croissant", "Le Nutella", "Le Coca-Cola", "Le kebab", "La Twingo", "Le préservatif", "La brosse à dents", "La carte Vitale"]},
+ {id:"mario",name:"Super Mario",kind:"jeu",
+  L:["Le Royaume Champignon", "Le château de Peach", "Le château de Bowser", "La Route Arc-en-ciel"],
+  O:["Un Super Champignon", "Une Super Étoile", "Une Fleur de feu", "La carapace bleue"],
+  G:["Les Goombas", "Les Koopalings"],
+  P:["Mario", "Luigi", "Peach", "Bowser", "Yoshi", "Toad", "Wario", "Donkey Kong"]},
+ {id:"minecraft",name:"Minecraft",kind:"jeu",
+  L:["Le Nether", "L'End", "Une forteresse du Nether", "Une mine abandonnée"],
+  O:["La pioche en diamant", "L'établi", "Un bloc de TNT", "Un seau d'eau"],
+  G:["Les villageois", "Les Piglins", "Les pillards"],
+  P:["Steve", "Alex", "Creeper", "Enderman", "Ender Dragon", "Wither", "Zombie", "Squelette"]},
+ {id:"zelda",name:"The Legend of Zelda",kind:"jeu",
+  L:["Le château d'Hyrule", "Le village de Cocorico", "La montagne de la Mort", "La forêt Kokiri"],
+  O:["La Triforce", "L'Épée de légende (Master Sword)", "Le bouclier hylien", "L'Ocarina du Temps"],
+  G:["Les Zoras", "Les Gorons", "Les Gerudos"],
+  P:["Link", "Zelda", "Ganondorf", "Navi", "Epona", "Midona", "Sidon", "Impa"]},
+ {id:"fortnite",name:"Fortnite",kind:"jeu",
+  L:["Tilted Towers", "Pleasant Park", "Retail Row", "Loot Lake"],
+  O:["Le bus de combat", "Le planeur", "Un lama de ravitaillement", "Les V-Bucks"],
+  G:["Les Sept"],
+  P:["Jonesy", "Peely", "Fishstick", "Skull Trooper", "Midas", "Le Chevalier noir", "Raven"]},
+ {id:"gta",name:"GTA V",kind:"jeu",
+  L:["Los Santos", "Sandy Shores", "Le mont Chiliad", "Fort Zancudo", "Le Vanilla Unicorn"],
+  O:["L'Oppressor Mk II", "Le tank Rhino", "Le téléphone iFruit"],
+  G:["Les Ballas", "Les Families", "Les Lost MC"],
+  P:["Michael", "Franklin", "Trevor", "Lamar", "Lester", "Chop"]},
+ {id:"genshin",name:"Genshin Impact",kind:"jeu",
+  L:["Mondstadt", "Liyue", "Inazuma", "Sumeru", "Fontaine"],
+  O:["Un œil divin", "Les primo-gemmes", "Un Gnosis"],
+  G:["Les Fatui", "Les Sept Archons", "L'Ordre de Favonius"],
+  P:["Paimon", "Le Voyageur", "Venti", "Zhongli", "Shogun Raiden", "Diluc", "Hu Tao", "Furina"]},
+ {id:"cr",name:"Clash Royale",kind:"jeu",
+  L:["L'Arène légendaire", "Le Stade gobelin", "La tour du Roi"],
+  O:["L'élixir", "Un coffre légendaire", "La Bûche", "La Boule de feu"],
+  G:["L'armée de squelettes", "Le gang de gobelins", "Les barbares d'élite"],
+  P:["Le Chevalier", "Le Prince", "P.E.K.K.A", "Le Chevaucheur de cochon", "Le Géant", "La Princesse", "Le Mineur", "Le Méga chevalier"]},
+ {id:"valorant",name:"Valorant",kind:"jeu",
+  L:["Ascent", "Bind", "Haven", "Split"],
+  O:["Le Spike", "Le Vandal", "Le Phantom", "L'Operator"],
+  G:["Le Protocole VALORANT"],
+  P:["Jett", "Reyna", "Phoenix", "Raze", "Sage", "Sova", "Omen", "Cypher"]},
+ {id:"ow",name:"Overwatch",kind:"jeu",
+  L:["King's Row", "Hanamura", "Route 66", "Ilios"],
+  O:["Le marteau de Reinhardt", "Une boîte de butin", "Le Caducée de Mercy"],
+  G:["La Griffe", "Blackwatch"],
+  P:["Tracer", "Mercy", "Genji", "Hanzo", "Widowmaker", "Reaper", "Winston", "D.Va"]},
+ {id:"amongus",name:"Among Us",kind:"jeu",
+  L:["Le Skeld", "Polus", "Mira HQ", "La cafétéria", "La salle électrique", "L'infirmerie"],
+  O:["Le bouton d'urgence", "Un conduit d'aération", "Les câbles", "Le réacteur"],
+  G:["L'équipage"],
+  P:["L'Imposteur", "L'Équipier", "Le Fantôme", "Le Métamorphe", "L'Ingénieur", "Le Scientifique"]},
+ {id:"sonic",name:"Sonic",kind:"jeu",
+  L:["Green Hill Zone", "Angel Island", "Le Death Egg"],
+  O:["Les anneaux", "Les Émeraudes du Chaos", "Les baskets rouges de Sonic"],
+  G:["Les Chao", "La Team Chaotix", "Les Badniks"],
+  P:["Sonic", "Tails", "Knuckles", "Amy Rose", "Shadow", "Silver", "Docteur Robotnik", "Metal Sonic"]},
+ {id:"elden",name:"Elden Ring",kind:"jeu",
+  L:["Nécrolimbe", "Le château de Voilorage", "Caelid", "L'Arbre-Monde"],
+  O:["Le Cercle d'Elden", "La fiole de larmes écarlates", "Un site de grâce"],
+  G:["Les Sans-éclat", "Les demi-dieux"],
+  P:["Malenia", "Radahn", "Ranni", "Melina", "Godrick le Greffé", "Margit", "Blaidd", "Torrent"]},
+ {id:"re",name:"Resident Evil",kind:"jeu",
+  L:["Raccoon City", "Le manoir Spencer", "Le château Dimitrescu"],
+  O:["L'herbe verte", "La machine à écrire", "Le virus T"],
+  G:["Umbrella Corporation", "Les S.T.A.R.S.", "Les Ganados"],
+  P:["Leon Kennedy", "Chris Redfield", "Jill Valentine", "Claire Redfield", "Ada Wong", "Albert Wesker", "Nemesis", "Lady Dimitrescu"]},
+ {id:"ff7",name:"Final Fantasy VII",kind:"jeu",
+  L:["Midgar", "Le Septième Ciel", "Nibelheim", "Le Gold Saucer"],
+  O:["L'Épée broyeuse (Buster Sword)", "Une matéria", "La Masamune"],
+  G:["Avalanche", "La Shinra", "Les Turks"],
+  P:["Cloud", "Tifa", "Aerith", "Barret", "Sephiroth", "Zack", "Vincent", "Red XIII"]},
+ {id:"witcher",name:"The Witcher",kind:"jeu",
+  L:["Kaer Morhen", "Novigrad", "Skellige", "Toussaint"],
+  O:["Le médaillon du loup", "L'épée d'argent", "Un jeu de Gwynt"],
+  G:["Les sorceleurs", "La Chasse sauvage", "L'empire de Nilfgaard"],
+  P:["Geralt de Riv", "Yennefer", "Triss", "Ciri", "Vesemir", "Jaskier", "Le Baron sanglant"]},
+ {id:"rdr2",name:"Red Dead Redemption 2",kind:"jeu",
+  L:["Saint Denis", "Valentine", "Blackwater", "Rhodes"],
+  O:["Le lasso", "Le journal d'Arthur", "Le revolver Cattleman"],
+  G:["La bande de Van der Linde", "Les O'Driscoll", "Les Pinkerton"],
+  P:["Arthur Morgan", "John Marston", "Dutch van der Linde", "Micah Bell", "Sadie Adler", "Hosea Matthews", "Charles Smith"]}
 ];
 var CATS=[{k:"L",label:"Lieu",plural:"Lieux"},{k:"O",label:"Objet",plural:"Objets"},{k:"G",label:"Groupe",plural:"Groupes"},{k:"P",label:"Personnage",plural:"Personnages"},{k:"C",label:"Champion",plural:"Champions"},{k:"F",label:"Personnalité",plural:"Personnalités",art:"une"}];
-var FULL=(1<<ANIME.length)-1;
-// Par défaut : tous les animés, sans les jeux vidéo ni les personnalités.
+var LEGACY_IDS=Object.freeze(["csm","dn","ds","db","ft","fma","hxh","jjk","mha","naruto","op","opm","pkmn","sao","lol","jojo","aot","solo","frieren","dandadan","tg","7ds","geass","fr","objets"]);
+// Ancien format : masque de bits, bit i = LEGACY_IDS[i]. Ne jamais modifier cette liste.
 function kindOf(a){return a.kind||"anime";}
-var DEFAULT_MASK=ANIME.reduce(function(m,a,i){return kindOf(a)!=="anime"?m:(m|(1<<i));},0);
+var ALL_IDS=ANIME.map(function(a){return a.id;});
+// Par défaut : tous les animés, sans les jeux vidéo ni les personnalités.
+var DEFAULT_IDS=ANIME.filter(function(a){return kindOf(a)==="anime";}).map(function(a){return a.id;});
+// Sélection de thèmes : liste d'ids, ou ancien masque numérique (entier ou chaîne de chiffres, 0 à 2^25-1).
+// Renvoie toujours une nouvelle liste d'ids connus, dans l'ordre de ANIME ; [] si la valeur est invalide.
+function themeIds(sel){
+  var on={};
+  if(typeof sel==="string"&&/^[0-9]{1,16}$/.test(sel))sel=Number(sel);
+  if(typeof sel==="number"){
+    if(!Number.isInteger(sel)||sel<0||sel>33554431)return [];
+    for(var i=0;i<LEGACY_IDS.length;i++)if(Math.floor(sel/Math.pow(2,i))%2===1)on[LEGACY_IDS[i]]=1;
+  }else if(Array.isArray(sel)){
+    sel.slice(0,200).forEach(function(id){if(typeof id==="string"&&ALL_IDS.indexOf(id)>=0)on[id]=1;});
+  }else return [];
+  return ALL_IDS.filter(function(id){return on[id];});
+}
+// Ancien masque numérique d'une sélection (ids hors des 25 anciens thèmes ignorés).
+function legacyMask(sel){
+  var m=0;themeIds(sel).forEach(function(id){var i=LEGACY_IDS.indexOf(id);if(i>=0)m+=Math.pow(2,i);});
+  return m;
+}
 
 function hash(str){
   var h1=0xdeadbeef^0,h2=0x41c6ce57^0;
@@ -133,24 +233,25 @@ function hash(str){
 }
 function rng(seed){var a=hash(seed)>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
 function shuffle(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function pool(mask){
-  var out=[];
-  ANIME.forEach(function(a,i){
-    if(!(mask&(1<<i)))return;
+function pool(sel){
+  var out=[],on={};
+  themeIds(sel).forEach(function(id){on[id]=1;});
+  ANIME.forEach(function(a){
+    if(!on[a.id])return;
     CATS.forEach(function(c){(a[c.k]||[]).forEach(function(name){out.push({name:name,anime:a.name,cat:c.k,kind:kindOf(a)});});});
   });
   return out;
 }
 // Familles de thèmes : chacune a sa propre chance d'être tirée, quel que soit son nombre de cartes.
-var FAMILIES=[{k:"anime",label:"Animés"},{k:"jeu",label:"League of Legends"},{k:"people",label:"Personnalités"},{k:"objects",label:"Objets et lieux du quotidien"}];
+var FAMILIES=[{k:"anime",label:"Animés"},{k:"jeu",label:"Jeux vidéo"},{k:"people",label:"Personnalités"},{k:"objects",label:"Objets et lieux du quotidien"}];
 function cleanWeights(raw){
   var w={};FAMILIES.forEach(function(f){var v=raw&&Number(raw[f.k]);w[f.k]=(isFinite(v)&&v>=0)?Math.min(100,Math.round(v)):1;});
   return w;
 }
 // Tirage n° draw : on choisit d'abord la famille selon les poids, puis la carte suivante
 // dans l'ordre mélangé propre à cette famille (pas de répétition avant d'avoir tout vu).
-function pickCard(mask,seed,draw,weights){
-  var all=pool(mask),byFam={},fams=[];
+function pickCard(sel,seed,draw,weights){
+  var all=pool(sel),byFam={},fams=[];
   all.forEach(function(c){if(!byFam[c.kind]){byFam[c.kind]=[];fams.push(c.kind);}byFam[c.kind].push(c);});
   var w=cleanWeights(weights),orders={},used={};
   fams.forEach(function(f){orders[f]=shuffle(byFam[f],rng(seed+"|ordre|"+f));used[f]=0;});
@@ -201,6 +302,6 @@ function wordProblem(word,givenWords,ownName){
 }
 function catOf(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return CATS[i];}
 
-var api={ANIME:ANIME,CATS:CATS,FULL:FULL,DEFAULT_MASK:DEFAULT_MASK,kindOf:kindOf,FAMILIES:FAMILIES,cleanWeights:cleanWeights,pickCard:pickCard,hash:hash,rng:rng,shuffle:shuffle,pool:pool,catOf:catOf,normWord:normWord,wordProblem:wordProblem};
+var api={ANIME:ANIME,CATS:CATS,LEGACY_IDS:LEGACY_IDS,ALL_IDS:ALL_IDS,DEFAULT_IDS:DEFAULT_IDS,themeIds:themeIds,legacyMask:legacyMask,kindOf:kindOf,FAMILIES:FAMILIES,cleanWeights:cleanWeights,pickCard:pickCard,hash:hash,rng:rng,shuffle:shuffle,pool:pool,catOf:catOf,normWord:normWord,wordProblem:wordProblem};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SpyfallCards=api;
 })(this);

@@ -97,7 +97,7 @@ async function handle(req) {
   if (action === "create") {
     for (let i = 0; i < 10; i++) {
       const code = game.randomCode();
-      const { room, player } = game.newRoom(code, body.name, body.mask, body.weights, body.mode, body.off);
+      const { room, player } = game.newRoom(code, body.name, Array.isArray(body.themes) ? body.themes : body.mask, body.weights, body.mode, body.off);
       room.updatedAt = Date.now();
       const ok = await cmd("SET", key(code), JSON.stringify(room), "NX", "EX", String(TTL));
       if (ok) return { id: player.id, secret: player.secret, state: game.view(room, player) };
@@ -127,7 +127,7 @@ async function handle(req) {
       case "kick": return game.kick(room, me, String(body.target || ""));
       case "takeHost": return game.takeHost(room, me, Date.now());
       case "setMode": return game.setMode(room, me, body.mode);
-      case "setMask": return game.setMask(room, me, body.mask, body.weights);
+      case "setMask": return game.setMask(room, me, Array.isArray(body.themes) ? body.themes : body.mask, body.weights);
       case "setOff": return game.setOff(room, me, body.off);
       case "start": return game.start(room, me);
       case "ask": return game.ask(room, me, String(body.target || ""), body.question);

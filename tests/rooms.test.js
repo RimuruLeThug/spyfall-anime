@@ -58,7 +58,7 @@ const act = (code, p, action, extra) => post(Object.assign({ action, code, id: p
 async function okAct(code, p, action, extra) { const r = await act(code, p, action, extra); assert.strictEqual(r.status, 200, action + " -> " + r.status + " " + r.text); return r.json.state; }
 
 async function setup(mode, n, off, startIt = true) {
-  const c = await okPost({ action: "create", name: "P0", mask: cards.FULL, mode, off: off || [] });
+  const c = await okPost({ action: "create", name: "P0", themes: cards.ALL_IDS, mode, off: off || [] });
   const code = c.state.code;
   const ps = [{ id: c.id, secret: c.secret }];
   for (let i = 1; i < n; i++) { const j = await okPost({ action: "join", code, name: "P" + i }); ps.push({ id: j.id, secret: j.secret }); }
@@ -433,7 +433,7 @@ async function filtering() {
   }
   // tout décoché
   const all = U.concat(["crossover"]);
-  let r = await post({ action: "create", name: "Z", mask: cards.FULL, mode: "undercover", off: all });
+  let r = await post({ action: "create", name: "Z", themes: cards.ALL_IDS, mode: "undercover", off: all });
   assert.strictEqual(r.status, 400); assert.strictEqual(r.json.error, "Coche au moins un univers.");
   r = await post({ action: "create", name: "Z", mask: 0, mode: "undercover", off: [] });
   assert.strictEqual(r.status, 200); assert.strictEqual(r.json.state.mode, "undercover");
@@ -441,7 +441,10 @@ async function filtering() {
   assert.strictEqual(r.status, 400);
   r = await post({ action: "create", name: "Z", mask: 0 });
   assert.strictEqual(r.status, 400);
-  r = await post({ action: "create", name: "Z", mask: cards.FULL });
+  r = await post({ action: "create", name: "Z", mask: 0, mode: "undercover", off: [] });
+  assert.strictEqual(r.status, 200);
+  assert.deepStrictEqual(r.json.state.themes, cards.DEFAULT_IDS, "undercover : thèmes vides -> défaut");
+  r = await post({ action: "create", name: "Z", themes: cards.ALL_IDS });
   assert.strictEqual(r.json.state.mode, "spyfall");
 }
 
@@ -449,7 +452,7 @@ async function filtering() {
 function legacyRoom(code, seed, n, extra) {
   const players = []; for (let i = 0; i < n; i++) players.push({ id: "lp" + code.toLowerCase() + i, secret: "sec" + i + code, name: "L" + i });
   return Object.assign({
-    v: 1, code, seed, mask: cards.FULL, weights: cards.cleanWeights(undefined), createdAt: Date.now(),
+    v: 1, code, seed, mask: 33554431, weights: cards.cleanWeights(undefined), createdAt: Date.now(),
     hostId: players[0].id, players, status: "lobby", round: 0, phase: "talk", votes: {}, guess: null, history: {},
   }, extra || {});
 }
@@ -544,10 +547,12 @@ async function unit() {
   let cmp = 0;
   for (let s = 0; s < 20; s++) for (const weights of [undefined, cards.cleanWeights(undefined), null]) {
     const n = 3 + (s % 3);
-    const rm = game.newRoom("ABCD", "H", [cards.FULL, cards.DEFAULT_MASK][s % 2], weights).room;
+    const rm = game.newRoom("ABCD", "H", [33554431, 8372223][s % 2], weights).room;
     for (let i = 1; i < n; i++) game.join(rm, "J" + i);
     rm.status = "playing";
+    assert.deepStrictEqual(rm.themes, cards.themeIds([33554431, 8372223][s % 2]));
     const rmo = JSON.parse(JSON.stringify(rm));
+    delete rmo.themes; rmo.mask = [33554431, 8372223][s % 2]; // le HEAD lit l'ancien masque numérique
     for (const draw of [s + 1, undefined]) {
       const a = JSON.parse(JSON.stringify(rm)), b = JSON.parse(JSON.stringify(rmo));
       a.draw = b.draw = draw; a.round = b.round = s + 1;
@@ -709,14 +714,14 @@ async function wordRules() {
 
 async function statefulSpyfall() {
   for (const weights of [cards.cleanWeights(undefined), { anime: 5, jeu: 1, people: 3, objects: 2 }, { anime: 0, jeu: 4, people: 1, objects: 1 }]) {
-    const { room, player } = game.newRoom("ABCD", "A", cards.FULL, weights, "spyfall", []);
+    const { room, player } = game.newRoom("ABCD", "A", cards.ALL_IDS, weights, "spyfall", []);
     game.join(room, "B"); game.join(room, "C");
     const w = cards.cleanWeights(weights); let prevCat = null;
     for (let d = 1; d <= 30; d++) {
       room.status = "lobby"; game.start(room, player);
       assert.strictEqual(room.draw, d);
       const t = room.deal.target;
-      assert.ok(cards.pool(room.mask).some((c) => c.name === t.name && c.anime === t.anime), "draw " + d + " in pool");
+      assert.ok(cards.pool(room.themes).some((c) => c.name === t.name && c.anime === t.anime), "draw " + d + " in pool");
       assert.notStrictEqual(t.cat, prevCat, "draw " + d + " new category"); prevCat = t.cat;
       assert.ok(w[t.kind] > 0, "draw " + d + " family has weight");
     }
@@ -728,11 +733,11 @@ async function statefulSpyfall() {
     }
   }
   // sans poids (salon ancien) : formule d'origine
-  const { room, player } = game.newRoom("ABCD", "A", cards.FULL, undefined, "spyfall", []);
+  const { room, player } = game.newRoom("ABCD", "A", cards.ALL_IDS, undefined, "spyfall", []);
   game.join(room, "B"); game.join(room, "C"); room.weights = null;
   for (let d = 1; d <= 10; d++) {
     room.status = "lobby"; game.start(room, player);
-    const pl = cards.pool(room.mask);
+    const pl = cards.pool(room.themes);
     assert.strictEqual(room.deal.target.name, cards.shuffle(pl, cards.rng(room.seed + "|ordre"))[(d - 1) % pl.length].name);
     assert.ok(!room.seenCards);
   }
@@ -747,10 +752,19 @@ async function lobbySettings() {
   assert.strictEqual((await act(code, host, "setMode", { mode: "nope" })).status, 400);
   let st = await okAct(code, host, "setMode", { mode: "undercover" }); assert.strictEqual(st.mode, "undercover");
   st = await okAct(code, host, "setMode", { mode: "spyfall" }); assert.strictEqual(st.mode, "spyfall");
+  st = await okAct(code, host, "setMask", { themes: ["csm", "dn"], weights: { anime: 7, jeu: 0 } });
+  assert.deepStrictEqual(st.themes, ["csm", "dn"]); assert.strictEqual(st.mask, 3); assert.strictEqual(st.weights.anime, 7); assert.strictEqual(st.weights.jeu, 0); assert.strictEqual(st.weights.people, 1);
+  st = await okAct(code, host, "setMask", { themes: ["csm", "ds"] }); assert.deepStrictEqual(st.themes, ["csm", "ds"]); assert.strictEqual(st.mask, 5); assert.strictEqual(st.weights.anime, 7, "weights kept when omitted");
+  // ancien client : masque numérique
   st = await okAct(code, host, "setMask", { mask: 3, weights: { anime: 7, jeu: 0 } });
-  assert.strictEqual(st.mask, 3); assert.strictEqual(st.weights.anime, 7); assert.strictEqual(st.weights.jeu, 0); assert.strictEqual(st.weights.people, 1);
-  st = await okAct(code, host, "setMask", { mask: 5 }); assert.strictEqual(st.mask, 5); assert.strictEqual(st.weights.anime, 7, "weights kept when omitted");
-  let bad = await act(code, host, "setMask", { mask: 0 }); assert.strictEqual(bad.status, 400);
+  assert.deepStrictEqual(st.themes, ["csm", "dn"]); assert.strictEqual(st.mask, 3); assert.strictEqual(st.weights.anime, 7);
+  st = await okAct(code, host, "setMask", { mask: 5 }); assert.deepStrictEqual(st.themes, ["csm", "ds"]); assert.strictEqual(st.mask, 5); assert.strictEqual(st.weights.anime, 7, "weights kept when omitted");
+  let bad = await act(code, host, "setMask", { mask: 0 }); assert.strictEqual(bad.status, 400); assert.strictEqual(bad.json.error, "Coche au moins un thème.");
+  for (const body of [{ themes: [] }, { themes: ["nope"] }, { mask: 1.5 }, { mask: "abc" }, { mask: -1 }]) { bad = await act(code, host, "setMask", body); assert.strictEqual(bad.status, 400, JSON.stringify(body)); }
+  st = await view(code, host); assert.deepStrictEqual(st.themes, ["csm", "ds"], "refus : sélection inchangée");
+  // le tableau themes l'emporte sur mask
+  st = await okAct(code, host, "setMask", { themes: ["dn"], mask: 5 }); assert.deepStrictEqual(st.themes, ["dn"]);
+  st = await okAct(code, host, "setMask", { themes: ["csm", "dn"], mask: 5 }); assert.deepStrictEqual(st.themes, ["csm", "dn"]);
   const U = under.UNIVERS.map((u) => u.id);
   bad = await act(code, host, "setOff", { off: U.concat(["crossover"]) }); assert.strictEqual(bad.status, 400); assert.strictEqual(bad.json.error, "Coche au moins un univers.");
   st = await okAct(code, host, "setOff", { off: ["crossover", "naruto", "bogus"] }); assert.deepStrictEqual(st.off, under.cleanOff(["crossover", "naruto"]));
@@ -1111,7 +1125,7 @@ async function pairSharing() {
   const configs = [["crossover"], U.slice(5).concat(["crossover"]), U.slice(8), U.slice(3, 12)];
   let checked = 0;
   for (const off of configs) for (let seed = 0; seed < 4; seed++) {
-    const { room, player } = game.newRoom("ABCD", "A", cards.FULL, undefined, "undercover", off);
+    const { room, player } = game.newRoom("ABCD", "A", cards.ALL_IDS, undefined, "undercover", off);
     room.seed = "pairseed" + seed + off.length;
     game.join(room, "B"); game.join(room, "C");
     const poolN = under.pool(room.off).length;
@@ -1381,7 +1395,7 @@ const BOTH_FOUND = { A1: ["S1", "S2"], A2: ["S1", "S2"], A3: ["S1", "S2"], A4: [
 async function spyCountRule() {
   [[3, 1], [5, 1], [6, 2], [10, 2], [11, 3], [15, 3]].forEach(([n, k]) => assert.strictEqual(game.spyCount(n), k, n + " joueurs"));
   // au salon, le nombre qui s'appliquera suit le nombre de joueurs
-  const c = await okPost({ action: "create", name: "P0", mask: cards.FULL, mode: "spyfall" });
+  const c = await okPost({ action: "create", name: "P0", themes: cards.ALL_IDS, mode: "spyfall" });
   assert.strictEqual(c.state.spyCount, 1); assert.strictEqual(c.state.maxPlayers, 15); assert.strictEqual(c.state.minPlayers, 3);
   for (let i = 1; i < 15; i++) {
     const j = await okPost({ action: "join", code: c.state.code, name: "P" + i });
@@ -1868,13 +1882,14 @@ async function legacyMulti() {
 
 // ---------- 10. aucune fuite avant le résultat ----------
 async function noSameCat() {
-  for (const mask of [cards.DEFAULT_MASK, cards.FULL]) {
-    const room = { mask, seed: "cat" + mask, weights: null };
+  const gamesOnly = cards.ANIME.filter((a) => a.kind === "jeu").map((a) => a.id);
+  for (const themes of [cards.DEFAULT_IDS, cards.ALL_IDS, gamesOnly, ["mario"], ["lol"]]) {
+    const room = { themes, seed: "cat" + themes.join(","), weights: null };
     let prev = null;
     for (let d = 1; d <= 200; d++) { const c = game._pickCardStateful(room, d); assert.notStrictEqual(c.cat, prev, "draw " + d); prev = c.cat; }
   }
   // un seul animé coché : toujours au moins deux catégories, donc pas de répétition non plus
-  const one = { mask: 1, seed: "one", weights: null }; let prev = null;
+  const one = { mask: 1, seed: "one", weights: null }; let prev = null; // salon brut à l'ancien format
   const cats = new Set(cards.pool(1).map((c) => c.cat));
   for (let d = 1; d <= 40; d++) { const c = game._pickCardStateful(one, d); if (cats.size > 1) assert.notStrictEqual(c.cat, prev); prev = c.cat; }
 }
@@ -1923,6 +1938,187 @@ async function noLeaks() {
   }
 }
 
+// ---------- Thèmes : listes d'ids (ancien masque numérique conservé pour les anciens salons et clients) ----------
+// Valeurs de référence relevées sur le code d'avant la migration : mêmes masques, mêmes tirages.
+const GOLD = {
+  DEFAULT: { m: 8372223, len: 219, ph: 985554405, pk: [-723856019, 380769574, 655396890], pw: [-723856019, 380769574, 655396890], st: [2072727934, 2072727934, -218501028, -218501028], f3: ["L'Enfer", "L'Akatsuki", "Pierre"] },
+  FULL: { m: 33554431, len: 549, ph: -786107013, pk: [617230554, -132332680, -457510399], pw: [-327519569, -594437395, -1090513123], st: [-1894432690, 764502603, 1373252750, -337720098], f3: ["Warwick", "David Lisnard", "Fildrong"] },
+  MIX: { m: 25183233, len: 357, ph: 503283213, pk: [587443309, -975712900, -495469881], pw: [650013334, -3384808, -1779036967], st: [-1025974075, 24187641, -996097985, 977723671], f3: ["Warwick", "David Lisnard", "Fildrong"] },
+  LOL: { m: 16384, len: 235, ph: -1392322887, pk: [-1240021539, 1524683200, -914769010], pw: [-1240021539, 1524683200, -914769010], st: [211617894, 211617894, -654562091, -654562091], f3: ["Warwick", "Targon", "Le Fléau de liche"] },
+};
+const GOLD_W = { anime: 3, jeu: 1, people: 0, objects: 2 };
+
+async function legacyMaskDraws() {
+  assert.deepStrictEqual(cards.ALL_IDS.slice(0, 25), [...cards.LEGACY_IDS]);
+  assert.deepStrictEqual(cards.themeIds(8372223), cards.DEFAULT_IDS);
+  for (const [name, g] of Object.entries(GOLD)) {
+    const ids = cards.themeIds(g.m);
+    assert.strictEqual(cards.legacyMask(ids), g.m, name + " aller-retour");
+    for (const sel of [g.m, String(g.m), ids]) {
+      const pool = cards.pool(sel);
+      assert.strictEqual(pool.length, g.len, name + " pool");
+      assert.strictEqual(cards.hash(pool.map((x) => x.anime + "|" + x.name + "|" + x.cat + "|" + x.kind).join("\n")), g.ph, name + " poolHash");
+      ["golden-a", "golden-b", "golden-c"].forEach((seed, i) => {
+        const pk = [], pw = [];
+        for (let d = 1; d <= 30; d++) { pk.push(cards.pickCard(sel, seed, d, null).name); pw.push(cards.pickCard(sel, seed, d, GOLD_W).name); }
+        assert.strictEqual(cards.hash(pk.join("|")), g.pk[i], name + " pick " + seed);
+        assert.strictEqual(cards.hash(pw.join("|")), g.pw[i], name + " pickW " + seed);
+      });
+      assert.deepStrictEqual([1, 2, 3].map((d) => cards.pickCard(sel, "golden-a", d, null).name), g.f3, name + " first3");
+    }
+    // tirage avec mémoire : salon brut à l'ancien format {mask} ou au nouveau {themes}
+    for (const shapeOf of [(seed, w) => ({ mask: g.m, seed, weights: w }), (seed, w) => ({ themes: cards.themeIds(g.m), seed, weights: w })]) {
+      const got = [];
+      for (const seed of ["golden-a", "golden-b"]) for (const w of [null, GOLD_W]) {
+        const room = shapeOf(seed, w), names = [];
+        for (let d = 1; d <= 30; d++) { const c = game._pickCardStateful(room, d); names.push(c.name + "|" + c.cat); }
+        got.push(cards.hash(names.join("#")));
+      }
+      assert.deepStrictEqual(got, g.st, name + " stateful");
+    }
+  }
+}
+
+const GAME_IDS = ["mario", "minecraft", "zelda", "fortnite", "gta", "genshin", "cr", "valorant", "ow", "amongus", "sonic", "elden", "re", "ff7", "witcher", "rdr2"];
+async function themesData() {
+  assert.strictEqual(cards.ANIME.length, 41);
+  assert.strictEqual(new Set(cards.ALL_IDS).size, 41);
+  assert.deepStrictEqual(cards.ALL_IDS.slice(25), GAME_IDS, "les nouveaux thèmes sont ajoutés à la fin, dans l'ordre");
+  GAME_IDS.forEach((id) => {
+    const a = cards.ANIME.find((x) => x.id === id), u = under.UNIVERS.find((x) => x.id === id);
+    assert.ok(a && u, id + " présent des deux côtés");
+    assert.strictEqual(a.name, u.name, id + " même nom que dans Undercover"); assert.strictEqual(a.kind, "jeu"); assert.strictEqual(u.kind, "jeu");
+  });
+  assert.strictEqual(cards.FULL, undefined); assert.strictEqual(cards.DEFAULT_MASK, undefined);
+  assert.strictEqual(cards.FAMILIES.find((f) => f.k === "jeu").label, "Jeux vidéo");
+  assert.strictEqual(cards.DEFAULT_IDS.length, 22); assert.ok(cards.DEFAULT_IDS.every((id) => cards.kindOf(cards.ANIME.find((a) => a.id === id)) === "anime"));
+  // themeIds : valeurs invalides
+  for (const v of [null, undefined, {}, -1, 2 ** 25, 1.5, "abc", true, NaN, Infinity, "1e3", "", " 5", [1, 2], 0, []]) assert.deepStrictEqual(cards.themeIds(v), [], String(v));
+  assert.deepStrictEqual(cards.themeIds(["rdr2", "csm", "csm", "zz"]), ["csm", "rdr2"], "ordre de ANIME, doublons et inconnus retirés");
+  assert.deepStrictEqual(cards.themeIds(["__proto__", "constructor", "toString"]), []);
+  assert.deepStrictEqual(cards.themeIds(Array(200).fill("zz").concat(["csm"])), [], "200 premières entrées seulement");
+  assert.deepStrictEqual(cards.themeIds("5"), ["csm", "ds"]); assert.deepStrictEqual(cards.themeIds(5), ["csm", "ds"]);
+  const copy = cards.themeIds(cards.ALL_IDS); copy.push("x"); assert.strictEqual(cards.ALL_IDS.length, 41, "themeIds renvoie une copie");
+  assert.strictEqual(cards.legacyMask(["mario"]), 0); assert.strictEqual(cards.legacyMask(["mario", "csm", "objets"]), 1 + 16777216);
+  // les 16 thèmes jeux donnent un pool de cartes de jeux uniquement
+  assert.ok(cards.pool(GAME_IDS).length > 0 && cards.pool(GAME_IDS).every((c) => c.kind === "jeu"));
+  assert.strictEqual(cards.pool(cards.ALL_IDS).length, cards.pool(cards.LEGACY_IDS).length + cards.pool(GAME_IDS).length);
+}
+
+async function themesApi() {
+  // ancien client : masque numérique à la création
+  let c = await okPost({ action: "create", name: "Old", mask: 8372223, mode: "spyfall" });
+  assert.deepStrictEqual(c.state.themes, cards.DEFAULT_IDS); assert.strictEqual(c.state.mask, 8372223);
+  let r0 = await raw(c.state.code); assert.ok(!("mask" in r0)); assert.deepStrictEqual(r0.themes, cards.DEFAULT_IDS);
+  // nouveau client : liste d'ids ; la liste l'emporte sur mask
+  c = await okPost({ action: "create", name: "New", themes: cards.ALL_IDS, mask: 1, mode: "spyfall" });
+  assert.strictEqual(c.state.themes.length, 41); assert.strictEqual(c.state.mask, 33554431);
+  c = await okPost({ action: "create", name: "New", themes: ["zelda", "csm"], mode: "spyfall" });
+  assert.deepStrictEqual(c.state.themes, ["csm", "zelda"], "ordre canonique"); assert.strictEqual(c.state.mask, 1);
+  // refus Spyfall
+  for (const b of [{ themes: [] }, { themes: ["nope"] }, { mask: 0 }, { mask: 1.5 }, { mask: "x" }, {}, { themes: [], mask: 3 }]) {
+    const r = await post(Object.assign({ action: "create", name: "Z", mode: "spyfall" }, b));
+    assert.strictEqual(r.status, 400, JSON.stringify(b)); assert.strictEqual(r.json.error, "Coche au moins un thème.");
+  }
+  // Undercover retombe sur les animés par défaut
+  for (const b of [{ themes: [] }, { themes: ["nope"] }, { mask: 0 }, { mask: 1.5 }, {}]) {
+    const r = await post(Object.assign({ action: "create", name: "Z", mode: "undercover" }, b));
+    assert.strictEqual(r.status, 200, JSON.stringify(b)); assert.deepStrictEqual(r.json.state.themes, cards.DEFAULT_IDS);
+  }
+  // 41 thèmes : sélection, mask de compatibilité
+  const code = c.state.code, host = { id: c.id, secret: c.secret };
+  const games17 = GAME_IDS.concat(["lol"]);
+  let st = await okAct(code, host, "setMask", { themes: games17 });
+  assert.strictEqual(st.themes.length, 17); assert.strictEqual(st.mask, 16384);
+  st = await okAct(code, host, "setMask", { themes: ["mario", "zelda"] });
+  assert.deepStrictEqual(st.themes, ["mario", "zelda"]); assert.strictEqual(st.mask, 0);
+  st = await okAct(code, host, "setMask", { themes: cards.ALL_IDS }); assert.strictEqual(st.themes.length, 41);
+  assert.deepStrictEqual((await raw(code)).themes, cards.ALL_IDS); assert.ok(!("mask" in (await raw(code))));
+  // GET anonyme : les thèmes sont publics
+  const anon = (await call("GET", null, { code })).json; assert.strictEqual(anon.themes.length, 41);
+}
+
+async function themesUpgrade() {
+  // salon stocké avec l'ancien masque : même sélection après mise à niveau, puis plus de mask une fois réécrit
+  const room = legacyRoom("UPGA", "upgseed1", 3, { mask: 25183233 });
+  await setRaw("UPGA", room);
+  const v = await view("UPGA", room.players[0]);
+  assert.deepStrictEqual(v.themes, ["csm", "op", "lol", "fr", "objets"]); assert.strictEqual(v.mask, 25183233);
+  assert.ok("mask" in (await raw("UPGA")), "un simple GET n'écrit pas le salon");
+  await okAct("UPGA", room.players[0], "setMode", { mode: "spyfall" });
+  let r = await raw("UPGA");
+  assert.ok(!("mask" in r)); assert.deepStrictEqual(r.themes, ["csm", "op", "lol", "fr", "objets"]);
+  // un salon v2 déjà à jour avec un ancien masque (cas d'un déploiement en cours) est converti aussi
+  const v2 = Object.assign(legacyRoom("UPGB", "upgseed2", 3, { mask: 3 }), { v: 2 });
+  await setRaw("UPGB", v2);
+  assert.deepStrictEqual((await view("UPGB", v2.players[0])).themes, ["csm", "dn"]);
+  // salon déjà en listes : réécriture canonique, ids inconnus retirés
+  const v3 = Object.assign(legacyRoom("UPGC", "upgseed3", 3), { v: 2, themes: ["zelda", "csm", "zz"] }); delete v3.mask;
+  await setRaw("UPGC", v3);
+  assert.deepStrictEqual((await view("UPGC", v3.players[0])).themes, ["csm", "zelda"]);
+  // la mise à niveau directe est idempotente et ne touche pas à v
+  const raw0 = JSON.parse(JSON.stringify(legacyRoom("UPGD", "upgseed4", 3, { mask: 25183233 })));
+  const u1 = game.upgrade(JSON.parse(JSON.stringify(raw0))), u2 = game.upgrade(JSON.parse(JSON.stringify(u1)));
+  assert.deepStrictEqual(u1.themes, u2.themes); assert.ok(!("mask" in u1) && !("mask" in u2));
+  // manche en cours d'un salon à l'ancien masque : même carte et même espion
+  let seed = 0, mid, d0;
+  for (;;) {
+    mid = legacyRoom("UPGE", "upge" + seed, 4, { mask: 25183233, status: "playing", round: 2, phase: "talk", asks: [], pending: null, turn: null, lastAsker: null, votes: {}, history: { 1: "spy" } });
+    d0 = game.deal(JSON.parse(JSON.stringify(mid)));
+    if (d0.spy !== mid.players[0].id) break; seed++;
+  }
+  await setRaw("UPGE", mid);
+  await okAct("UPGE", mid.players[0], "kick", { target: mid.players.find((p) => p.id !== d0.spy && p.id !== mid.players[0].id).id });
+  r = await raw("UPGE");
+  assert.deepStrictEqual(r.deal.spies, [d0.spy]); assert.strictEqual(r.deal.target.name, d0.target.name);
+  assert.ok(!("mask" in r)); assert.deepStrictEqual(r.themes, ["csm", "op", "lol", "fr", "objets"]);
+  assert.ok(cards.pool(r.themes).some((c) => c.name === r.deal.target.name && c.anime === r.deal.target.anime));
+}
+
+async function gamesOnlyRooms() {
+  const gamesOnly = cards.ANIME.filter((a) => a.kind === "jeu").map((a) => a.id);
+  assert.strictEqual(gamesOnly.length, 17);
+  // 60 tirages (3 familles de poids) : uniquement des jeux, jamais deux fois la même catégorie
+  for (const weights of [undefined, { anime: 5, jeu: 1, people: 3, objects: 2 }]) {
+    const { room, player } = game.newRoom("ABCD", "A", gamesOnly, weights, "spyfall", []);
+    game.join(room, "B"); game.join(room, "C");
+    let prev = null;
+    for (let d = 1; d <= 60; d++) {
+      room.status = "lobby"; game.start(room, player);
+      const t = room.deal.target;
+      assert.strictEqual(t.kind, "jeu", "draw " + d); assert.notStrictEqual(t.cat, prev, "draw " + d + " catégorie"); prev = t.cat;
+      assert.ok(gamesOnly.includes(cards.ANIME.find((a) => a.name === t.anime).id));
+    }
+  }
+  // vues d'un salon « Super Mario » seul
+  const c = await okPost({ action: "create", name: "P0", themes: ["mario"], mode: "spyfall" });
+  const code = c.state.code, ps = [{ id: c.id, secret: c.secret }];
+  for (let i = 1; i < 6; i++) { const j = await okPost({ action: "join", code, name: "P" + i }); ps.push({ id: j.id, secret: j.secret }); }
+  await okAct(code, ps[0], "start");
+  const { d, S, A } = await rolesK(code, ps);
+  assert.strictEqual(d.target.anime, "Super Mario");
+  const views = []; for (const p of ps) views.push(await view(code, p));
+  const cardOf = (p) => views[ps.indexOf(p)].me.card;
+  S.forEach((p) => {
+    const k = cardOf(p);
+    assert.deepStrictEqual(k, { spy: true, kind: "jeu", theme: "Super Mario", cat: d.target.cat });
+    assert.ok(!("name" in k) && !JSON.stringify(views[ps.indexOf(p)]).includes('"' + d.target.name + '"'), "l'espion ne voit pas la carte");
+  });
+  A.forEach((p) => { const k = cardOf(p); assert.strictEqual(k.name, d.target.name); assert.strictEqual(k.anime, "Super Mario"); assert.strictEqual(k.spy, false); });
+  // aucune fuite en phase de parole
+  for (const v of views) {
+    const cp2 = JSON.parse(JSON.stringify(v)); delete cp2.totals; delete cp2.history;
+    const j = JSON.stringify(cp2);
+    assert.ok(!j.includes('"spies"') && !j.includes('"found"') && !j.includes('"result"') && !j.includes('"spyId"') && !j.includes('"guesses"'));
+    for (const w of ["allies", "ally", "partner", "teammates", "otherSpies"]) assert.ok(!j.includes('"' + w + '"'), w);
+  }
+  const anon = (await call("GET", null, { code })).json;
+  assert.ok(!anon.me && !JSON.stringify(anon).includes('"card"'));
+  assert.deepStrictEqual(anon.themes, ["mario"]);
+  // les cartes sont identiques pour les deux espions, et un joueur ne voit que son propre rôle
+  if (S.length > 1) assert.deepStrictEqual(cardOf(S[0]), cardOf(S[1]));
+}
+
 // ---------- 10. actions simultanées (15 joueurs) ----------
 const casCount = () => redisLog.filter((a) => a[0] === "EVAL" && a[1] === redisMod.CAS).length;
 const seenCount = () => redisLog.filter((a) => a[0] === "EVAL" && a[1] === redisMod.SEEN).length;
@@ -1968,7 +2164,7 @@ async function simVotes() {
 
 async function simJoins() {
   await withLag(3, async () => {
-    const c = await okPost({ action: "create", name: "Host", mask: cards.FULL, mode: "undercover", off: [] });
+    const c = await okPost({ action: "create", name: "Host", themes: cards.ALL_IDS, mode: "undercover", off: [] });
     const code = c.state.code;
     const rs = await Promise.all(Array.from({ length: 15 }, (_, i) => post({ action: "join", code, name: "J" + i })));
     const by = (s) => rs.filter((r) => r.status === s);
@@ -1981,7 +2177,7 @@ async function simJoins() {
     assert.strictEqual(new Set(r.players.map((p) => p.id)).size, 15);
     assert.strictEqual(new Set(r.players.map((p) => p.name)).size, 15);
     // un salon à 14 places libres : tout le monde entre
-    const c2 = await okPost({ action: "create", name: "Host", mask: cards.FULL, mode: "spyfall", off: [] });
+    const c2 = await okPost({ action: "create", name: "Host", themes: cards.ALL_IDS, mode: "spyfall", off: [] });
     const rs2 = await Promise.all(Array.from({ length: 14 }, (_, i) => post({ action: "join", code: c2.state.code, name: "K" + i })));
     assert.deepStrictEqual(rs2.map((x) => x.status), new Array(14).fill(200), rs2.map((x) => x.status).join(","));
     assert.strictEqual((await raw(c2.state.code)).players.length, 15);
@@ -2210,6 +2406,11 @@ async function goneVoterKeepsBallot() {
   await section("legacy single-spy rooms upgrade", legacyMulti);
   await section("no leaks before the result", noLeaks);
   await section("spyfall never repeats a category twice in a row", noSameCat);
+  await section("legacy mask = same themes, same draws", legacyMaskDraws);
+  await section("themes data + themeIds edge cases", themesData);
+  await section("themes API: old client, 41 themes, games only", themesApi);
+  await section("stored legacy mask upgraded", themesUpgrade);
+  await section("games-only rooms: draws, spy view, no leak", gamesOnlyRooms);
   await section("15 simultaneous votes", simVotes);
   await section("15 simultaneous joins", simJoins);
   await section("polls do not invalidate actions", pollsDontInvalidate);

@@ -27,11 +27,14 @@ function cleanName(raw) {
 function cleanText(raw, max) {
   return String(raw || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 }
-function cleanMask(raw) {
-  const mask = Number(raw);
-  if (!Number.isInteger(mask) || mask < 1 || mask > cards.FULL) throw new GameError(400, "Coche au moins un animé.");
-  return mask;
+// Sélection de thèmes Spyfall : liste d'ids (ou ancien masque numérique), au moins un thème connu.
+function cleanThemes(raw) {
+  const ids = cards.themeIds(raw);
+  if (!ids.length) throw new GameError(400, "Coche au moins un thème.");
+  return ids;
 }
+// Thèmes d'un salon, y compris un salon brut pas encore passé par upgrade (ancien champ mask).
+function themesOf(room) { return Array.isArray(room.themes) ? room.themes : room.mask; }
 
 // Les salons créés avant le mode Undercover n'ont pas de champ mode : ce sont des salons Spyfall.
 function modeOf(room) { return room.mode === "undercover" ? "undercover" : "spyfall"; }
@@ -43,20 +46,20 @@ function playedOf(room) {
   return (b.spy || 0) + (b.agents || 0) + (room.log || []).length;
 }
 
-function newRoom(code, name, mask, weights, mode, off) {
+function newRoom(code, name, sel, weights, mode, off) {
   const host = { id: token(6), secret: token(16), name: cleanName(name), seen: Date.now() };
   const m = mode === "undercover" ? "undercover" : "spyfall";
   const cleanedOff = under.cleanOff(off);
-  let roomMask;
+  let themes;
   if (m === "undercover") {
-    const n = Number(mask);
-    roomMask = Number.isInteger(n) && n >= 1 && n <= cards.FULL ? n : cards.DEFAULT_MASK;
+    themes = cards.themeIds(sel);
+    if (!themes.length) themes = cards.DEFAULT_IDS.slice();
     if (!under.pool(cleanedOff).length) throw new GameError(400, "Coche au moins un univers.");
   } else {
-    roomMask = cleanMask(mask);
+    themes = cleanThemes(sel);
   }
   const room = {
-    v: 2, code, seed: token(16), mode: m, mask: roomMask, off: cleanedOff, weights: cards.cleanWeights(weights), createdAt: Date.now(),
+    v: 2, code, seed: token(16), mode: m, themes, off: cleanedOff, weights: cards.cleanWeights(weights), createdAt: Date.now(),
     hostId: host.id, players: [host], status: "lobby", round: 0, phase: "talk",
     votes: {}, guesses: {}, words: [],
     base: { found: 0, hidden: 0 }, log: [], stats: {}, played: 0, scored: 0,
@@ -168,9 +171,9 @@ function setMode(room, player, mode) {
   room.mode = mode;
 }
 
-function setMask(room, player, mask, weights) {
+function setMask(room, player, sel, weights) {
   requireLobbyHost(room, player);
-  room.mask = cleanMask(mask);
+  room.themes = cleanThemes(sel);
   if (weights !== undefined && weights !== null) room.weights = cards.cleanWeights(weights);
 }
 
@@ -199,8 +202,8 @@ function resetRound(room) { delete room.void; room.phase = "talk"; room.votes = 
 // une nouvelle partie dans le même salon ne retombe ni sur la même carte ni sur le même tirage d'espion.
 function pickTarget(room, draw) {
   return room.weights
-    ? cards.pickCard(room.mask, room.seed, draw, room.weights)
-    : cards.shuffle(cards.pool(room.mask), cards.rng(room.seed + "|ordre"))[(draw - 1) % cards.pool(room.mask).length];
+    ? cards.pickCard(themesOf(room), room.seed, draw, room.weights)
+    : cards.shuffle(cards.pool(themesOf(room)), cards.rng(room.seed + "|ordre"))[(draw - 1) % cards.pool(themesOf(room)).length];
 }
 function deal(room) {
   const draw = room.draw || room.round;
@@ -283,10 +286,10 @@ function seedSeenPairs(room, draw) {
 // Spyfall : jamais la même catégorie (lieu, objet, personnage, personnalité...) deux manches de suite,
 // quand le pool coché le permet. Si la famille tirée n'a que cette catégorie, on prend une autre famille.
 function pickCardStateful(room, draw) {
-  const all = cards.pool(room.mask);
+  const all = cards.pool(themesOf(room));
   const last = room.lastCat || null;
   const okCat = (c) => !last || c.cat !== last;
-  let fam = cards.pickCard(room.mask, room.seed, draw, room.weights).kind;
+  let fam = cards.pickCard(themesOf(room), room.seed, draw, room.weights).kind;
   if (last && !all.some((c) => c.kind === fam && okCat(c))) {
     const w = cards.cleanWeights(room.weights);
     const fams = [...new Set(all.filter(okCat).map((c) => c.kind))];
@@ -477,6 +480,10 @@ function record(room) {
 
 // Remet un salon (éventuellement ancien) dans la forme attendue par le code actuel. Idempotent.
 function upgrade(room) {
+  // Thèmes : ancien masque numérique -> liste d'ids (même sélection), quelle que soit la version du salon.
+  room.themes = cards.themeIds(Array.isArray(room.themes) ? room.themes : room.mask);
+  if (!room.themes.length) room.themes = cards.DEFAULT_IDS.slice();
+  delete room.mask;
   const legacy = room.v !== 2;
   const draw = room.draw || room.round;
   if (!Number.isInteger(room.played)) room.played = playedOf(room); // avec l'ancienne base
@@ -781,7 +788,7 @@ function legacyBase(room) {
 function view(room, viewer, now) {
   now = now == null ? Date.now() : now;
   const pub = {
-    code: room.code, status: room.status, round: room.round, phase: room.phase, mode: modeOf(room), off: under.cleanOff(room.off), mask: room.mask, weights: room.weights || null,
+    code: room.code, status: room.status, round: room.round, phase: room.phase, mode: modeOf(room), off: under.cleanOff(room.off), themes: cards.themeIds(themesOf(room)), mask: cards.legacyMask(themesOf(room)), weights: room.weights || null,
     hostId: room.hostId, players: room.players.map((p) => ({ id: p.id, name: p.name, online: !p.gone && (p.seen == null || now - p.seen < OFFLINE_MS), gone: p.gone || null })),
     minPlayers: MIN_PLAYERS, maxPlayers: MAX_PLAYERS, spyCount: spyCount(room.players.length), updatedAt: room.updatedAt || room.createdAt,
     totals: { found: 0, hidden: 0 },

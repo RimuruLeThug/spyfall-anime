@@ -21,7 +21,7 @@ async function act(code, p, action, extra) {
 const view = async (code, p) => (await call("GET", null, { code, id: p.id, secret: p.secret })).json;
 
 async function room(mode, n) {
-  const c = await call("POST", { action: "create", name: "P0", mask: cards.FULL, mode, off: [] });
+  const c = await call("POST", { action: "create", name: "P0", themes: cards.ALL_IDS, mode, off: [] });
   assert.strictEqual(c.status, 200);
   const code = c.json.state.code, ps = [{ id: c.json.id, secret: c.json.secret }];
   for (let i = 1; i < n; i++) {
