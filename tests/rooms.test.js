@@ -6,7 +6,22 @@ const path = require("path"), assert = require("assert"), fs = require("fs"), cp
 const repo = path.resolve(process.argv[2] || path.join(__dirname, ".."));
 // Espionne les commandes Redis (avant le chargement du handler) pour vérifier les durées de vie écrites.
 const redisMod = require(path.join(repo, "api/_redis.js"));
-const redisLog = []; { const orig = redisMod.cmd; redisMod.cmd = (...a) => { redisLog.push(a); return orig(...a); }; }
+// lag > 0 : chaque commande attend un délai aléatoire avant et après l'accès mémoire, pour que les requêtes simultanées s'entrelacent
+// comme avec le vrai Redis. casBlock : les compare-and-set échouent toujours (simule un salon saturé).
+const redisLog = []; let lag = 0, casBlock = false;
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+{
+  const orig = redisMod.cmd;
+  redisMod.cmd = async (...a) => {
+    redisLog.push(a);
+    if (lag > 0) await sleepMs(Math.random() * lag);
+    if (casBlock && a[0] === "EVAL" && a[1] === redisMod.CAS) return 0;
+    const out = await orig(...a);
+    if (lag > 0) await sleepMs(Math.random() * lag);
+    return out;
+  };
+}
+async function withLag(ms, fn) { lag = ms; try { return await fn(); } finally { lag = 0; casBlock = false; } }
 const handler = require(path.join(repo, "api/room.js"));
 const game = require(path.join(repo, "api/_game.js"));
 const { cmd } = require(path.join(repo, "api/_redis.js"));
@@ -28,7 +43,15 @@ async function call(method, body, query) {
 }
 const post = (b) => call("POST", b);
 const raw = async (code) => JSON.parse(await cmd("GET", "spyfall:room:" + code));
-const setRaw = (code, room) => cmd("SET", "spyfall:room:" + code, JSON.stringify(room));
+const roomKey = (code) => "spyfall:room:" + code;
+const setRaw = async (code, room) => { await cmd("SET", roomKey(code), JSON.stringify(room)); await cmd("DEL", "spyfall:seen:" + code); };
+// Présence d'un joueur dans le hash hors du salon (ms) ou undefined.
+async function seenOf(code, id) {
+  const h = await cmd("HGETALL", "spyfall:seen:" + code);
+  const o = {};
+  if (Array.isArray(h)) for (let i = 0; i + 1 < h.length; i += 2) o[h[i]] = h[i + 1]; else Object.assign(o, h || {});
+  return o[id] === undefined ? undefined : Number(o[id]);
+}
 async function okPost(b) { const r = await post(b); assert.strictEqual(r.status, 200, JSON.stringify(b) + " -> " + r.status + " " + r.text); return r.json; }
 const view = (code, p) => call("GET", null, { code, id: p.id, secret: p.secret }).then((r) => { assert.strictEqual(r.status, 200); return r.json; });
 const act = (code, p, action, extra) => post(Object.assign({ action, code, id: p.id, secret: p.secret }, extra || {}));
@@ -644,13 +667,16 @@ async function wordRules() {
   assert.ok(wp("Naruto-kun", [], "Naruto Uzumaki").startsWith("Tu ne peux pas donner le nom"));
   assert.ok(wp("narutouzumaki", [], "Naruto Uzumaki").startsWith("Tu ne peux pas donner le nom"));
   assert.strictEqual(wp("ninja", [], "Naruto Uzumaki"), null);
-  for (const bad of ["123", "42", "a--", "a'", "---", "-a", "a-", "a''b"]) assert.ok(wp(bad, [], "X").startsWith("Un mot contient au moins une lettre"), bad);
+  for (const bad of ["123", "42", "---"]) assert.ok(wp(bad, [], "X").startsWith("Un mot contient au moins une lettre"), bad);
+  for (const bad of ["a--", "a'", "-a", "a-", "a''b"]) assert.strictEqual(wp(bad, [], "X"), "Le tiret et l'apostrophe vont entre deux lettres ou chiffres, un seul à la fois.", bad);
   for (const ok of ["C-17", "2B", "aujourd'hui", "Super-Saiyan"]) assert.strictEqual(wp(ok, [], "X"), null, ok);
   assert.ok(wp("épées", ["épée"], "X").startsWith("Ce mot a déjà été donné"));
   assert.ok(wp("l\u2019arme", ["arme"], "X").startsWith("Ce mot a déjà été donné"));
   assert.ok(wp("arme", ["l\u2019arme"], "X").startsWith("Ce mot a déjà été donné"));
   assert.ok(wp("d'armes", ["arme"], "X").startsWith("Ce mot a déjà été donné"));
-  assert.strictEqual(wp("bus", ["bu"], "X"), null);
+  assert.ok(wp("bus", ["bu"], "X").startsWith("Ce mot a déjà été donné"));
+  assert.ok(wp("uns", ["un"], "X").startsWith("Ce mot a déjà été donné"));
+  assert.strictEqual(wp("os", ["o"], "X"), null);
   assert.strictEqual(wp("chevaux", ["cheval"], "X"), null);
   assert.ok(wp("Sasukes", [], "Sasuke Uchiha").startsWith("Tu ne peux pas donner le nom"));
   assert.ok(wp("Gaar", [], "Gaara").startsWith("Tu ne peux pas donner le nom"));
@@ -747,12 +773,14 @@ async function presenceAndLeak() {
   assert.ok(v.players.every((p) => "id" in p && "name" in p && "gone" in p));
   // GET : une seule écriture de présence, updatedAt intact, pas d'écriture si vu il y a moins de 5 s
   r.updatedAt = now - 60000; r.players[0].seen = now - 10000; await setRaw(code, r);
+  const rawBefore = await cmd("GET", roomKey(code));
   await view(code, ps[0]);
-  let r2 = await raw(code);
-  assert.ok(Date.now() - r2.players[0].seen < 3000, "seen rafraîchi");
-  assert.strictEqual(r2.updatedAt, r.updatedAt, "updatedAt intact");
-  const s1 = r2.players[0].seen;
-  await view(code, ps[0]); r2 = await raw(code); assert.strictEqual(r2.players[0].seen, s1, "pas de nouvelle écriture < 5 s");
+  const s1 = await seenOf(code, ps[0].id);
+  assert.ok(s1 !== undefined && Date.now() - s1 < 3000, "seen rafraîchi dans le hash de présence");
+  assert.strictEqual(await cmd("GET", roomKey(code)), rawBefore, "la chaîne du salon n'a pas bougé d'un octet");
+  await view(code, ps[0]);
+  assert.strictEqual(await seenOf(code, ps[0].id), s1, "pas de nouvelle écriture < 5 s");
+  assert.strictEqual(await cmd("GET", roomKey(code)), rawBefore);
   const sv = await view(code, ps[0]); assert.strictEqual(sv.players[0].online, true);
   // actions : seen aussi rafraîchi
   // fuite : l'espion ne voit pas la réponse tant que la manche n'est pas jugée
@@ -1106,16 +1134,19 @@ async function ttlNotExtended() {
   const { code, ps } = await setup("spyfall", 3, [], false);
   let r = await raw(code);
   r.updatedAt = Date.now() - 3600 * 1000; r.players[0].seen = Date.now() - 10000; await setRaw(code, r);
+  const rawBefore = await cmd("GET", roomKey(code));
   redisLog.length = 0;
   await view(code, ps[0]);
-  const ev = redisLog.filter((a) => a[0] === "EVAL");
-  assert.strictEqual(ev.length, 1, "une écriture de présence");
-  const ttl = Number(ev[0][ev[0].length - 1]);
+  const seenEv = redisLog.filter((a) => a[0] === "EVAL" && a[1] === redisMod.SEEN);
+  assert.strictEqual(seenEv.length, 1, "une écriture de présence");
+  assert.strictEqual(redisLog.filter((a) => a[0] === "EVAL" && a[1] === redisMod.CAS).length, 0, "aucune écriture du salon");
+  const ttl = Number(seenEv[0][seenEv[0].length - 1]);
   assert.ok(ttl <= 21600 - 3599 && ttl > 21600 - 3700, "TTL restant conservé, pas remis à 6 h : " + ttl);
-  // salon déjà expiré côté TTL : aucune écriture
+  assert.strictEqual(await cmd("GET", roomKey(code)), rawBefore, "chaîne du salon inchangée");
+  // salon déjà expiré côté TTL : aucune écriture de présence
   r = await raw(code); r.updatedAt = Date.now() - 7 * 3600 * 1000; r.players[0].seen = Date.now() - 10000; await setRaw(code, r);
   redisLog.length = 0; await view(code, ps[0]);
-  assert.strictEqual(redisLog.filter((a) => a[0] === "EVAL").length, 0);
+  assert.strictEqual(redisLog.filter((a) => a[0] === "EVAL" && a[1] === redisMod.SEEN).length, 0);
 }
 
 async function legacyUpgradeMidRound() {
@@ -1892,6 +1923,248 @@ async function noLeaks() {
   }
 }
 
+// ---------- 10. actions simultanées (15 joueurs) ----------
+const casCount = () => redisLog.filter((a) => a[0] === "EVAL" && a[1] === redisMod.CAS).length;
+const seenCount = () => redisLog.filter((a) => a[0] === "EVAL" && a[1] === redisMod.SEEN).length;
+const getAs = (code, p) => call("GET", null, { code, id: p.id, secret: p.secret });
+// Rend la présence de tout le monde périmée (> 5 s) : chaque GET voudra l'écrire.
+async function agePresence(code) {
+  const r = await raw(code);
+  r.players.forEach((p) => { p.seen = Date.now() - 10000; });
+  await setRaw(code, r);
+}
+
+async function simVotes() {
+  const { code, ps } = await setup("undercover", 15);
+  await playTalk(code, ps, "undercover");
+  await withLag(3, async () => {
+    // 1. des GET seuls : présence écrite hors du salon, jamais un compare-and-set, chaîne du salon intacte
+    await agePresence(code);
+    const before = await cmd("GET", roomKey(code));
+    redisLog.length = 0;
+    const gets = await Promise.all(ps.flatMap((p) => [getAs(code, p), getAs(code, p)]));
+    gets.forEach((g) => assert.strictEqual(g.status, 200));
+    assert.strictEqual(casCount(), 0, "un GET ne produit jamais de CAS");
+    assert.ok(seenCount() >= 1, "la présence est bien écrite");
+    assert.strictEqual(await cmd("GET", roomKey(code)), before, "un GET seul ne change pas la chaîne du salon");
+    // 2. 15 votes simultanés + 2 GET à présence périmée par joueur
+    await agePresence(code);
+    redisLog.length = 0;
+    const jobs = [];
+    ps.forEach((p, i) => {
+      jobs.push(act(code, p, "vote", { targets: [1, 2, 3].map((d) => ps[(i + d) % 15].id) }));
+      jobs.push(getAs(code, p)); jobs.push(getAs(code, p));
+    });
+    const out = await Promise.all(jobs);
+    const votes = out.filter((_, i) => i % 3 === 0), polls = out.filter((_, i) => i % 3 !== 0);
+    assert.deepStrictEqual(votes.map((v) => v.status), new Array(15).fill(200), "15 votes acceptés : " + votes.map((v) => v.status + (v.status === 200 ? "" : " " + v.text)).join(" | "));
+    polls.forEach((g) => assert.strictEqual(g.status, 200));
+    const st = await view(code, ps[0]);
+    assert.strictEqual(st.phase, "result");
+    assert.strictEqual(Object.keys(st.result.votes).length, 15, "15 bulletins dans le résultat");
+    ps.forEach((p) => assert.strictEqual(st.result.votes[p.id].length, 3));
+  });
+}
+
+async function simJoins() {
+  await withLag(3, async () => {
+    const c = await okPost({ action: "create", name: "Host", mask: cards.FULL, mode: "undercover", off: [] });
+    const code = c.state.code;
+    const rs = await Promise.all(Array.from({ length: 15 }, (_, i) => post({ action: "join", code, name: "J" + i })));
+    const by = (s) => rs.filter((r) => r.status === s);
+    assert.strictEqual(by(200).length, 14, "14 arrivées : " + rs.map((r) => r.status).join(","));
+    assert.strictEqual(by(409).length, 1);
+    assert.ok(by(409)[0].json.error.startsWith("Le salon est plein"), by(409)[0].json.error);
+    assert.strictEqual(by(503).length, 0, "aucun 503");
+    const r = await raw(code);
+    assert.strictEqual(r.players.length, 15);
+    assert.strictEqual(new Set(r.players.map((p) => p.id)).size, 15);
+    assert.strictEqual(new Set(r.players.map((p) => p.name)).size, 15);
+    // un salon à 14 places libres : tout le monde entre
+    const c2 = await okPost({ action: "create", name: "Host", mask: cards.FULL, mode: "spyfall", off: [] });
+    const rs2 = await Promise.all(Array.from({ length: 14 }, (_, i) => post({ action: "join", code: c2.state.code, name: "K" + i })));
+    assert.deepStrictEqual(rs2.map((x) => x.status), new Array(14).fill(200), rs2.map((x) => x.status).join(","));
+    assert.strictEqual((await raw(c2.state.code)).players.length, 15);
+  });
+}
+
+async function pollsDontInvalidate() {
+  const { code, ps } = await setup("undercover", 6);
+  await playTalk(code, ps, "undercover");
+  await withLag(3, async () => {
+    await agePresence(code);
+    redisLog.length = 0;
+    const jobs = [act(code, ps[0], "vote", { targets: [ps[1].id, ps[2].id] })];
+    for (let i = 0; i < 15; i++) jobs.push(getAs(code, ps[i % 6]));
+    const out = await Promise.all(jobs);
+    out.forEach((o) => assert.strictEqual(o.status, 200));
+    assert.strictEqual(casCount(), 1, "un seul CAS : les 15 polls n'invalident pas le vote");
+  });
+}
+
+async function busyReason() {
+  const { code, ps } = await setup("spyfall", 3, [], false);
+  redisLog.length = 0;
+  let r;
+  try { casBlock = true; r = await act(code, ps[0], "setMode", { mode: "undercover" }); } finally { casBlock = false; }
+  assert.strictEqual(r.status, 503, r.text);
+  assert.strictEqual(r.json.reason, "busy");
+  assert.ok(casCount() >= 16, "au moins 16 essais : " + casCount());
+  assert.strictEqual((await act(code, ps[0], "setMode", { mode: "undercover" })).status, 200, "ensuite tout repart");
+}
+
+// ---------- 11. espions en attente, textes, cibles ----------
+// 6 joueurs, S1 démasqué seul (A2 reçoit plus de votes que lui, sans égalité), S2 caché.
+const ONE_FOUND = { A1: ["S1", "A2"], A2: ["S1", "A3"], A3: ["S1", "A2"], A4: ["S1", "A2"], S1: ["A2", "A3"], S2: ["A2", "A3"] };
+// S1 démasqué, puis 4 agents à égalité derrière lui (égalité mixte : pas d'espion dedans).
+const FOUND_WITH_TIE = { A1: ["S1", "A2"], A2: ["S1", "A3"], A3: ["S1", "A4"], A4: ["S1", "A1"], S1: ["A1", "A2"], S2: ["A3", "A4"] };
+
+async function pendingHidesSpies() {
+  const sortIds = (a) => a.slice().sort();
+  async function viewers(code, ps, R) {
+    const J = await judgeP(code, ps);
+    return [["agent", R.A1], ["judge", J], ["found spy", R.S1], ["hidden spy", R.S2], ["anonymous", null]];
+  }
+  {
+    const { code, ps } = await setup("spyfall", 6);
+    await playTalk(code, ps, "spyfall");
+    const { R } = await rolesK(code, ps);
+    const st = await castBallots(code, R, ONE_FOUND);
+    assert.strictEqual(st.result.status, "pending");
+    for (const [who, p] of await viewers(code, ps, R)) {
+      const v = p ? await view(code, p) : (await call("GET", null, { code })).json;
+      assert.strictEqual(v.result.status, "pending", who);
+      assert.deepStrictEqual(v.result.spies, v.result.found, who + " : spies == found");
+      assert.deepStrictEqual(v.result.found, [R.S1.id], who);
+      assert.deepStrictEqual(v.result.tied, [], who);
+      assert.ok(!v.result.spies.includes(R.S2.id), who + " : l'espion caché n'est pas dans spies");
+      assert.strictEqual(v.spyCount, 2, who + " : spyCount");
+      assert.strictEqual(v.result.tiePending, false, who);
+    }
+    assert.strictEqual((await view(code, R.S2)).me.card.spy, true, "l'espion caché sait qu'il est espion");
+    assert.strictEqual((await view(code, R.S1)).me.card.spy, true);
+    assert.strictEqual((await view(code, R.A1)).me.card.spy, false);
+    // jugement : à la fin, la liste complète apparaît
+    const J = await judgeP(code, ps);
+    const fin = await okAct(code, J, "guess", { target: R.S1.id, found: false });
+    assert.strictEqual(fin.result.status, "final");
+    assert.deepStrictEqual(sortIds(fin.result.spies), sortIds([R.S1.id, R.S2.id]));
+    assert.deepStrictEqual(fin.result.found, [R.S1.id]);
+  }
+  {
+    const { code, ps } = await setup("spyfall", 6);
+    await playTalk(code, ps, "spyfall");
+    const { R } = await rolesK(code, ps);
+    const st = await castBallots(code, R, FOUND_WITH_TIE);
+    assert.strictEqual(st.result.status, "pending");
+    for (const [who, p] of await viewers(code, ps, R)) {
+      const v = p ? await view(code, p) : (await call("GET", null, { code })).json;
+      assert.strictEqual(v.result.tiePending, true, who + " : égalité en attente");
+      assert.deepStrictEqual(v.result.tied, [], who + " : personne nommé à égalité pendant l'attente");
+      assert.deepStrictEqual(v.result.spies, [R.S1.id], who);
+    }
+    const J = await judgeP(code, ps);
+    const fin = await okAct(code, J, "guess", { target: R.S1.id, found: false });
+    assert.strictEqual(fin.result.status, "final");
+    assert.strictEqual(fin.result.tiePending, false);
+    assert.deepStrictEqual(sortIds(fin.result.tied), sortIds([R.A1.id, R.A2.id, R.A3.id, R.A4.id]));
+    assert.deepStrictEqual(sortIds(fin.result.spies), sortIds([R.S1.id, R.S2.id]));
+  }
+}
+
+async function guessTextAfterRefusal() {
+  const { code, ps } = await setup("spyfall", 6);
+  await playTalk(code, ps, "spyfall");
+  const { R } = await rolesK(code, ps);
+  await castBallots(code, R, BOTH_FOUND);
+  const J = await judgeP(code, ps);
+  // le juge refuse S2 avant qu'il ait écrit
+  let st = await okAct(code, J, "guess", { target: R.S2.id, found: false });
+  assert.strictEqual(st.result.status, "pending", "S1 attend encore");
+  const late = await act(code, R.S2, "guessText", { text: "trop tard" });
+  assert.strictEqual(late.status, 409); assert.strictEqual(late.json.error, "Ta réponse a déjà été jugée.");
+  // S1 écrit, puis réécrit : message distinct
+  await okAct(code, R.S1, "guessText", { text: "première" });
+  const twice = await act(code, R.S1, "guessText", { text: "seconde" });
+  assert.strictEqual(twice.status, 409); assert.strictEqual(twice.json.error, "Tu as déjà donné ta réponse.");
+}
+
+async function guessNeedsTarget() {
+  const { code, ps } = await setup("spyfall", 6);
+  await playTalk(code, ps, "spyfall");
+  const { R } = await rolesK(code, ps);
+  const st = await castBallots(code, R, BOTH_FOUND);
+  assert.deepStrictEqual(st.result.guesses.map((g) => g.state), ["waiting", "waiting"]);
+  const J = await judgeP(code, ps);
+  const r = await act(code, J, "guess", { found: false });
+  assert.strictEqual(r.status, 400); assert.strictEqual(r.json.error, "Choisis quelle réponse valider.");
+}
+
+// ---------- 12. journal : joueurs, égalités, manches comptées ----------
+async function historyPlayersTied() {
+  const { code, ps } = await setup("undercover", 4);
+  const names = ps.map((_, i) => "P" + i).sort();
+  const nameOf = (p) => "P" + ps.indexOf(p);
+  await playTalk(code, ps, "undercover");
+  let ord = await rolesOf(code, ps);
+  let st = await castVotes(code, ord, PAT[4].top); // ord[0] et ord[3] finissent à 0 point
+  assert.strictEqual(st.result.status, "final");
+  assert.strictEqual(st.result.points[ord[3].id], 0);
+  assert.strictEqual(st.result.points[ord[0].id], 0);
+  let h = st.history[0];
+  assert.deepStrictEqual(h.players.slice().sort(), names, "tous les joueurs de la manche, 0 point compris");
+  assert.deepStrictEqual(h.tied, []);
+  assert.ok(!(nameOf(ord[3]) in h.points), "le joueur à 0 point n'est pas dans points");
+  assert.strictEqual(st.scored, 1);
+  assert.deepStrictEqual(st.totals, { found: 1, hidden: 0 });
+  // manche suivante : égalité en tête
+  await okAct(code, ps[0], "next");
+  await playTalk(code, ps, "undercover");
+  ord = await rolesOf(code, ps);
+  st = await castVotes(code, ord, PAT[4].ties["2/2"]);
+  assert.strictEqual(st.result.status, "final");
+  h = st.history[1];
+  assert.deepStrictEqual(h.tied.slice().sort(), [nameOf(ord[0]), nameOf(ord[1])].sort(), "égalité nommée dans le journal");
+  assert.deepStrictEqual(h.players.slice().sort(), names);
+  assert.strictEqual(st.scored, 2);
+  assert.deepStrictEqual(st.totals, { found: 1, hidden: 1 });
+  // manche annulée : scored et totaux inchangés, pas de players
+  await okAct(code, ps[0], "next");
+  const spyId = game.roundDeal(await raw(code)).spies[0];
+  const spyP = byId(ps, spyId);
+  assert.strictEqual((await act(code, spyP, "leave")).status, 200);
+  const viewer = ps.find((p) => p.id !== spyId);
+  const v = await view(code, viewer);
+  assert.strictEqual(v.result.status, "void");
+  assert.strictEqual(v.history.length, 3);
+  assert.ok(v.history[2].void && !("players" in v.history[2]), "manche annulée : pas de players");
+  assert.strictEqual(v.scored, 2, "scored inchangé par une manche annulée");
+  assert.deepStrictEqual(v.totals, { found: 1, hidden: 1 });
+  // ancien salon : scored numérique
+  const old = legacyRoom("OLDQ", "oldseedq", 3, { history: { 1: "spy", 2: "agents" } });
+  await setRaw("OLDQ", old);
+  const lv = await view("OLDQ", old.players[0]);
+  assert.ok(Number.isInteger(lv.scored), "scored numérique sur un ancien salon : " + lv.scored);
+  assert.strictEqual(lv.scored, 2);
+}
+
+async function goneVoterKeepsBallot() {
+  const { code, ps } = await setup("undercover", 4);
+  await playTalk(code, ps, "undercover");
+  const ord = await rolesOf(code, ps);
+  const st = await castVotes(code, ord, PAT[4].top);
+  assert.strictEqual(st.phase, "result");
+  const leaver = ps.find((p) => p.id !== ps[0].id);
+  assert.deepStrictEqual(st.result.votes[leaver.id].length, 1);
+  assert.strictEqual((await act(code, leaver, "leave")).status, 200);
+  const viewer = ps[0];
+  const v = await view(code, viewer);
+  assert.strictEqual(v.phase, "result");
+  assert.ok(v.players.find((p) => p.id === leaver.id).gone, "le joueur est parti");
+  assert.ok(Array.isArray(v.result.votes[leaver.id]) && v.result.votes[leaver.id].length === 1, "son bulletin est conservé");
+  assert.strictEqual(Object.keys(v.result.votes).length, 4);
+}
+
 (async () => {
   for (const [name, fn] of global.__jobs) await section(name, fn);
   await section("undercover words/turns/skip", ucWords);
@@ -1937,6 +2210,15 @@ async function noLeaks() {
   await section("legacy single-spy rooms upgrade", legacyMulti);
   await section("no leaks before the result", noLeaks);
   await section("spyfall never repeats a category twice in a row", noSameCat);
+  await section("15 simultaneous votes", simVotes);
+  await section("15 simultaneous joins", simJoins);
+  await section("polls do not invalidate actions", pollsDontInvalidate);
+  await section("busy reason after exhausted retries", busyReason);
+  await section("pending hides the other spies", pendingHidesSpies);
+  await section("guessText after refusal", guessTextAfterRefusal);
+  await section("guess needs a target", guessNeedsTarget);
+  await section("history players/tied + scored", historyPlayersTied);
+  await section("gone voter keeps ballot", goneVoterKeepsBallot);
   console.log(failed ? "\n" + failed + " section(s) FAILED" : "\nALL GREEN");
   process.exit(failed ? 1 : 0);
 })();

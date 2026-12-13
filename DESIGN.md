@@ -409,6 +409,29 @@ Ticket, verdict and the "Ta carte" memo: Label Plate Blue, 1.5px blue border, 12
 ### Inputs, Tabs and Tiles
 Fields: floor fill (lab floor or deep slate floor), Control Edge border, 14px radius; focus turns the border blue with a soft halo and the 3px outline. Tabs and the mode switch: pill track, selected segment is an enamel white pill. Vote tiles: 14px, tabular; the chosen tile is solid `--brand` with `--on-brand` text and a check mark (not just a border), also for the question target grid, so it reads in dark. The vote grid is multi-select: each tile is a toggle exposing `aria-pressed`, the player picks k tiles (k = number of spies), a counter in tabular numerals reads "N votes à donner" before any tile is chosen (e.g. "2 votes à donner"), then "Encore X vote(s) à donner (Y/N)" while the ballot is partial, and once k tiles are on and saved it switches to "Tes votes : A et B. Tu peux encore changer tant que tout le monde n'a pas voté." (singular "Ton vote : …" with one spy), so the counter never shows a zero state; the other tiles stay reachable so a choice can be swapped while the vote is open. With 15 players the grid keeps a 2-column minimum at 320px and never scrolls horizontally.
 
+**The Balanced Vote Grid Rule (no orphan).** The column count is not a fixed auto-fill: `pickCols(n, max)` picks it per breakpoint tier from the number of tiles, with tiers of at most 2 (phones, up to 520px), 3 (up to 899px) and 4 (desktop) columns exposed as `--cols-s`, `--cols-m` and `--cols-l`. It prefers a count that divides n, then one that does not leave a single tile alone on the last row (5 players: 3+2, never 4+1); if neither exists (for instance 3 columns for 7 tiles) the lone last tile spans the full row through the `lone-s`, `lone-m` or `lone-l` class. The same helper sizes the question target grid.
+
+### Sticky Vote Recap Plate
+The "Tes votes (1/2) : Hana, Mio" line (`#v-mine`, `role="status"`) is plain bold text in the flow under the grid above 520px. At 520px and below only it becomes a plate of its own (machine fill, `--seam-hi` border, 12px radius, solid `--lip` lip) and `position:sticky` at the bottom of the screen (`bottom:8px`) so the recap stays visible however far the grid or the log is scrolled. It carries the saved ballot, the partial-selection warning, the cancellation message when a chosen player left, and the "Renvoyer mon vote" button.
+
+### Sticky Start Bar
+The lobby start button lives in `.start-bar`. For the host it is a sticky plate (`--plate` fill, `--plate-edge` border, 12px radius) pinned at `bottom:8px` with a seam shadow cast upward (`0 -6px 12px -6px`, a hard-edged seam rather than a blurred glow), so "Lancer la partie" and its error line stay reachable beside a 15-seat list. Non-hosts only see the waiting line. The room summary card carries a "Changer le mode ou les thèmes" ghost pill that scrolls to the settings.
+
+### Tag Mini
+`.tag.mini` is the small variant of the outlined pill tag (0.7rem, 1px 7px padding, no auto margin) used for "host" and "toi" next to a name in seats, result rows, board rows and history rows, always as a framed pill rather than loose words, so "Hote host réfléchit" never reads as a sentence at 320px. `.tag.mini.you` is the "toi" variant; in the scoreboard a departed player gets the muted "parti" mark.
+
+### Details More
+`details.more` is the quiet disclosure for secondary rules ("Combien d'espions ?", the tie-break detail under the vote hint, the vote rule): a bold 0.875rem brand-ink summary on a 32px minimum tap row, underlined on hover, with a muted hint paragraph inside. Journal, "Qui a voté" and the Undercover words log use the existing chevron `details.log` so a 15-player vote page stays short.
+
+### Dense Seats
+With 7 or more players the lobby list takes `.seats.many` (tighter rows, smaller capsule, two columns from 560px); with 8 or more it takes `.seats.dense`: two columns from the phone up. At 560px and below only, `.dense` also hides the "No. n" plate and the capsule, puts the name on one line with its tags wrapping below, and shrinks the kick button to a 44px square showing a cross (`.kx`) instead of the word; above 560px the plate, the capsule and the worded kick button stay. The confirm row and the "+N places libres" row span both columns.
+
+### Words List
+The Undercover words recap is a table (`table.words`, fixed layout) above 420px. At 420px and below it is replaced by `.words-list`: one plate per player, name on the first line (with the "Ton tour" pill for the current player) and "mot 1 · mot 2" below, broken at spaces and hyphens only (`overflow-wrap:break-word`, never mid-letter), so 11 players no longer produce a 1000px table.
+
+### History Rows
+The round history (`ol.hist`) shows one line per player inside a bordered `.h-rows` list: name (with the "toi" tag), round points as "+N" in tabular numerals, and the role in text, including players at 0 point. Roles come from `players` and the tied tier is stated in words ("égalité à la limite : pas démasqué") instead of a dense sentence. The totals above carry their context ("Depuis le début (2 manches)").
+
 ### Theme Toggle
 A round button next to the sound toggle in the header, same size, border and style. `id="thm"`, `aria-label="Thème sombre"`, `aria-pressed` true while dark is on, an inline authored SVG with the same stroke as the sound icon: a sun while the dark theme is on (to go back to light) and a moon while light is on. Present on the home, rules and 404 pages (same `capsule-theme` key).
 

@@ -59,7 +59,7 @@ function newRoom(code, name, mask, weights, mode, off) {
     v: 2, code, seed: token(16), mode: m, mask: roomMask, off: cleanedOff, weights: cards.cleanWeights(weights), createdAt: Date.now(),
     hostId: host.id, players: [host], status: "lobby", round: 0, phase: "talk",
     votes: {}, guesses: {}, words: [],
-    base: { found: 0, hidden: 0 }, log: [], stats: {}, played: 0,
+    base: { found: 0, hidden: 0 }, log: [], stats: {}, played: 0, scored: 0,
   };
   return { room, player: host };
 }
@@ -447,6 +447,8 @@ function record(room) {
   const pts = voidRound ? null : roundPoints(room);
   if (voidRound) entry.void = room.void.reason;
   else {
+    entry.players = (d.ids || []).map(nameOf).filter(Boolean);
+    entry.tied = t.tied.map(nameOf);
     entry.accused = t.accused.filter((id) => !d.spies.includes(id)).map(nameOf);
     entry.points = {};
     Object.keys(pts).forEach((id) => { if (pts[id] > 0) entry.points[nameOf(id)] = pts[id]; });
@@ -454,6 +456,7 @@ function record(room) {
   const played = playedOf(room);
   room.log.push(entry);
   room.played = played + 1;
+  if (!voidRound) room.scored = (room.scored || 0) + 1;
   while (room.log.length > 100) {
     const old = entryTotals(room.log.shift());
     room.base.found += old.found;
@@ -519,6 +522,8 @@ function upgrade(room) {
     const st = roundStatus(room);
     if (st === "final" || st === "void") room.recordedDraw = draw;
   }
+  // Manches comptées (hors annulées) : base repliée + entrées non annulées du journal, après conversion de l'ancien format (e.void est alors posé).
+  if (!Number.isInteger(room.scored)) room.scored = (room.base.found || 0) + (room.base.hidden || 0) + room.log.filter((e) => !e.void).length;
   room.v = 2;
   return room;
 }
@@ -711,7 +716,8 @@ function guessText(room, player, text) {
   if (room.void) throw new GameError(409, "La manche a été annulée.");
   const g = (room.guesses || {})[player.id];
   if (!g) throw new GameError(403, "Tu n'as pas de réponse à donner.");
-  if (g.ok !== null || g.text) throw new GameError(409, "Tu as déjà donné ta réponse.");
+  if (g.ok !== null) throw new GameError(409, "Ta réponse a déjà été jugée.");
+  if (g.text) throw new GameError(409, "Tu as déjà donné ta réponse.");
   const t = cleanText(text, 60);
   if (!t) throw new GameError(400, "Écris ta réponse.");
   g.text = t;
@@ -729,6 +735,7 @@ function guess(room, player, target, found) {
   let id = target;
   if (!id) {
     if (pend.length === 1) id = pend[0];
+    else if (pend.length > 1) throw new GameError(400, "Choisis quelle réponse valider.");
     else if (!pend.length) throw new GameError(409, "Le résultat est déjà donné.");
   }
   if (!id || !gs[id]) throw new GameError(400, "Ce joueur n'a pas de réponse à valider.");
@@ -784,6 +791,7 @@ function view(room, viewer, now) {
   const base = room.base || legacyBase(room);
   pub.totals = { found: base.found !== undefined ? base.found : (base.agents || 0), hidden: base.hidden !== undefined ? base.hidden : (base.spy || 0) };
   (room.log || []).forEach((e) => { const t = entryTotals(e); pub.totals.found += t.found; pub.totals.hidden += t.hidden; });
+  pub.scored = room.scored || 0;
   pub.history = (room.log || []).slice(-20);
   pub.board = Object.values(room.stats || {}).map((s) => ({ name: s.name, played: s.played, points: s.points !== undefined ? s.points : (s.wins || 0), spy: s.spy }))
     .sort((a, b) => b.points - a.points || a.played - b.played || a.name.localeCompare(b.name));
@@ -825,7 +833,8 @@ function view(room, viewer, now) {
     if (!isVoid) Object.keys(room.votes || {}).forEach((by) => { votes[by] = ballotOf(room, by); });
     const res = pub.result = {
       status, void: room.void ? { reason: room.void.reason, who: room.void.who || null } : null,
-      spies: d.spies.slice(), found: isVoid ? [] : t.found, accused: isVoid ? [] : t.accused, tied: isVoid ? [] : t.tied,
+      spies: pending ? t.found.slice() : d.spies.slice(), found: isVoid ? [] : t.found, accused: isVoid ? [] : t.accused, tied: isVoid || pending ? [] : t.tied,
+      tiePending: pending && t.tied.length > 0,
       counts: isVoid ? {} : t.counts, votes, points: roundPoints(room), guesses: [],
       judgeId: pending && judge ? judge.id : null,
     };

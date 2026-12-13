@@ -307,7 +307,10 @@ ol.steps li::marker{font-weight:800;color:var(--brand-ink)}
   .wipe-in{animation:wipe-in-sq .35s var(--ease) .15s both}
   .verdict-big.pop{animation:pop-up .35s var(--ease) both}
 }
-.vote-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.vote-grid{display:grid;grid-template-columns:repeat(var(--cols-l,4),minmax(0,1fr));gap:8px}
+.lone-l .vote:last-child{grid-column:1/-1}
+@media (max-width:899px){.vote-grid{grid-template-columns:repeat(var(--cols-m,3),minmax(0,1fr))}.lone-l .vote:last-child{grid-column:auto}.lone-m .vote:last-child{grid-column:1/-1}}
+@media (max-width:520px){.vote-grid{grid-template-columns:repeat(var(--cols-s,2),minmax(0,1fr))}.lone-m .vote:last-child{grid-column:auto}.lone-s .vote:last-child{grid-column:1/-1}}
 .vote{box-shadow:0 2px 0 var(--lip);background:var(--machine);border:1px solid var(--edge);color:var(--ink);border-radius:14px;padding:12px 10px;font:800 .95rem var(--display);cursor:pointer;text-align:center;font-variant-numeric:tabular-nums}
 .vote:hover{border-color:var(--brand-ink)}
 .vote small{display:block;font-family:var(--body);font-weight:600;color:var(--muted);font-size:.8rem}
@@ -388,7 +391,6 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 }
 @media (max-width:520px){
   main{padding:20px 14px 56px}
-  .vote-grid{grid-template-columns:minmax(0,1fr)}
   .weight-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 48px;gap:10px}
   .top-in{padding:10px 14px}
   .brand{font-size:1.05rem}
@@ -424,6 +426,13 @@ footer a,.rules-link{color:var(--ink);font-weight:800}
 .tag.you{color:var(--on-brand);background:var(--brand);border-color:var(--brand)}
 .tags{margin-left:auto;display:flex;gap:6px}
 .tags .tag{margin-left:0}
+.tag.mini{margin-left:0;font-size:.7rem;padding:1px 7px 0}
+.res-name .tag.mini,table.board th .tag.mini{margin-left:6px;vertical-align:.1em}
+.chip-in .tag.mini,.th-tags .tag.mini{align-self:center}
+li.now .tag,td.now .tag{color:inherit;border-color:currentColor;background:transparent}
+.jcount{margin:0;font-weight:700;color:var(--muted);font-size:.9rem}
+#r-ballots-d[hidden]{display:none}
+#r-ballots-d .ballots{padding-top:2px}
 .vote.chosen{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:0 2px 0 var(--brand-lip)}
 .vote.chosen:hover{background:var(--brand-hi);border-color:var(--brand-hi)}
 .vote.chosen:active{box-shadow:0 1px 0 var(--brand-lip)}
@@ -461,11 +470,19 @@ table.words{width:100%;table-layout:fixed;border-collapse:separate;border-spacin
 table.words th,table.words td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--seam);border-left:1px solid var(--seam)}
 table.words thead th{border-top:0;color:var(--muted);font-size:.8rem;font-weight:800}
 table.words tr>:first-child{border-left:0}
-table.words thead th:first-child{width:40%}
+table.words thead th:first-child{width:34%}
 .th-tags{display:flex;flex-wrap:wrap;gap:0 6px;font-size:.75rem;font-weight:700;color:var(--muted)}
 .th-tags .pres{margin-left:0;font-size:inherit}
-table.words tbody th{font-weight:800;color:var(--ink);overflow-wrap:anywhere}
-table.words td{font-weight:800;overflow-wrap:anywhere}
+table.words tbody th{font-weight:800;color:var(--ink);overflow-wrap:break-word;hyphens:auto}
+table.words td{font-weight:800;overflow-wrap:break-word;hyphens:auto}
+.words-list{display:none;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.words-list li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--seam);border-radius:12px;padding:10px 12px;background:var(--machine);min-width:0}
+.words-list .w-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-weight:800;overflow-wrap:break-word}
+.words-list .w-line{overflow-wrap:break-word;hyphens:auto;font-size:.9rem}
+.words-list .w-line b{font-weight:800}
+.words-list .none{color:var(--muted)}
+.words-list .now{display:inline-block;color:var(--on-brand);background:var(--brand);border-radius:999px;padding:1px 10px 0;font-weight:800}
+@media (max-width:420px){table.words{display:none}.words-list{display:flex}}
 table.words td.none{color:var(--muted);font-weight:600}
 table.words td.now{color:var(--on-brand);background:var(--brand)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
@@ -515,7 +532,11 @@ li.confirm{list-style:none}
 .seat.off{color:var(--muted)}
 .seat.off .capsule{opacity:.5}
 .spies-line{font-family:var(--display);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
-#l-spies-hint{margin-top:-6px}
+.start-bar{display:flex;flex-direction:column;gap:8px}
+.start-bar.host{position:sticky;bottom:8px;z-index:3;background:var(--plate);border:1px solid var(--plate-edge);border-radius:12px;padding:8px;box-shadow:0 -6px 12px -6px var(--well-shade)}
+.start-bar.host .err:empty{display:none}
+.start-bar .btn{width:100%}
+.seat .kx{display:none}
 .seats li.confirm{grid-column:1/-1}
 .seat.more{grid-column:1/-1;counter-increment:none}
 .seat.more::before{content:none}
@@ -523,9 +544,22 @@ li.confirm{list-style:none}
 .seat .btn.small{min-height:44px}
 @media(max-width:400px){.seat{gap:6px}.seat::before{min-width:0}.seat .btn.small{padding:5px 8px 3px;font-size:.8rem}.seat .capsule{display:none}.seat b{overflow-wrap:break-word}}
 @media (min-width:560px){.seats.many{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.vote-grid.many{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.seats.dense{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seats.dense .seat{min-height:44px}
+.seats.dense .seat.more,.seats.dense li.confirm{grid-column:1/-1}
+@media (max-width:560px){
+  .seats.dense .seat::before,.seats.dense .seat .capsule{display:none}
+  .seats.dense .seat{padding:4px 4px 4px 10px;gap:4px}
+  .seats.dense .seat{flex-wrap:wrap}
+  .seats.dense .seat b{flex:1 1 0;min-width:0;overflow-wrap:break-word;hyphens:auto}
+  .seats.dense .seat .tags{flex:0 0 100%;order:3;margin-left:0;flex-wrap:wrap;gap:2px 4px;justify-content:flex-start}
+  .seats.dense .seat .tag{font-size:.7rem;padding:1px 6px 0}
+  .seats.dense .seat .btn.small{width:44px;min-width:44px;padding:0;font-size:1.3rem;line-height:1}
+  .seats.dense .seat .kt{display:none}
+  .seats.dense .seat .kx{display:inline}
+}
+.vote-grid.many{gap:6px}
 .vote-grid.many .vote{padding:9px 8px;font-size:.9rem}
-@media (max-width:520px){.vote-grid.many{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vote:disabled{opacity:.6;cursor:default}
 .res-rows{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .res-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;border:1px solid var(--seam);border-radius:12px;padding:8px 12px;background:var(--machine);min-width:0}
@@ -550,7 +584,15 @@ li.confirm{list-style:none}
 .host-tools .roster li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;min-height:36px}
 .host-tools .roster li.confirm{display:flex;flex-direction:column;align-items:stretch}
 .bottom-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.vote-me{font-weight:700}
+.vote-me{font-weight:700;margin:12px 0}
+.vote-me .btn{margin:4px 8px 0 0;vertical-align:middle}
+.vote-alert{margin:0 0 10px;padding:8px 12px;border:2px solid var(--brand);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:700}
+details.more{margin:-6px 0 10px}
+details.more>summary{cursor:pointer;font-weight:800;font-size:.875rem;color:var(--brand-ink);padding:6px 0;min-height:32px}
+details.more>summary:hover{text-decoration:underline}
+details.more>p{margin:2px 0 0}
+#p-vote details.log{margin-top:12px}
+@media (max-width:520px){.vote-me{position:sticky;bottom:8px;z-index:3;background:var(--machine);border:1px solid var(--seam-hi);border-radius:12px;box-shadow:0 2px 0 var(--lip);padding:8px 12px}}
 .vote-me b{font-weight:800}
 .err{overflow-wrap:anywhere}
 .qa-q,.pend-q,.qa-who,.asked-card,.vote,.seat b,.ticket-name,.verdict,.voted-list li,.ballots,.toast,.status b,.tag,.memo-paper,.verdict-big,.log-sum span{overflow-wrap:anywhere}
@@ -611,7 +653,7 @@ details.log>div{padding:0 12px 12px}
 .sum{display:flex;flex-direction:column;gap:10px}
 .sum p{font-size:.9rem}
 .sum .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-@media (max-width:899.98px){#lobby>.col{display:contents}#l-p-code{order:1}#l-p-players{order:2}#l-settings{order:3}#l-p-sum{order:4}#l-board{order:5}}
+@media (max-width:899.98px){#lobby>.col{display:contents}#l-p-code{order:1}#l-p-sum{order:2}#l-p-players{order:3}#l-settings{order:4}#l-board{order:5}}
 #l-board:empty{display:none}
 .sum .chips li{border:1px solid var(--seam);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;overflow-wrap:anywhere}
 .board-t{font-family:var(--display);font-weight:800;font-size:1rem}
@@ -625,9 +667,16 @@ table.board thead th:nth-child(n+2){white-space:normal;overflow-wrap:normal;word
 @media (max-width:400px){table.board{font-size:.85rem}table.board th,table.board td{padding:8px 4px}table.board tbody th{min-width:10.5ch}table.board thead th{font-size:.72rem}}
 .board-box{display:flex;flex-direction:column;gap:10px}
 ol.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-ol.hist li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--seam);border-radius:12px;padding:10px 12px;background:var(--machine);min-width:0;overflow-wrap:anywhere}
-ol.hist .h-top{font-weight:800}
-ol.hist .h-sub{color:var(--muted);font-size:.875rem}
+ol.hist>li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--seam);border-radius:12px;padding:10px 12px;background:var(--machine);min-width:0;overflow-wrap:anywhere}
+ol.hist>li>.h-top{font-weight:800}
+ol.hist>li>.h-sub{color:var(--muted);font-size:.875rem}
+ol.hist .h-rows{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-direction:column;border:1px solid var(--seam);border-radius:10px;overflow:hidden}
+ol.hist .h-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline;padding:6px 10px;background:var(--shell);border-top:1px solid var(--seam);font-size:.9rem;min-width:0}
+ol.hist .h-rows li:first-child{border-top:0}
+ol.hist .h-name{font-weight:800;overflow-wrap:break-word;min-width:0}
+ol.hist .h-pts{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+ol.hist .h-role{grid-column:1/-1;color:var(--muted);font-size:.85rem;overflow-wrap:break-word}
+ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
 .settings-err:empty{display:none}
 </style>
 </head>
@@ -660,7 +709,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     <div class="col" id="home-left">
       <div class="panel" id="rejoin" hidden>
         <p class="hint" id="rejoin-t" role="status"></p>
-        <div class="row"><button class="btn" type="button" id="rejoin-go">Revenir dans le salon</button><button class="btn small ghost" type="button" id="rejoin-close">Fermer</button></div>
+        <div class="row"><button class="btn" type="button" id="rejoin-go">Revenir dans le salon</button><button class="btn small ghost" type="button" id="rejoin-close">Fermer</button><button class="btn small ghost" type="button" id="rejoin-scores" aria-expanded="false" aria-controls="rejoin-board" hidden>Voir les scores du salon</button></div>
+        <div id="rejoin-board" class="board-wrap" hidden></div>
         <p class="err" id="rejoin-err" role="alert"></p>
       </div>
       <div class="tabs" role="tablist" aria-label="Préparer la partie">
@@ -848,6 +898,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
           <p id="l-sum-t" aria-live="polite"></p>
           <details class="log" id="l-sum-d"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span id="l-sum-l"></span></summary><div><ul class="chips" id="l-sum-chips"></ul></div></details>
           <p class="hint" id="l-sum-w" hidden></p>
+          <button class="btn small ghost" type="button" id="l-sum-change" style="align-self:flex-start" hidden>Changer le mode ou les thèmes</button>
         </div>
       </div>
       <div id="l-board"></div>
@@ -859,16 +910,18 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
           <span class="net" id="l-net"></span>
         </div>
         <p class="spies-line" id="l-spies" aria-live="polite"></p>
-        <p class="hint" id="l-spies-hint">1 espion de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15.</p>
+        <details class="more" id="l-spies-more"><summary>Combien d'espions ?</summary><p class="hint">1 espion de 3 à 5 joueurs, 2 de 6 à 10, 3 de 11 à 15.</p></details>
         <ul class="seats" id="l-seats"></ul>
-        <p class="err" id="l-err" role="alert"></p>
-        <button class="btn" id="l-start" hidden>Lancer la partie</button>
+        <div class="start-bar" id="l-bar">
+          <p class="err" id="l-err" role="alert"></p>
+          <button class="btn" id="l-start" hidden>Lancer la partie</button>
+        </div>
         <p class="wait" id="l-wait" hidden>L'host lance la partie quand tout le monde est là.</p>
         <button class="btn small ghost" id="l-take-host" type="button" style="align-self:flex-start" hidden>L'host est hors ligne : devenir l'host</button>
         <button class="btn small ghost" id="l-leave" style="align-self:flex-start">Quitter le salon</button>
       </div>
       <div class="panel" id="l-settings" hidden>
-        <h2>Réglages de la partie</h2>
+        <h2 id="l-set-h" tabindex="-1">Réglages de la partie</h2>
         <fieldset class="mode">
           <legend class="label">Mode de jeu</legend>
           <div class="seg">
@@ -965,11 +1018,12 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       <div class="panel" id="p-vote" hidden>
         <h2 tabindex="-1">Qui est l'espion ?</h2>
         <p class="hint" id="v-hint"></p>
+        <details class="more" id="v-rule-d"><summary>Points et égalités</summary><p class="hint" id="v-rule"></p></details>
+        <p class="vote-alert" id="v-alert" role="alert" hidden></p>
         <div class="vote-grid" id="vote-grid"></div>
-        <p class="vote-me" id="v-mine" aria-live="polite"></p>
-        <ul class="voted-list" id="voted-list" aria-label="Qui a voté"></ul>
-        <h3 id="v-log-title">Questions et réponses de la manche</h3>
-        <div id="v-log"></div>
+        <div class="vote-me" id="v-mine" role="status"></div>
+        <details class="log" id="v-voted-d"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span id="v-voted-sum">Qui a voté</span></summary><div><ul class="voted-list" id="voted-list" aria-label="Qui a voté"></ul></div></details>
+        <details class="log" id="v-log-d"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span id="v-log-title">Questions et réponses de la manche</span></summary><div id="v-log"></div></details>
       </div>
 
       <div class="panel" id="p-result" hidden>
@@ -991,8 +1045,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         <p class="hint" id="g-few" hidden></p>
         <p class="wait" id="g-wait" hidden></p>
         <ul class="res-rows" id="tally" aria-label="Résultat de chaque joueur"></ul>
-        <ul class="ballots" id="ballots" aria-label="Les votes"></ul>
-        <div id="board"></div>
+        <details class="log" id="r-ballots-d" hidden><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>Qui a voté pour qui</span></summary><div><ul class="ballots" id="ballots" aria-label="Les votes"></ul></div></details>
+        <details class="log" id="r-board-d"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>Scores de la salle et manches passées</span></summary><div id="board"></div></details>
         <details class="log" id="r-details">
           <summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span id="r-log-title">Questions et réponses de la manche</span></summary>
           <div id="r-log"></div>
@@ -1054,10 +1108,17 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function toast(msg){var t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true;},3500);}
 
   // ---------- Réseau ----------
-  function api(method,body,query){
+  // 503 « busy » : le salon est occupé par une autre action. On réessaie (POST seulement) après une pause aléatoire ; jamais après un échec réseau.
+  function api(method,body,query,tries){
+    tries=tries||0;
     var url="/api/room"+(query?"?"+query:"");
     return fetch(url,{method:method,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,cache:"no-store"})
-      .then(function(r){return r.json().catch(function(){return{error:"Réponse illisible du serveur."};}).then(function(d){if(!r.ok){var e=new Error(d.error||"Erreur réseau.");e.status=r.status;e.reason=d.reason;throw e;}return d;});});
+      .then(function(r){return r.json().catch(function(){return{error:"Réponse illisible du serveur."};}).then(function(d){
+        if(!r.ok){
+          if(r.status===503&&d.reason==="busy"&&method==="POST"&&tries<3)return new Promise(function(res){setTimeout(res,350+Math.random()*450*(tries+1));}).then(function(){return api(method,body,query,tries+1);});
+          var e=new Error(d.error||"Erreur réseau.");e.status=r.status;e.reason=d.reason;throw e;
+        }
+        return d;});});
   }
   // Action de jeu. Avec errEl, l'erreur s'affiche sur place (et s'efface au succès) ; sans, en toast.
   function act(action,extra,errEl,opt){
@@ -1079,18 +1140,24 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     if(fa){var n=el.querySelector("["+fa+'="'+fv+'"]');if(n)n.focus();}
   }
   // Confirmation sur place : la boîte remplace le bouton (ou la ligne), le focus y entre, Échap et Annuler rendent le focus au bouton.
-  var cfN=0;
-  function confirmStep(anchor,text,yesLabel,onYes,back,danger){
+  // stillValid(state) : si la situation change pendant que la boîte est ouverte, apply() la ferme (sans focus), puis onStale().
+  var cfN=0,openCf=[];
+  function closeStale(s){
+    openCf.slice().forEach(function(c){if(c.valid&&!c.valid(s)){c.close(false,true);if(c.stale)c.stale();}});
+  }
+  function confirmStep(anchor,text,yesLabel,onYes,back,danger,stillValid,onStale){
     if(anchor._cf)return;
     var box=document.createElement(anchor.parentNode.nodeName==="UL"?"li":"div"),tid="cf"+(++cfN);
     box.className="confirm";box.setAttribute("role","group");box.setAttribute("aria-labelledby",tid);
     box.innerHTML='<p id="'+tid+'">'+esc(text)+'</p><div class="row"><button type="button" class="btn small'+(danger?' danger':'')+'" data-cf="y">'+esc(yesLabel)+'</button><button type="button" class="btn small ghost" data-cf="n">Annuler</button></div>';
     anchor._cf=box;anchor.hidden=true;anchor.parentNode.insertBefore(box,anchor.nextSibling);
     var yes=box.querySelector('[data-cf="y"]'),no=box.querySelector('[data-cf="n"]');
-    function close(refocus){
+    var reg={valid:stillValid,stale:onStale,close:close};openCf.push(reg);
+    function close(refocus,noApply){
       if(!box.parentNode)return;
       box.parentNode.removeChild(box);anchor.hidden=false;anchor._cf=null;
-      if(state)apply(state);
+      var i=openCf.indexOf(reg);if(i>=0)openCf.splice(i,1);
+      if(state&&!noApply)apply(state);
       if(refocus){var t=(back&&document.querySelector(back))||(document.body.contains(anchor)?anchor:null);if(t&&t.focus)t.focus();}
     }
     no.onclick=function(){close(true);};
@@ -1110,32 +1177,40 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   function nameParts(p,s,noPres){
     var a=['<span class="rn'+(p.gone?' gone':'')+'">'+esc(p.name)+'</span>'];
-    if(s.me&&p.id===s.me.id)a.push('<span class="pres">(toi)</span>');
-    if(p.id===s.hostId&&!p.gone)a.push('<span class="pres">host</span>');
+    if(s.me&&p.id===s.me.id)a.push('<span class="tag mini you">toi</span>');
+    if(p.id===s.hostId&&!p.gone)a.push('<span class="tag mini">host</span>');
     if(!noPres){if(p.gone)a.push('<span class="pres">parti</span>');else if(isOff(p))a.push('<span class="pres">hors ligne</span>');}
     return a;
   }
   function gameName(p,s,noPres){return nameParts(p,s,noPres).join('');}
   function dotCls(p){return "dot"+(isOff(p)||p.gone?" hollow":"");}
   function poll(){
-    if(!session||busy)return;
+    if(!session){return;}
+    if(busy)return;
     busy=true;
     api("GET",null,"code="+encodeURIComponent(session.code)+"&id="+encodeURIComponent(session.id)+"&secret="+encodeURIComponent(session.secret))
       .then(function(d){setNet("");apply(d);tickTitle();})
       .catch(function(e){
         if(e.status===404){toast(e.message);store("spyfall-left",null);leaveLocal();}
         else if(e.status===403){
-          var why={code:session.code,name:(state&&state.me&&state.me.name)||lastName,reason:e.reason||"not-member"},old=read("spyfall-left");
+          var why={code:session.code,name:(state&&state.me&&state.me.name)||lastName,reason:e.reason||"not-member",from:state&&state.status},old=read("spyfall-left");
           if(why.reason==="left"&&old&&old.code===why.code){why.id=old.id;why.secret=old.secret;}
           store("spyfall-left",why);leaveLocal();
         }
         else setNet("Connexion perdue, nouvelle tentative…");
       })
-      .then(function(){busy=false;});
+      .then(function(){busy=false;if(polling&&session){clearTimeout(timer);timer=setTimeout(poll,pollMs());}});
   }
   function setNet(t){$("l-net").textContent=t;$("g-net").textContent=t;}
-  function startPolling(){stopPolling();poll();timer=setInterval(poll,document.hidden?5000:1500);}
-  function stopPolling(){if(timer)clearInterval(timer);timer=null;}
+  // Cadence adaptative : onglet caché 5 s, grande tablée (plus de 8 joueurs présents) 2,5 s, sinon 1,5 s.
+  var polling=false;
+  function pollMs(){
+    if(document.hidden)return 5000;
+    var n=state&&state.players?state.players.filter(function(p){return !p.gone;}).length:0;
+    return n>8?2500:1500;
+  }
+  function startPolling(){stopPolling();polling=true;poll();}
+  function stopPolling(){polling=false;if(timer)clearTimeout(timer);timer=null;}
   document.addEventListener("visibilitychange",function(){if(session)startPolling();});
 
   // ---------- Écrans ----------
@@ -1148,9 +1223,19 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   // keep : on garde de quoi revenir (code, pseudo, identifiants) pour le bouton « Revenir dans le salon ».
   function goLobby(errEl){return act("lobby",{},errEl);}
   function leaveLocal(keep){
-    if(keep===true&&session&&state&&state.me)store("spyfall-left",{code:session.code,name:state.me.name,id:session.id,secret:session.secret});
-    session=null;state=null;hostMark=null;store('spyfall-was-host',null);clearCapSeen();openRound=null;cardKey=null;hostOffSince=null;lobbyKey=null;lastKey=undefined;setAwaiting(false);store("spyfall-session",null);stopPolling();stopJoinRetry();loadPrefs();tab("create");shownScreen="home";screen("home");showRejoin();
+    if(keep===true&&session&&state&&state.me)store("spyfall-left",{code:session.code,name:state.me.name,id:session.id,secret:session.secret,from:state.status});
+    session=null;state=null;hostMark=null;store('spyfall-was-host',null);clearCapSeen();openRound=null;cardKey=null;hostOffSince=null;lobbyKey=null;lastKey=undefined;setAwaiting(false);store("spyfall-session",null);stopPolling();stopJoinRetry();resetVoteFail();voteOpenR=null;vSeen=null;voteNote="";store("spyfall-guess-draft",null);gKey=null;loadPrefs();tab("create");shownScreen="home";screen("home");showRejoin();
     $("l-sum-d").open=false;$("l-themes-d").open=false;
+  }
+  var kbOpen=false,kbData=null;
+  function closeKb(){kbOpen=false;kbData=null;var b=$("rejoin-scores"),w=$("rejoin-board");b.hidden=true;b.setAttribute("aria-expanded","false");b.textContent="Voir les scores du salon";w.hidden=true;w.innerHTML="";w._h=null;}
+  function renderKb(l){
+    var w=$("rejoin-board"),d=kbData;
+    if(!d){setHtml(w,'<p class="hint">Chargement des scores…</p>');return;}
+    var st=d.status==="playing"?"Manche "+d.round+" en cours":"Le salon est rouvert";
+    var has=(d.board&&d.board.length)||(d.history&&d.history.length);
+    var v=Object.assign({},d,{me:{name:l.name}});
+    setHtml(w,'<p class="hint">'+esc(st)+'</p>'+(has?boardHtml(v,"kb"):'<p class="hint">Pas encore de scores dans ce salon.</p>'));
   }
   var kickTimer=null;function stopKickWatch(){if(kickTimer)clearInterval(kickTimer);kickTimer=null;}
   var KICK_TXT=function(code){return "L'host t'a retiré de la partie "+code+". Tu pourras revenir quand l'host aura ramené tout le monde au salon.";};
@@ -1162,17 +1247,19 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       var cur=read("spyfall-left");if(session||!cur||cur.reason!=="kicked"||cur.code!==l.code)return;
       var t=$("rejoin-t"),txt=d.status==="lobby"?"Le salon "+l.code+" est rouvert : tu peux revenir.":KICK_TXT(l.code);
       if(t.textContent!==txt)t.textContent=txt;
+      kbData=d;if(kbOpen)renderKb(l);
     }).catch(function(e){
-      if(e.status===404){store("spyfall-left",null);$("rejoin").hidden=true;stopKickWatch();}
+      if(e.status===404){store("spyfall-left",null);$("rejoin").hidden=true;stopKickWatch();closeKb();}
     });
   }
   function showRejoin(){
     var l=read("spyfall-left"),b=$("rejoin-go"),t=$("rejoin-t");
-    if(!l||!l.code||!l.name||session){$("rejoin").hidden=true;stopKickWatch();return;}
-    if(l.reason!=="kicked")stopKickWatch();
+    if(!l||!l.code||!l.name||session){$("rejoin").hidden=true;stopKickWatch();closeKb();return;}
+    if(l.reason!=="kicked"){stopKickWatch();closeKb();}
     var r=l.reason||"left";
-    if(r==="kicked"){t.textContent=KICK_TXT(l.code);b.textContent="Rejoindre "+l.code;if(!kickTimer){kickTimer=setInterval(kickTick,5000);kickTick();}}
+    if(r==="kicked"){$("rejoin-scores").hidden=false;t.textContent=KICK_TXT(l.code);b.textContent="Rejoindre "+l.code;if(!kickTimer){kickTimer=setInterval(kickTick,5000);kickTick();}}
     else if(r==="not-member"){t.textContent="Tu n'es plus dans le salon "+l.code+" : l'host t'a peut-être retiré. Tu peux le rejoindre de nouveau.";b.textContent="Rejoindre "+l.code;}
+    else if(l.from==="lobby"){t.textContent="Tu as quitté le salon "+l.code+".";b.textContent="Le rejoindre";}
     else{t.textContent="Tu as quitté une partie en cours.";b.textContent="Revenir dans le salon "+l.code;}
     $("rejoin").hidden=false;
   }
@@ -1182,15 +1269,21 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var body={action:"join",code:l.code,name:l.name};
     if(l.id&&l.secret){body.id=l.id;body.secret=l.secret;}
     api("POST",body)
-      .then(function(d){store("spyfall-left",null);$("rejoin").hidden=true;enter(d,l.name);})
+      .then(function(d){store("spyfall-left",null);$("rejoin").hidden=true;closeKb();enter(d,l.name);})
       .catch(function(e){
         err.textContent=e.message;
-        if(e.status===404){store("spyfall-left",null);$("rejoin").hidden=true;}
+        if(e.status===404){store("spyfall-left",null);$("rejoin").hidden=true;closeKb();}
         else if(e.status===403){l.reason=e.reason||l.reason;store("spyfall-left",l);showRejoin();}
       })
       .then(function(){b.disabled=false;});
   };
-  $("rejoin-close").onclick=function(){stopKickWatch();store("spyfall-left",null);$("rejoin").hidden=true;$("rejoin-err").textContent="";var t=$("tab-"+curTab);if(t)t.focus();};
+  $("rejoin-scores").onclick=function(){
+    var l=read("spyfall-left");if(!l)return;
+    kbOpen=!kbOpen;this.setAttribute("aria-expanded",kbOpen);this.textContent=kbOpen?"Masquer les scores":"Voir les scores du salon";
+    $("rejoin-board").hidden=!kbOpen;
+    if(kbOpen){renderKb(l);if(!kbData)kickTick();}
+  };
+  $("rejoin-close").onclick=function(){stopKickWatch();closeKb();store("spyfall-left",null);$("rejoin").hidden=true;$("rejoin-err").textContent="";var t=$("tab-"+curTab);if(t)t.focus();};
 
   // ---------- Onglets ----------
   var TABS=["create","anime","join"],curTab="create";
@@ -1504,10 +1597,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       else if(hostMark!==null||firstApply||!prev){hostMark=null;store('spyfall-was-host',null);}
     }
     firstApply=false;
+    if(prev&&s.me&&prev.round===s.round&&prev.result&&prev.result.status==="pending"&&s.result&&s.result.status==="pending"&&s.result.judgeId===s.me.id&&prev.result.judgeId!==s.me.id)msgs.push("Tu es maintenant le juge : valide les réponses des espions.");
     if(prev&&prev.hostId!==s.hostId)msgs.push(s.me&&s.hostId===s.me.id?"Tu es maintenant l'host.":nameOf2(s,s.hostId)+" est maintenant l'host.");
     live=!!prev&&shownScreen==="game"&&s.status==="playing";
     state=s;
-    if(s.status!=="playing"){clearCapSeen();openRound=null;cardKey=null;revealKey=focusKey=resultRound=phaseSeen=null;}
+    if(openCf.length)closeStale(s);
+    if(s.status!=="playing"||s.phase!=="vote")resetVoteFail();
+    if(s.status!=="playing"){voteOpenR=null;clearCapSeen();openRound=null;cardKey=null;revealKey=focusKey=resultRound=phaseSeen=null;}
     if(s.status!=="lobby"){lobbyKey=null;$("l-themes-d").open=false;}
     $("s-name").textContent=s.me?s.me.name:"";$("s-code").textContent=s.code;$("s-round").textContent=s.round;$("machine").style.setProperty("--no","\"No. "+s.round+"\"");
     $("s-round-wrap").hidden=!(s.status==="playing"&&s.round>=1);
@@ -1575,13 +1671,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var tags=[],me=s.me,off=isOff(p);
     if(p.id===s.hostId)tags.push('<span class="tag">host</span>');
     if(me&&p.id===me.id)tags.push('<span class="tag you">toi</span>');
-    var kick=me&&me.isHost&&p.id!==me.id?'<button class="btn small ghost" type="button" data-kick="'+p.id+'" aria-label="Retirer '+esc(p.name)+' du salon">Retirer</button>':'';
+    var kick=me&&me.isHost&&p.id!==me.id?'<button class="btn small ghost" type="button" data-kick="'+p.id+'" aria-label="Retirer '+esc(p.name)+' du salon"><span class="kt">Retirer</span><span class="kx" aria-hidden="true">×</span></button>':'';
     return '<li class="seat'+(off?" off":"")+'" data-seat="'+p.id+'"><span class="capsule silver" aria-hidden="true"><span class="half top"></span><span class="half bottom"></span></span><b>'+rosterName(p)+'</b><span class="tags">'+tags.join("")+'</span>'+kick+'</li>';
   }
   $("l-seats").onclick=function(e){
     var b=e.target.closest("[data-kick]");if(!b||!state)return;
     var id=b.getAttribute("data-kick"),li=b.closest("li"),name=nameOf(id),err=$("l-err");err.textContent="";
-    confirmStep(li,"Retirer "+name+" du salon ? "+name+" pourra revenir avec le code.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-kick="'+id+'"]',true);
+    confirmStep(li,"Retirer "+name+" du salon ? "+name+" pourra revenir avec le code.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-kick="'+id+'"]',true,function(x){return x.players.some(function(p){return p.id===id&&!p.gone;});});
   };
   // Résumé en direct pour tout le monde : mode, nombres et liste de ce qui est en jeu.
   function summaryParts(s){
@@ -1600,35 +1696,42 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var b=s.board||[],hs=(s.history||[]).slice().reverse(),h='<div class="board-box">';
     if(b.length){
       h+='<h3 class="board-t" id="'+idp+'-t">Scores de la salle</h3><table class="board" aria-labelledby="'+idp+'-t"><thead><tr><th scope="col">Joueur</th><th scope="col">Points</th><th scope="col">Manches</th><th scope="col">Fois espion</th></tr></thead><tbody>'
-        +b.map(function(r){return '<tr><th scope="row">'+esc(r.name)+'</th><td>'+(r.points||0)+'</td><td>'+(r.played||0)+'</td><td>'+(r.spy||0)+'</td></tr>';}).join("")+'</tbody></table><p class="hint">Points : 1 par vote sur un vrai espion ; pour un espion, 1 s\'il n\'est pas démasqué, 1 s\'il devine la capsule.</p>';
+        +b.map(function(r){
+          var lc=String(r.name||"").toLowerCase(),mine=!!(s.me&&s.me.name&&String(s.me.name).toLowerCase()===lc);
+          var pl=(s.players||[]).filter(function(p){return String(p.name).toLowerCase()===lc;})[0];
+          return '<tr><th scope="row">'+esc(r.name)+(mine?'<span class="tag mini you">toi</span>':'')+(pl&&pl.gone?'<span class="pres">parti</span>':'')+'</th><td>'+(r.points||0)+'</td><td>'+(r.played||0)+'</td><td>'+(r.spy||0)+'</td></tr>';}).join("")+'</tbody></table><p class="hint">Points : 1 par vote sur un vrai espion ; pour un espion, 1 s\'il n\'est pas démasqué, 1 s\'il devine la capsule.</p>';
     }
     if(hs.length){
       h+='<details class="log"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>Manches passées ('+hs.length+')</span></summary><div><ol class="hist">'
         +hs.map(function(e){
           var what=e.pair?esc(e.pair.agents.name)+" / "+esc(e.pair.spy.name):(e.card?esc(e.card.name)+" ("+esc(e.card.anime)+")":"");
           var vr=e.void?(typeof e.void==="object"?e.void.reason:e.void):"",v=!!e.void,wy=v?WHY[vr]:"";
-          var subs="",nm=function(x){return typeof x==="string"?x:(x&&x.name)||"";},fnd=(e.found||[]).map(nm),gl=Array.isArray(e.guesses)?e.guesses:[];
-          var kk=e.k||(e.spies&&e.spies.length)||1,spn=(e.spies||[]).map(nm);
-          if(spn.length){
-            subs+='<span class="h-sub">'+(spn.length>1?"Espions : ":"Espion : ")+e.spies.map(function(x){
+          var nm=function(x){return typeof x==="string"?x:(x&&x.name)||"";},fnd=(e.found||[]).map(nm),gl=Array.isArray(e.guesses)?e.guesses:[];
+          var kk=e.k||(e.spies&&e.spies.length)||1,spn=(e.spies||[]).map(nm),subs="";
+          if(v&&e.who)subs+='<span class="h-sub">'+esc(e.who)+(e.void==="spy-kicked"||vr==="spy-kicked"?" a été retiré":(vr==="spy-left"?" a quitté la partie":" est parti"))+'</span>';
+          if(!v){
+            var pm={},hasPts=!e.legacy&&!!e.points;
+            if(hasPts){if(Array.isArray(e.points))e.points.forEach(function(x){pm[x.name]=x.points;});else pm=e.points;}
+            var acc=(e.accused||[]).map(nm).filter(function(n){return spn.indexOf(n)<0;}),role={},rank={};
+            (e.spies||[]).forEach(function(x){
               var n=nm(x),g=x&&typeof x==="object"?x.guess:null,gg=gl.filter(function(q){return nm(q)===n;})[0]||(g&&typeof g==="object"?g:null);
               var gt=gg?gg.text:(typeof g==="string"?g:""),gok=gg&&typeof gg.ok==="boolean"?gg.ok:null,isF=x&&typeof x==="object"&&x.found!==undefined?!!x.found:fnd.indexOf(n)>=0;
-              var info="";
-              if(!v){
-                if(!isF)info=" (s'en sort)";
-                else if(gt)info=" (démasqué, a écrit « "+esc(gt)+" »"+(gok===true?", juste":gok===false?", faux":"")+")";
-                else if(gg&&gok!==null)info=gok?" (démasqué, capsule devinée)":" (démasqué, capsule ratée)";
-                else info=" (démasqué)";
-              }
-              return esc(n||"?")+info;
-            }).join(", ")+'</span>';
-          }
-          var acc=(e.accused||[]).map(nm).filter(function(n){return spn.indexOf(n)<0;});
-          if(!v&&acc.length)subs+='<span class="h-sub">Démasqués à tort : '+acc.map(esc).join(", ")+'</span>';
-          if(v&&e.who)subs+='<span class="h-sub">'+esc(e.who)+(e.void==="spy-kicked"||vr==="spy-kicked"?" a été retiré":(vr==="spy-left"?" a quitté la partie":" est parti"))+'</span>';
-          if(!v&&!e.legacy&&e.points){
-            var pe=Array.isArray(e.points)?e.points.map(function(x){return [x.name,x.points];}):Object.keys(e.points).map(function(k){return [k,e.points[k]];});
-            if(pe.length)subs+='<span class="h-sub">Points : '+pe.map(function(x){return esc(x[0])+" +"+x[1];}).join(", ")+'</span>';
+              var r="espion";
+              if(!isF)r+=" · s'en sort";
+              else if(gt)r+=" démasqué · a écrit « "+esc(gt)+" »"+(gok===true?" : juste":gok===false?" : faux":"");
+              else if(gg&&gok!==null)r+=" démasqué · capsule "+(gok?"devinée":"ratée");
+              else r+=" démasqué";
+              role[n]=r;rank[n]=0;
+            });
+            acc.forEach(function(n){role[n]="démasqué à tort";rank[n]=1;});
+            var pl=(e.players&&e.players.length)?e.players.map(nm):[];
+            if(!pl.length){pl=spn.slice();acc.concat(Object.keys(pm)).forEach(function(n){if(pl.indexOf(n)<0)pl.push(n);});}
+            pl=pl.slice().sort(function(x,y){var rx=rank[x]===undefined?2:rank[x],ry=rank[y]===undefined?2:rank[y];return rx-ry||((pm[y]||0)-(pm[x]||0))||String(x).localeCompare(String(y));});
+            var me=s.me&&s.me.name?String(s.me.name).toLowerCase():null;
+            if(pl.length)subs+='<ul class="h-rows">'+pl.map(function(n){
+              return '<li><span class="h-name">'+esc(n)+(me&&String(n).toLowerCase()===me?'<span class="tag mini you">toi</span>':'')+'</span>'+(hasPts?'<span class="h-pts">+'+(pm[n]||0)+'</span>':'')+(role[n]?'<span class="h-role">'+role[n]+'</span>':'')+'</li>';}).join("")+'</ul>';
+            var td=(e.tied||[]).map(nm);
+            if(td.length)subs+='<span class="h-sub">Égalité à la limite entre '+td.map(esc).join(" et ")+' : personne de ce groupe n\'a été démasqué.</span>';
           }
           return '<li><span class="h-top">Manche '+e.n+' · '+(e.mode==="undercover"?"Undercover":"Spyfall")+(kk>1?" · "+kk+" espions":"")+(v?" · Manche annulée":"")+'</span><span class="h-sub">'+what+'</span>'+subs+(wy?'<span class="h-sub">'+wy+'</span>':"")+'</li>';
         }).join("")+'</ol></div></details>';
@@ -1638,14 +1741,14 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   function renderLobby(s){
     var n=s.players.length,isHost=s.me&&s.me.isHost,h="";
     $("l-code").textContent=s.code;
-    $("l-title").textContent="Joueurs "+n+"/"+s.maxPlayers+(n>=s.maxPlayers?" · salon complet":"");
     s.players.forEach(function(p){h+=seat(p,s);});
     for(var i=n;i<s.minPlayers&&i<s.maxPlayers;i++)h+='<li class="seat empty">En attente d\'un joueur</li>';
     var rest=s.maxPlayers-Math.max(n,s.minPlayers);
     if(rest>0)h+='<li class="seat empty more">Encore '+rest+' place'+(rest>1?'s':'')+' libre'+(rest>1?'s':'')+'</li>';
-    $("l-seats").className="seats"+(n>6?" many":"");
+    $("l-seats").className="seats"+(n>6?" many":"")+(n>=8?" dense":"");
     var kk=Math.max(1,Math.ceil(n/5));
-    $("l-spies").textContent=n+" joueur"+(n>1?"s":"")+" · "+spyWord(kk);
+    $("l-spies").textContent=n<s.minPlayers?n+"/"+s.maxPlayers+" joueur"+(n>1?"s":"")+" · "+spyWord(1)+" à partir de "+s.minPlayers:n+"/"+s.maxPlayers+" joueurs · "+spyWord(kk)+(n>=s.maxPlayers?" · salon complet":"");
+    $("l-bar").classList.toggle("host",!!isHost);$("l-sum-change").hidden=!isHost;
     setHtml($("l-seats"),h);
     var key=isHost?"h":"g";
     if(lobbyKey!==key){lobbyKey=key;if(isHost)syncFromRoom(s);}
@@ -1676,6 +1779,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     if(serverDiffers(state)){pendSend.mode=pendSend.mask=pendSend.off=1;flushSend();updateStart();return;}
     starting=true;updateStart();
     act("start",{},$("l-err")).catch(function(){}).then(function(){starting=false;updateStart();});
+  };
+  $("l-sum-change").onclick=function(){
+    var h=$("l-set-h"),r=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("l-settings").scrollIntoView({behavior:r?"auto":"smooth",block:"start"});
+    h.focus({preventScroll:true});
   };
   $("l-leave").onclick=function(){
     var leave=function(){return act("leave").catch(function(){}).then(function(){leaveLocal(true);});};
@@ -1797,13 +1905,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
       confirmStep(b,"Passer le tour de "+n+" ?","Passer son tour",function(){
         if(!state||state.turn!==t0||state.pending){err.textContent="Le tour a changé entre-temps : relis la situation avant de passer un tour.";return;}
         return act("skip",{},err);
-      },'[data-ht="skip"]');
+      },'[data-ht="skip"]',false,function(x){return x.turn===t0&&!x.pending&&x.phase==="talk";},function(){err.textContent="Le tour de "+n+" est déjà passé.";});
     }else if(k==="ans1"||k==="ans0"){
       b.disabled=true;
       act("answer",{yes:k==="ans1"},err).catch(function(){}).then(function(){b.disabled=false;});
     }else if(k.indexOf("kick:")===0){
       var id=k.slice(5),name=nameOf(id);
-      confirmStep(b.closest("li"),"Retirer "+name+" de la partie ? "+name+" ne pourra pas revenir avant le retour au salon. Si c'était un espion, la manche est annulée.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-ht="'+k+'"]',true);
+      confirmStep(b.closest("li"),"Retirer "+name+" de la partie ? "+name+" ne pourra pas revenir avant le retour au salon. Si c'était un espion, la manche est annulée.","Retirer "+name,function(){return act("kick",{target:id},err);},'[data-ht="'+k+'"]',true,function(x){return x.players.some(function(p){return p.id===id&&!p.gone;});});
     }else if(k==="lobby"){
       var r=s.result,inRound=s.phase!=="result"||(r&&r.status==="pending"&&!r.void);
       if(inRound)confirmStep(b,"Ramener tout le monde au salon ? La manche en cours est abandonnée. Les points sont gardés.","Retour au salon",function(){return goLobby(err);},'[data-ht="lobby"]');
@@ -1837,7 +1945,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     // formulaire de question
     $("t-ask").hidden=!mine;
     if(askKey!==s.round+"|"+s.asks.length){askKey=s.round+"|"+s.asks.length;askTarget=null;$("ask-q").value="";$("ask-err").textContent="";}
-    if(mine){$("ask-grid").className="vote-grid"+(s.players.length>7?" many":"");setHtml($("ask-grid"),askButtons(s,me.id));}
+    if(mine){$("ask-grid").className="vote-grid"+(s.players.length>7?" many":"");gridCols($("ask-grid"),s.players.filter(function(p){return !p.gone&&p.id!==me.id;}).length);setHtml($("ask-grid"),askButtons(s,me.id));}
     // question en attente de réponse
     $("t-pending").hidden=!pend;
     if(pend){
@@ -1850,25 +1958,32 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var q=s.questionsPerPlayer,tn=turns(s,q);
     $("t-cap-hint").hidden=capSeen(s);
     setHtml($("t-count"),orderChips(s,q));
-    $("t-rule").textContent=spyPrefix(spyK(s))+"Le premier est tiré au sort, puis on suit l'ordre du salon. Chacun pose "+q+" questions, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en même temps.";
+    $("t-rule").textContent=spyPrefix(spyK(s))+"L'ordre suit celui du salon, à partir de "+nameOf2(s,s.first)+" (tiré au sort). Chacun pose "+q+" questions, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en même temps.";
     $("t-log").innerHTML=qaLog(s);$("t-log").hidden=!s.asks.length&&!!s.pending;
   }
   function wordLog(s,labelId){
     var q=s.questionsPerPlayer||2,ids=s.players.map(function(p){return p.id;}),k=Math.max(0,ids.indexOf(s.first));
     var keepP=roundPlayers(s),ordered=s.players.slice(k).concat(s.players.slice(0,k)).filter(function(p){return keepP.indexOf(p)>=0;}),per={};
     (s.words||[]).forEach(function(w){(per[w[0]]=per[w[0]]||[]).push(w[1]);});
-    var me=s.me||{},cur=s.phase==="talk"?s.turn:null,head="",rows="",t;
+    var me=s.me||{},cur=s.phase==="talk"?s.turn:null,head="",rows="",items="",t;
     for(t=1;t<=q;t++)head+='<th scope="col">Tour '+t+'</th>';
+    var lab=labelId?'aria-labelledby="'+labelId+'"':'aria-label="Les mots de la manche"';
     ordered.forEach(function(p){
-      var l=per[p.id]||[],cells="",np=nameParts(p,s);
+      var l=per[p.id]||[],cells="",parts=[],np=nameParts(p,s);
       for(t=0;t<q;t++){
-        if(t<l.length)cells+=l[t]===""?'<td class="none">tour passé</td>':'<td>'+esc(l[t])+'</td>';
-        else if(p.id===cur&&t===l.length)cells+='<td class="now">'+(p.id===me.id?"à toi":"son tour")+'</td>';
-        else cells+='<td class="none">…</td>';
+        if(t<l.length){
+          if(l[t]===""){cells+='<td class="none">tour passé</td>';parts.push('<span class="none">tour passé</span>');}
+          else{cells+='<td>'+esc(l[t])+'</td>';parts.push('<b>'+esc(l[t])+'</b>');}
+        }else if(p.id===cur&&t===l.length){
+          var nw=p.id===me.id?"à toi":"son tour";
+          cells+='<td class="now">'+nw+'</td>';parts.push('<span class="now">'+nw+'</span>');
+        }else{cells+='<td class="none">…</td>';parts.push('<span class="none">…</span>');}
       }
       rows+='<tr><th scope="row">'+np[0]+(np.length>1?'<span class="th-tags">'+np.slice(1).join(' ')+'</span>':'')+'</th>'+cells+'</tr>';
+      items+='<li><span class="w-who">'+np.join(' ')+'</span><span class="w-line">'+parts.join(' · ')+'</span></li>';
     });
-    return '<table class="words" '+(labelId?'aria-labelledby="'+labelId+'"':'aria-label="Les mots de la manche"')+'><thead><tr><th scope="col">Joueur</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>';
+    return '<table class="words" '+lab+'><thead><tr><th scope="col">Joueur</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>'
+      +'<ul class="words-list" '+lab+'>'+items+'</ul>';
   }
   var wKey=null;
   function renderWords(s){
@@ -1886,7 +2001,7 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     setHtml($("w-count"),orderChips(s,q));
     var wi=$("w-intro"),wt="Donne un mot qui fait penser à ton personnage, sans le nommer. Pas trop précis : "+(spyK(s)>1?"les espions écoutent":"l'espion écoute")+", et c'est peut-être toi.";
     if(wi.textContent!==wt)wi.textContent=wt;
-    $("w-rule").textContent=spyPrefix(spyK(s))+"Le premier est tiré au sort, puis on suit l'ordre du salon. "+q+" tours chacun, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en vocal.";
+    $("w-rule").textContent=spyPrefix(spyK(s))+"L'ordre suit celui du salon, à partir de "+nameOf2(s,s.first)+" (tiré au sort). "+q+" tours chacun, puis le vote s'ouvre tout seul (tours joués : "+tn.done+"/"+tn.total+"). Vous pouvez débattre en vocal.";
     setHtml($("w-log"),wordLog(s));
   }
   $("w-form").onsubmit=function(e){
@@ -1932,37 +2047,87 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   $("pend-buttons").onclick=onAnswer;
 
-  var voteDraft=[],voteKey=null,voteMsg="",voting=false;
+  var voteDraft=[],voteKey=null,voteMsg="",voting=false,voteFail=false,voteTimer=null,voteTries=0,vSeen=null,voteNote="",voteOpenR=null;
+  function clearVoteRetry(){if(voteTimer)clearTimeout(voteTimer);voteTimer=null;}
+  function resetVoteFail(){voteFail=false;voteTries=0;clearVoteRetry();}
   function sameSet(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0;});}
   function namesAnd(ids){var n=ids.map(function(id){return "<b>"+esc(nameOf(id))+"</b>";});return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" et "+n[n.length-1];}
+  function plainNames(ids){var n=ids.map(nameOf);return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" et "+n[n.length-1];}
+  // « Kai est parti » / « Kai et Mio sont partis » / « Kai a été retiré ».
+  function leftPhrase(ids,s){
+    var ps=ids.map(function(id){return s.players.filter(function(p){return p.id===id;})[0];}),kicked=ps.every(function(p){return p&&p.gone==="kicked";});
+    if(ids.length===1)return plainNames(ids)+(kicked?" a été retiré":" est parti");
+    return plainNames(ids)+(kicked?" ont été retirés":" sont partis");
+  }
+  // Colonnes équilibrées selon le nombre de boutons : jamais un seul bouton orphelin sans qu'il occupe toute la ligne.
+  function pickCols(n,max){
+    if(n<=max)return{c:Math.max(1,n),lone:false};
+    var cs=[max,max-1].filter(function(c){return c>=2;}),i;
+    for(i=0;i<cs.length;i++)if(n%cs[i]===0)return{c:cs[i],lone:false};
+    for(i=0;i<cs.length;i++)if(n%cs[i]!==1)return{c:cs[i],lone:false};
+    return{c:max,lone:true};
+  }
+  function gridCols(el,n){
+    [["s",2],["m",3],["l",4]].forEach(function(t){
+      var r=pickCols(n,t[1]);
+      el.style.setProperty("--cols-"+t[0],r.c);
+      el.classList.toggle("lone-"+t[0],r.lone);
+    });
+  }
   function renderVote(s){
     var me=s.me||{},need=s.votesNeeded||1,srv=me.votes||[],key=s.round+"|"+need;
-    if(voteKey!==key){voteKey=key;voteDraft=srv.slice();voteMsg="";}
+    if(!vSeen||vSeen.round!==s.round||vSeen.code!==s.code){vSeen={round:s.round,code:s.code,srv:srv.slice(),need:need};voteNote="";}
+    if(voteKey!==key){voteKey=key;voteDraft=srv.slice();voteMsg="";resetVoteFail();}
     var ok=s.players.filter(function(p){return !p.gone&&p.id!==me.id;}).map(function(p){return p.id;});
+    // Ton bulletin complet a disparu côté serveur : un joueur choisi est parti, ou le nombre de votes a changé.
+    if(vSeen.srv.length>=vSeen.need&&srv.length===0&&!voting){
+      var lost=vSeen.srv.filter(function(id){return ok.indexOf(id)<0&&id!==me.id;});
+      if(lost.length)voteNote=leftPhrase(lost,s)+" : ton vote est annulé, choisis à nouveau.";
+      else if(need!==vSeen.need)voteNote="Il faut maintenant "+need+" vote"+(need>1?"s":"")+" : ton vote est annulé, choisis à nouveau.";
+      else voteNote="Ton vote a été annulé, choisis à nouveau.";
+      resetVoteFail();
+    }else if(srv.length>=need&&vSeen.srv.length<vSeen.need)voteNote="";
+    vSeen.srv=srv.slice();vSeen.need=need;
+    var before=voteDraft.slice();
     voteDraft=voteDraft.filter(function(id){return ok.indexOf(id)>=0;});
+    if(voteDraft.length<before.length){
+      voteMsg="";
+      if(!voteNote)voteNote=leftPhrase(before.filter(function(id){return voteDraft.indexOf(id)<0;}),s)+" : choisis quelqu'un d'autre.";
+      resetVoteFail();
+    }
     var h="";
     s.players.forEach(function(p){
       if(ok.indexOf(p.id)<0)return;
       var on=voteDraft.indexOf(p.id)>=0;
-      h+='<button type="button" class="vote'+(on?" chosen":"")+'" data-t="'+p.id+'" aria-pressed="'+on+'">'+(on?CHECK:'')+esc(p.name)+(on?'<small>Ton vote</small>':'')+'</button>';
+      h+='<button type="button" class="vote'+(on?" chosen":"")+'" data-t="'+p.id+'" aria-pressed="'+on+'">'+(on?CHECK:'')+esc(p.name)+(on?'<small aria-hidden="true">Ton vote</small>':'')+'</button>';
     });
-    var g=$("vote-grid");g.className="vote-grid"+(ok.length>6?" many":"");
-    g.setAttribute("role","group");g.setAttribute("aria-label",need+" vote"+(need>1?"s":"")+" à donner");
+    var g=$("vote-grid");g.className="vote-grid"+(ok.length>6?" many":"");gridCols(g,ok.length);
+    var n=voteDraft.length;
+    g.setAttribute("role","group");g.setAttribute("aria-label",n===0?"Aucun vote sur "+need+" choisi":n+" vote"+(n>1?"s":"")+" sur "+need+" choisi"+(n>1?"s":""));
     setHtml(g,h);
     var uc=s.mode==="undercover";
     $("v-hint").textContent=need===1
-      ?(uc?"Vote contre le joueur qui n'a pas le même personnage : 1 point si tu as raison. Le plus de voix est démasqué ; égalité en tête : personne n'est démasqué.":"Vote contre le joueur que tu crois espion : 1 point si tu as raison. Le plus de voix est démasqué ; égalité en tête : personne n'est démasqué.")
-      :"Il y a "+need+" espions : donne "+need+" votes, à "+need+" joueurs différents"+(uc?", qui n'ont pas le même personnage":"")+". 1 point par vote sur un vrai espion. Les "+need+" joueurs les plus votés sont démasqués ; à égalité à la limite, ils ne le sont que si ce sont tous des espions.";
-    var n=voteDraft.length,complete=n>=need&&sameSet(voteDraft,srv)&&srv.length>=need,t;
+      ?(uc?"Choisis le joueur qui n'a pas le même personnage. Ton vote part dès que tu touches un nom.":"Choisis le joueur que tu crois espion. Ton vote part dès que tu touches un nom.")
+      :"Choisis "+need+" joueurs"+(uc?" qui n'ont pas le même personnage":"")+". Ton vote part tout seul quand les "+need+" sont choisis.";
+    $("v-rule").textContent=need===1
+      ?"1 point si tu votes pour le vrai espion. Le joueur le plus voté est démasqué ; en cas d'égalité en tête, personne ne l'est. Tu peux changer ton vote tant que tout le monde n'a pas voté."
+      :"1 point par vote sur un vrai espion. Les "+need+" joueurs les plus votés sont démasqués. Si une égalité dépasse la "+need+"-ième place, ces joueurs ne sont démasqués que s'ils sont tous espions. Tu peux changer tes votes tant que tout le monde n'a pas voté. Une sélection incomplète n'est pas enregistrée.";
+    var al=$("v-alert");if(al.textContent!==voteNote)al.textContent=voteNote;al.hidden=!voteNote;
+    var complete=n>=need&&sameSet(voteDraft,srv)&&srv.length>=need,t,lab=need>1?"Tes votes ("+n+"/"+need+") : ":"Ton vote : ",kept=srv.length>=need?" Ton vote enregistré reste : "+namesAnd(srv)+".":"";
     if(voteMsg)t=esc(voteMsg);
-    else if(complete)t=(need>1?"Tes votes : ":"Ton vote : ")+namesAnd(voteDraft)+". Tu peux encore changer tant que tout le monde n'a pas voté.";
-    else if(n===0)t=(need>1?need+" votes à donner.":(srv.length>=need?"Tu n'as rien choisi.":"Tu n'as pas encore voté."))+(srv.length>=need?" Ton vote enregistré reste : "+namesAnd(srv)+".":"");
-    else if(n<need)t="Encore "+(need-n)+" vote"+(need-n>1?"s":"")+" à donner ("+n+"/"+need+")."+(srv.length>=need?" Ton vote enregistré reste : "+namesAnd(srv)+".":"");
+    else if(voteFail&&!voting)t="Ton vote n'est pas parti. <button type=\"button\" class=\"btn small\" id=\"v-resend\">Renvoyer mon vote</button>";
+    else if(complete)t=lab+namesAnd(voteDraft)+".";
+    else if(n===0)t=(need>1?"Tes votes (0/"+need+") : choisis "+need+" joueurs.":"Ton vote : choisis un joueur.")+kept;
+    else if(n<need)t=lab+namesAnd(voteDraft)+". Encore "+(need-n)+" à choisir, rien n'est envoyé avant."+kept;
     else t="Envoi de tes votes…";
-    $("v-mine").innerHTML=t;
+    setHtml($("v-mine"),t);
     $("p-vote").querySelector("h2").textContent=need>1?"Qui sont les espions ?":"Qui est l'espion ?";
     if(uc){$("v-log-title").textContent="Les mots de la manche";setHtml($("v-log"),wordLog(s,"v-log-title"));}
     else{$("v-log-title").textContent="Questions et réponses de la manche";setHtml($("v-log"),qaOl(s,"v-log-title"));}
+    var oKey=s.code+"|"+s.round;
+    if(voteOpenR!==oKey){voteOpenR=oKey;var o=roundPlayers(s).length<=7;$("v-voted-d").open=o;$("v-log-d").open=o;}
+    var live=s.players.filter(function(p){return !p.gone;}),doneN=live.filter(function(p){return s.voted.indexOf(p.id)>=0;}).length;
+    $("v-voted-sum").textContent="Qui a voté : "+doneN+"/"+live.length+(srv.length<need?" · à toi":"");
     setHtml($("voted-list"),roundPlayers(s).map(function(p){
       var done=s.voted.indexOf(p.id)>=0,isMe=s.me&&p.id===s.me.id,lab;
       if(p.gone)return '<li class="gone"><span class="dot hollow" aria-hidden="true"></span>'+gameName(p,s)+'</li>';
@@ -1977,16 +2142,28 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     var need=s.votesNeeded||1;
     if(voteDraft.length!==need||sameSet(voteDraft,(s.me&&s.me.votes)||[]))return;
     voting=true;var sent=voteDraft.slice();
-    act("vote",{targets:sent},null,{silent:true}).catch(function(err){
+    act("vote",{targets:sent},null,{silent:true}).then(function(){resetVoteFail();}).catch(function(err){
       if(err.status===409&&(!state||state.phase!=="vote"))return;
+      if(!sameSet(voteDraft,sent))return;
+      if(err.status===503||!err.status){
+        // Réseau ou salon saturé : on garde la sélection et on renvoie tout seul (3 fois au plus).
+        voteFail=true;clearVoteRetry();
+        if(voteTries<3){voteTries++;voteTimer=setTimeout(function(){voteTimer=null;sendVotes();},2000);}
+        return;
+      }
       voteDraft=((state&&state.me&&state.me.votes)||[]).slice();voteMsg="";
-      toast(err.message);if(state&&state.phase==="vote")renderVote(state);
-    }).then(function(){voting=false;if(state&&state.phase==="vote"&&!sameSet(voteDraft,sent))sendVotes();});
+      toast(err.message);
+    }).then(function(){voting=false;if(state&&state.phase==="vote"){if(!voteFail)sendVotes();if(!voting)renderVote(state);}});
   }
+  $("v-mine").onclick=function(e){
+    if(!e.target.closest("#v-resend"))return;
+    voteFail=false;voteTries=0;clearVoteRetry();
+    if(state)renderVote(state);sendVotes();
+  };
   $("vote-grid").onclick=function(e){
     var b=e.target.closest(".vote");if(!b||!state)return;
     var s=state,need=s.votesNeeded||1,id=b.getAttribute("data-t"),i=voteDraft.indexOf(id);
-    voteMsg="";
+    voteMsg="";voteNote="";resetVoteFail();
     if(need===1)voteDraft=[id];
     else if(i>=0)voteDraft.splice(i,1);
     else if(voteDraft.length>=need){voteMsg="Tu as déjà tes "+need+" votes : retire-en un pour changer.";renderVote(s);return;}
@@ -2037,10 +2214,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     if(!f)return "Aucun espion démasqué";
     return f+" espion"+(f>1?"s":"")+" sur "+k+" démasqué"+(f>1?"s":"");
   }
-  var gKey=null;
+  var gKey=null,GDRAFT="spyfall-guess-draft";
   function judgeHtml(r,gs,alt){
     var an=r.answer,h="";
     if(an)h+='<div class="asked-card" data-cat="'+an.cat+'"><span class="qa-who">La capsule à comparer</span><b class="pair-name">'+esc(an.name)+'</b><span class="ticket-sub"><span class="dot" aria-hidden="true"></span>'+C.catOf(an.cat).label+' · '+esc(an.anime)+'</span></div>';
+    h+='<p class="jcount">'+gs.filter(function(g){return g.sent;}).length+'/'+gs.length+' réponse'+(gs.length>1?'s':'')+' reçue'+(gs.length>1?'s':'')+'</p>';
     gs.forEach(function(g){
       var n=esc(nameOf(g.id)),body;
       if(g.judged)body='<span class="ans '+(g.ok?"yes":"no")+'">'+(g.ok?"Bonne réponse":"Mauvaise réponse")+'</span>'+(g.text?'<span class="jtext">« '+esc(g.text)+' »</span>':'');
@@ -2054,11 +2232,11 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   }
   function renderResult(s){
     var r=s.result,me=s.me||{},uc=s.mode==="undercover",box=$("result");
-    var spies=idList(r.spies),found=idList(r.found),accused=idList(r.accused),k=spies.length||spyK(s),tied=tiedIds(r);
+    var spies=idList(r.spies),found=idList(r.found),accused=idList(r.accused),k=spyK(s),tied=tiedIds(r);
     var foundSpies=found.filter(function(id){return spies.indexOf(id)>=0;}),hidden=spies.filter(function(id){return foundSpies.indexOf(id)<0;});
     var wrong=accused.filter(function(id){return spies.indexOf(id)<0;});
     var tiedNot=tied.filter(function(id){return accused.indexOf(id)<0&&found.indexOf(id)<0;});
-    var iSpy=spies.indexOf(me.id)>=0;
+    var iSpy=spies.indexOf(me.id)>=0||!!(me.card&&me.card.spy);
     var pending=r.status==="pending"&&!r.void,done0=!pending,rkey=s.round+"|"+(pending?"p":"d");
     // Tant qu'une réponse est en attente, seuls les espions démasqués sont nommés : les autres restent cachés.
     if(pending){spies=foundSpies.slice();hidden=[];}
@@ -2085,15 +2263,16 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
         return listNames(ob(a),me.id,cap)+(hasMe?you2:a.length>1?many:one);};
       if(k>1&&foundSpies.length&&hidden.length)lines.push(agree(foundSpies," est démasqué"," sont démasqués","es démasqué"," êtes démasqués",true)+", "+agree(hidden," s'en sort"," s'en sortent","t'en sors"," vous en sortez",false)+".");
       if(wrong.length)lines.push(wrong.length===1&&wrong[0]===me.id?"Les votes t'ont aussi désigné à tort.":"Les votes ont aussi désigné à tort "+listNames(ob(wrong),me.id)+".");
-      if(tiedNot.length)lines.push("Égalité à la limite du vote entre "+listNames(ob(tiedNot),me.id)+" : personne de ce groupe n'est démasqué.");
+      if(pending){if(r.tiePending)lines.push("Il y a une égalité à la limite du vote : le détail s'affichera avec le résultat.");}
+      else if(tiedNot.length)lines.push("Égalité à la limite du vote entre "+listNames(ob(tiedNot),me.id)+" : personne de ce groupe n'est démasqué.");
       var title=outcomeTitle(foundSpies.length,k);
       if(pending){
         var alt=r.judgeId&&r.judgeId!==s.hostId,jn=r.judgeId?"<b>"+esc(nameOf(r.judgeId))+"</b>":"";
-        var mine;
-        if(myG&&!myG.judged)mine=myG.sent?"Ta réponse est envoyée : « "+esc(myG.text)+" ». En attente de la validation"+(jn?" de "+jn:"")+".":"Écris ta réponse dans le champ juste en dessous : c'est ta seule chance de deviner la capsule.";
-        else if(judge)mine="Compare chaque réponse à la capsule, puis valide-la. C'est à toi de décider."+(alt?" L'host est un espion (ou absent) : c'est donc à toi de valider.":"");
-        else mine="Les espions démasqués tentent de deviner la capsule ("+gs.map(function(g){var self=me&&g.id===me.id;return (self?"toi":esc(nameOf(g.id)))+(g.judged?(g.ok===true?(self?" : tu as trouvé":" a trouvé"):g.ok===false?(self?" : tu t'es trompé":" s'est trompé"):(self?" : ta réponse est jugée":" : réponse jugée")):(g.sent?(self?" : tu as répondu":" a répondu"):(self?" : tu écris ta réponse":" écrit sa réponse")));}).join(", ")+")."+(jn?" "+jn+" valide les réponses"+(alt?", parce que l'host est un espion.":"."):"");
-        h=verdict("void",title,lines.join(" ")+" "+mine,cat);
+        var mine,jline=r.judgeId?(judge?"C'est <b>toi</b> qui valides les réponses":"C'est "+jn+" qui valide les réponses")+(alt&&!judge?", parce que l'host est un espion ou absent":"")+".":"";
+        if(myG&&!myG.judged)mine=myG.sent?"Ta réponse est envoyée : « "+esc(myG.text)+" ». En attente de la validation.":"Écris ta réponse dans le champ juste en dessous : c'est ta seule chance de deviner la capsule.";
+        else if(judge)mine="Compare chaque réponse à la capsule, puis valide-la."+(alt?" L'host est un espion (ou absent) : c'est donc à toi de valider.":"");
+        else mine="Les espions démasqués tentent de deviner la capsule ("+gs.map(function(g){var self=me&&g.id===me.id;return (self?"toi":esc(nameOf(g.id)))+(g.judged?(g.ok===true?(self?" : tu as trouvé":" a trouvé"):g.ok===false?(self?" : tu t'es trompé":" s'est trompé"):(self?" : ta réponse est jugée":" : réponse jugée")):(g.sent?(self?" : tu as répondu":" a répondu"):(self?" : tu écris ta réponse":" écrit sa réponse")));}).join(", ")+").";
+        h=verdict("void",title,lines.join(" ")+(jline?" "+jline:"")+" "+mine,cat);
         if(judge)h+=judgeHtml(r,gs,alt);
       }else{
         var gl=gs.map(function(g,i){return "<b>"+(g.id===me.id?(i?"tu":"Tu"):esc(nameOf(g.id)))+"</b> "+(g.ok?(g.id===me.id?"as deviné":"a deviné")+" la capsule":(g.id===me.id?"n'as pas trouvé":"n'a pas trouvé")+" la capsule");}).join(" ; ");
@@ -2104,36 +2283,51 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     setHtml(box,h);
     // Formulaire de réponse de l'espion démasqué : statique, jamais réécrit par un sondage.
     var gf=$("g-guess"),showG=pending&&!!myG&&!myG.sent&&!myG.judged;
-    if(gKey!==s.round){gKey=s.round;$("g-text").value="";$("g-guess-err").textContent="";}
+    var gk=s.code+"|"+s.round;
+    if(gKey!==gk){
+      gKey=gk;$("g-guess-err").textContent="";
+      var dr=read(GDRAFT);
+      $("g-text").value=(dr&&dr.code===s.code&&dr.round===s.round&&typeof dr.text==="string")?dr.text.slice(0,60):"";
+      if(dr&&!(dr.code===s.code&&dr.round===s.round))store(GDRAFT,null);
+    }
     gf.hidden=!showG;
     var isVoid=!!r.void;
-    $("tally").hidden=isVoid;$("ballots").hidden=true;
-    if(resultRound!==s.round){resultRound=s.round;$("r-details").open=false;}
+    $("tally").hidden=isVoid;
+    var nrp=roundPlayers(s).length,fold=nrp>=8;
+    if(resultRound!==s.round){resultRound=s.round;$("r-details").open=false;$("r-board-d").open=!fold;}
     if(uc){$("r-log-title").textContent="Les mots de la manche";setHtml($("r-log"),wordLog(s,"r-log-title"));}
     else{$("r-log-title").textContent="Questions et réponses de la manche ("+s.asks.length+")";setHtml($("r-log"),qaOl(s,"r-log-title"));}
-    var counts=r.counts||{};
-    setHtml($("tally"),isVoid?"":roundPlayers(s).map(function(p){
-      var n=counts[p.id]||0,isSpy=spies.indexOf(p.id)>=0,isFound=found.indexOf(p.id)>=0||accused.indexOf(p.id)>=0,tie=tied.indexOf(p.id)>=0&&!isFound,ch=[];
+    var counts=r.counts||{},rp=roundPlayers(s),ballots=[];
+    var rows=rp.map(function(p,i){
+      var n=counts[p.id]||0,isSpy=spies.indexOf(p.id)>=0,isFound=found.indexOf(p.id)>=0||accused.indexOf(p.id)>=0;
+      var grp=isSpy&&isFound?0:isSpy?1:(!pending&&isFound)?2:3,pts=!pending&&r.points&&typeof r.points[p.id]==="number"?r.points[p.id]:0;
+      return{p:p,i:i,n:n,isSpy:isSpy,isFound:isFound,grp:grp,pts:pts};
+    }).sort(function(a,b){return a.grp-b.grp||b.pts-a.pts||b.n-a.n||a.i-b.i;});
+    setHtml($("tally"),isVoid?"":rows.map(function(o){
+      var p=o.p,n=o.n,isSpy=o.isSpy,isFound=o.isFound,tie=tied.indexOf(p.id)>=0&&!isFound,ch=[];
       if(isSpy)ch.push('<span class="rchip spy">Espion</span>');
       if(isSpy)ch.push('<span class="rchip">'+(isFound?"démasqué":"s'en sort")+'</span>');
       else if(isFound)ch.push('<span class="rchip">démasqué à tort</span>');
       ch.push('<span class="rchip">'+n+' voix</span>');
-      if(tie)ch.push('<span class="rchip">ex aequo</span>');
+      if(tie)ch.push('<span class="rchip">égalité à la limite : pas démasqué</span>');
       var v=r.votes&&r.votes[p.id];if(v&&!Array.isArray(v))v=v==="none"?[]:[v];
-      if(p.gone||!v||!v.length)ch.push('<span class="rchip">n\'a pas voté</span>');
-      else ch.push('<span class="rchip">a voté : '+v.map(function(t){return esc(nameOf(t));}).join(", ")+'</span>');
+      if(!v||!v.length)ch.push('<span class="rchip">n\'a pas voté</span>');
+      else if(!fold)ch.push('<span class="rchip">a voté : '+v.map(function(t){return esc(nameOf(t));}).join(", ")+'</span>');
       var gi=gs.filter(function(g){return g.id===p.id;})[0];
       if(gi){
         if(gi.judged)ch.push('<span class="rchip'+(gi.ok===true?' ok':'')+'">'+(gi.ok===true?"capsule devinée":gi.ok===false?"capsule ratée":"réponse jugée")+(gi.text?' : « '+esc(gi.text)+' »':'')+'</span>');
         else ch.push('<span class="rchip">'+(gi.sent?"réponse envoyée":"réponse en cours")+'</span>');
       }
       var pt=!pending&&r.points&&typeof r.points[p.id]==="number"?'<span class="res-pts" aria-label="'+r.points[p.id]+' point'+(r.points[p.id]>1?"s":"")+'">+'+r.points[p.id]+'</span>':'<span></span>';
-      return '<li class="'+(isFound?"found":(p.gone?"gone":""))+'"><span class="res-name">'+rosterName(p)+'</span>'+pt+'<span class="res-chips">'+ch.join("")+'</span></li>';
+      return '<li class="'+(isFound?"found":(p.gone?"gone":""))+'"><span class="res-name">'+rosterName(p)+(p.id===me.id?'<span class="tag mini you">toi</span>':'')+'</span>'+pt+'<span class="res-chips">'+ch.join("")+'</span></li>';
     }).join(""));
-    setHtml($("ballots"),"");
+    if(fold&&!isVoid)rp.forEach(function(p){var v=r.votes&&r.votes[p.id];if(v&&!Array.isArray(v))v=v==="none"?[]:[v];if(v&&v.length)ballots.push('<li><b>'+esc(p.name)+'</b> \u2192 '+v.map(function(t){return esc(nameOf(t));}).join(", ")+'</li>');});
+    $("r-ballots-d").hidden=!(fold&&!isVoid);
+    setHtml($("ballots"),ballots.join(""));
     setHtml($("board"),boardHtml(s,"rb"));
     var tt=s.totals||{},tf=tt.found||0,tp=tt.hidden||0;
-    $("score").innerHTML='<span class="score-l">Depuis le début</span><span>Espions démasqués <b>'+tf+'</b></span><span>Espions passés <b>'+tp+'</b></span>';
+    var sc=s.scored,scl=typeof sc==="number"?"Depuis le début ("+(sc>0?sc+" manche"+(sc>1?"s":"")+" comptée"+(sc>1?"s":""):"aucune manche comptée")+")":"Depuis le début";
+    $("score").innerHTML='<span class="score-l">'+scl+'</span><span>Espions démasqués <b>'+tf+'</b></span><span>Espions passés <b>'+tp+'</b></span>';
     var done=done0,isHost=me.isHost;
     var few=activeCount(s)<s.minPlayers;
     $("g-next").hidden=!(done&&isHost);$("g-next").disabled=few;
@@ -2165,7 +2359,8 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
   $("result").onclick=function(e){
     var b=e.target.closest("[data-g]");if(!b||!state||b.disabled)return;
     var dg=b.getAttribute("data-g"),parts=dg.split(":"),target=parts[0],found=parts[1]==="1",err=$("r-err");if(err)err.textContent="";
-    confirmStep(b.closest("[data-anchor]")||b,"Tu confirmes : "+(found?"bonne":"mauvaise")+" réponse de "+nameOf(target)+" ? C'est définitif.","Oui, "+(found?"bonne":"mauvaise")+" réponse",function(){return act("guess",{target:target,found:found},err);},'[data-g="'+dg+'"]');
+    var tg=((state.result&&state.result.guesses)||[]).map(gInfo).filter(function(g){return g.id===target;})[0],empty=!found&&tg&&!tg.sent&&!tg.judged,tn=nameOf(target);
+    confirmStep(b.closest("[data-anchor]")||b,empty?tn+" n'a encore rien écrit. Si tu confirmes, sa réponse compte comme fausse et "+tn+" ne pourra plus répondre. C'est définitif.":"Tu confirmes : "+(found?"bonne":"mauvaise")+" réponse de "+tn+" ? C'est définitif.",empty?"Oui, compter faux":"Oui, "+(found?"bonne":"mauvaise")+" réponse",function(){return act("guess",{target:target,found:found},err);},'[data-g="'+dg+'"]',empty,function(x){var g=((x.result&&x.result.guesses)||[]).map(gInfo).filter(function(q){return q.id===target;})[0];return !!g&&!g.judged;});
   };
   // Réponse écrite d'un espion démasqué (Spyfall) : confirmation sur place avant l'envoi.
   $("g-guess").onsubmit=function(e){
@@ -2174,9 +2369,13 @@ ol.hist .h-sub{color:var(--muted);font-size:.875rem}
     if(b._cf)return;
     if(!t){err.textContent="Écris ta réponse.";$("g-text").focus();return;}
     err.textContent="";
-    confirmStep(b,"C'est définitif. Tu envoies « "+t+" » : tu ne pourras plus la changer.","Oui, envoyer",function(){return act("guessText",{text:t},err);},"#g-guess-go");
+    confirmStep(b,"C'est définitif. Tu envoies « "+t+" » : tu ne pourras plus la changer.","Oui, envoyer",function(){return act("guessText",{text:t},err).then(function(d){store(GDRAFT,null);return d;},function(e){if(e&&e.status===409)toast(e.message);throw e;});},"#g-guess-go");
   };
   clearErrOnInput($("g-text"),$("g-guess-err"));
+  $("g-text").addEventListener("input",function(){
+    var t=$("g-text").value;
+    if(session&&state&&t)store(GDRAFT,{code:state.code,round:state.round,text:t});else store(GDRAFT,null);
+  });
   $("g-next").onclick=function(){act("next").then(function(){window.scrollTo(0,0);}).catch(function(){});};
 
   // ---------- C'est ton tour : titre, vibration, focus, petit son ----------

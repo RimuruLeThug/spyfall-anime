@@ -167,17 +167,17 @@ function pickCard(mask,seed,draw,weights){
 function normWord(s){return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
 // Message d'erreur (français) si le mot n'est pas valable, sinon null. givenWords : mots déjà donnés dans la manche. ownName : nom de TA carte.
 function wordProblem(word,givenWords,ownName){
-  var w=String(word==null?'':word);
+  var w=String(word==null?'':word).replace(/\s+/g,' ').trim();
   if(!w)return 'Écris ton mot.';
   if(w.length>30)return '30 caractères maximum.';
-  w=w.replace(/\s+/g,' ').trim();
-  if(!w)return 'Écris ton mot.';
-  if(!/^[\p{L}\p{N}]+(?:(?:['’-]| )[\p{L}\p{N}]+)*$/u.test(w)||!/\p{L}/u.test(w))return "Un mot contient au moins une lettre. Chiffres, espace, tiret et apostrophe sont acceptés en plus.";
-  // Forme simplifiée : sans élision initiale (l', d', qu'), sans accents ni signes, sans s ou x final après 3 lettres.
+  // Caractères permis : lettres, chiffres, espace, tiret, apostrophes. Au moins une lettre.
+  if(/[^\p{L}\p{N} '’-]/u.test(w)||!/\p{L}/u.test(w))return "Un mot contient au moins une lettre. Chiffres, espace, tiret et apostrophe sont acceptés en plus.";
+  if(!/^[\p{L}\p{N}]+(?:(?:['’-]| )[\p{L}\p{N}]+)*$/u.test(w))return "Le tiret et l'apostrophe vont entre deux lettres ou chiffres, un seul à la fois.";
+  // Forme simplifiée : sans élision initiale (l', d', qu'), sans accents ni signes, sans s ou x final dès 3 lettres.
   function simple(s){
     var t=String(s==null?'':s).replace(/^[\p{L}]{1,2}['’](?=.)/u,''),n=normWord(t);
     if(!n)n=normWord(s);
-    return n.length>3&&/[sx]$/.test(n)?n.slice(0,-1):n;
+    return n.length>=3&&/[sx]$/.test(n)?n.slice(0,-1):n;
   }
   function near(a,b){
     if(!a||!b)return false;
