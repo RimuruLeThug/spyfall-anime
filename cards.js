@@ -134,7 +134,7 @@ var ANIME = [
   P:["Link", "Zelda", "Ganondorf", "Navi", "Epona"]},
  {id:"fortnite",name:"Fortnite",kind:"jeu",
   L:["Tilted Towers"],
-  O:["Le bus de combat", "Le planeur", "Un lama de ravitaillement", "Les V-Bucks"],
+  O:["Le bus de combat", "Le planeur", "Un lama de ravitaillement", "Les V-Bucks", "Le Pirate Token"],
   G:[],
   P:["Fishstick", "Skull Trooper", "Midas"]},
  {id:"gta",name:"GTA V",kind:"jeu",
