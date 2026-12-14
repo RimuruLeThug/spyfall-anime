@@ -487,6 +487,7 @@ table.words td{font-weight:800;overflow-wrap:break-word;hyphens:auto}
 table.words td.none{color:var(--muted);font-weight:600}
 table.words td.now{color:var(--on-brand);background:var(--brand)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.pair.solo{grid-template-columns:minmax(0,1fr)}
 .pair>div{box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px color-mix(in srgb,var(--plate-line) 35%,var(--paper));background:var(--paper);color:var(--paper-ink);border:1.5px solid var(--plate-line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .pair dt{color:var(--paper-muted);font-size:.8rem;font-weight:600;line-height:1.35}
 .pair dd{margin:0;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -887,7 +888,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
           <div><dt>Pas assez de joueurs ?</dt><dd>Rejoins le <a class="rules-link" href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord de Capsule Inc</a> : poste ton code dans #cherche-joueurs et retrouve les autres dans un vocal Partie 1, 2 ou 3.</dd></div>
           <div><dt>Comment marche le vote ?</dt><dd>Il y a 1 espion de 3 à 5 joueurs, 2 de 6 à 10 et 3 de 11 à 15 (recalculé à chaque manche). Chacun donne autant de votes qu'il y a d'espions, à des joueurs différents, et peut les changer tant que le vote est ouvert. Les joueurs les plus votés sont démasqués ; s'il y a égalité à la limite, ils ne le sont que si ce sont tous des espions. Un agent marque 1 point par vote sur un vrai espion, un espion marque 1 point s'il n'est pas démasqué.</dd></div>
           <div><dt>C'est quoi le mode Undercover ?</dt><dd>Un deuxième mode de jeu : tout le monde a le même personnage, sauf les espions (1, 2 ou 3 selon le nombre de joueurs) qui ont tous un autre personnage très proche, sans le savoir et sans se connaître. Chacun donne deux mots, puis on vote. Tu le choisis en créant le salon.</dd></div>
-          <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et à des jeux vidéo comme League of Legends, Minecraft ou Zelda) et inspiré des parties de Sunroof Geeky et Reyd. Le nom Capsule Inc est un clin d'œil de fan à un manga culte, et le site reste non officiel.</dd></div>
+          <div><dt>D'où vient le concept ?</dt><dd>C'est Spyfall, le jeu de déduction où un espion doit deviner le lieu sans se faire repérer, adapté aux animés (et à des jeux vidéo comme League of Legends, Minecraft ou Zelda) et inspiré des parties de Sunroof Geeky et ReyD. Le nom Capsule Inc est un clin d'œil de fan à un manga culte, et le site reste non officiel.</dd></div>
         </dl>
       </div>
     </div>
@@ -1079,7 +1080,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   </section>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
-<footer>Capsule Inc · jeux gratuits faits par un fan, inspirés de Spyfall, d'Undercover et des parties de Sunroof Geeky et Reyd · site hommage non officiel, sans lien avec les auteurs ni les éditeurs des œuvres citées · <a href="/regles">règles du jeu</a> · <a href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord</a> · les noms d'animés et de jeux appartiennent à leurs auteurs.</footer>
+<footer>Capsule Inc · jeux gratuits faits par un fan, inspirés de Spyfall, d'Undercover et des parties de Sunroof Geeky et ReyD · site hommage non officiel, sans lien avec les auteurs ni les éditeurs des œuvres citées · <a href="/regles">règles du jeu</a> · <a href="/mentions-legales">mentions légales</a> · <a href="https://discord.gg/TbNMtRXX7s" target="_blank" rel="noopener">Discord</a> · les noms d'animés et de jeux appartiennent à leurs auteurs.</footer>
 
 <script src="/cards.js"></script>
 <script src="/undercover.js"></script>
@@ -1748,11 +1749,12 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
     if(hs.length){
       h+='<details class="log"><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><span>Manches passées ('+hs.length+')</span></summary><div><ol class="hist">'
         +hs.map(function(e){
-          var what=e.pair?esc(e.pair.agents.name)+" / "+esc(e.pair.spy.name):(e.card?esc(e.card.name)+" ("+esc(e.card.anime)+")":"");
+          var what=e.pair?(e.noSpy?esc(e.pair.agents.name):esc(e.pair.agents.name)+" / "+esc(e.pair.spy.name)):(e.card?esc(e.card.name)+" ("+esc(e.card.anime)+")":"");
           var vr=e.void?(typeof e.void==="object"?e.void.reason:e.void):"",v=!!e.void,wy=v?WHY[vr]:"";
           var nm=function(x){return typeof x==="string"?x:(x&&x.name)||"";},fnd=(e.found||[]).map(nm),gl=Array.isArray(e.guesses)?e.guesses:[];
           var kk=e.k||(e.spies&&e.spies.length)||1,spn=(e.spies||[]).map(nm),subs="";
           if(v&&e.who)subs+='<span class="h-sub">'+esc(e.who)+(e.void==="spy-kicked"||vr==="spy-kicked"?" a été retiré":(vr==="spy-left"?" a quitté la partie":" est parti"))+'</span>';
+          if(e.noSpy)subs+='<span class="h-sub">Manche surprise : aucun espion, personne ne marque</span>';
           if(!v){
             var pm={},hasPts=!e.legacy&&!!e.points;
             if(hasPts){if(Array.isArray(e.points))e.points.forEach(function(x){pm[x.name]=x.points;});else pm=e.points;}
@@ -1767,7 +1769,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
               else r+=" démasqué";
               role[n]=r;rank[n]=0;
             });
-            acc.forEach(function(n){role[n]="démasqué à tort";rank[n]=1;});
+            acc.forEach(function(n){role[n]=e.noSpy?"accusé à tort":"démasqué à tort";rank[n]=1;});
             var pl=(e.players&&e.players.length)?e.players.map(nm):[];
             if(!pl.length){pl=spn.slice();acc.concat(Object.keys(pm)).forEach(function(n){if(pl.indexOf(n)<0)pl.push(n);});}
             pl=pl.slice().sort(function(x,y){var rx=rank[x]===undefined?2:rank[x],ry=rank[y]===undefined?2:rank[y];return rx-ry||((pm[y]||0)-(pm[x]||0))||String(x).localeCompare(String(y));});
@@ -1777,7 +1779,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
             var td=(e.tied||[]).map(nm);
             if(td.length)subs+='<span class="h-sub">Égalité à la limite entre '+td.map(esc).join(" et ")+' : personne de ce groupe n\'a été démasqué.</span>';
           }
-          return '<li><span class="h-top">Manche '+e.n+' · '+(e.mode==="undercover"?"Undercover":"Spyfall")+(kk>1?" · "+kk+" espions":"")+(v?" · Manche annulée":"")+'</span><span class="h-sub">'+what+'</span>'+subs+(wy?'<span class="h-sub">'+wy+'</span>':"")+'</li>';
+          return '<li><span class="h-top">Manche '+e.n+' · '+(e.mode==="undercover"?"Undercover":"Spyfall")+(kk>1&&!e.noSpy?" · "+kk+" espions":"")+(v?" · Manche annulée":"")+'</span><span class="h-sub">'+what+'</span>'+subs+(wy?'<span class="h-sub">'+wy+'</span>':"")+'</li>';
         }).join("")+'</ol></div></details>';
     }
     return h+'</div>';
@@ -1884,7 +1886,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
         else note=sk>1?"Tu étais espion cette manche.":"Tu étais l'espion de cette manche.";
         memoDim=(res&&!resPend)?(sk>1?"tu étais espion cette manche":"tu étais l'espion de cette manche"):spyHint(card,c);
       }else if(card&&uc0){
-        note=!res?(sk>1?sk+" joueurs ont un autre personnage (le même entre eux), et ils ne le savent peut-être pas : ça peut être toi.":"Un des joueurs a un personnage différent, et il ne le sait peut-être même pas : ça peut être toi."):(idList(res.spies).indexOf(s.me.id)>=0?"Tu avais l'autre personnage : tu étais espion.":"Tu avais le personnage des agents.");
+        note=!res?(sk>1?sk+" joueurs ont un autre personnage (le même entre eux), et ils ne le savent peut-être pas : ça peut être toi.":"Un des joueurs a un personnage différent, et il ne le sait peut-être même pas : ça peut être toi."):(res.noSpy?"Tout le monde avait ce personnage : aucun espion cette manche.":idList(res.spies).indexOf(s.me.id)>=0?"Tu avais l'autre personnage : tu étais espion.":"Tu avais le personnage des agents.");
         memoDim=res?note:"";
       }
       $("ticket").innerHTML=!card?"":revealSpy
@@ -2276,6 +2278,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   }
   function renderResult(s){
     var r=s.result,me=s.me||{},uc=s.mode==="undercover",box=$("result");
+    var noSpy=!!r.noSpy;
     var spies=idList(r.spies),found=idList(r.found),accused=idList(r.accused),k=spyK(s),tied=tiedIds(r);
     var foundSpies=found.filter(function(id){return spies.indexOf(id)>=0;}),hidden=spies.filter(function(id){return foundSpies.indexOf(id)<0;});
     var wrong=accused.filter(function(id){return spies.indexOf(id)<0;});
@@ -2297,7 +2300,13 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
       var why=r.void.reason==="spy-left"?(iVw?"Tu as quitté la partie en pleine manche.":one.charAt(0).toUpperCase()+one.slice(1)+vn+", a quitté la partie en pleine manche.")
         :r.void.reason==="spy-kicked"?(iVw?"L'host t'a retiré de la partie en pleine manche.":"L'host a retiré "+one+vn+", de la partie.")
         :"Il ne reste pas assez de joueurs pour continuer la manche.";
-      h=verdict("void","Manche annulée",why+" Personne ne marque."+ans,cat);
+      h=verdict("void","Manche annulée",why+" Personne ne marque."+(noSpy?" Et de toute façon, il n'y avait aucun espion cette manche.":"")+ans,cat);
+    }else if(noSpy){
+      var nsText="Il n'y avait <b>aucun espion</b> cette manche : tout le monde avait "+(uc?"le même personnage":"la même capsule")+".";
+      if(accused.length)nsText+=accused.length===1&&accused[0]===me.id?" Les votes t'ont désigné : à tort, forcément.":" Les votes ont désigné "+listNames(ob(accused),me.id)+" : à tort, forcément.";
+      else if(tiedNot.length)nsText+=" Égalité à la limite du vote entre "+listNames(ob(tiedNot),me.id)+" : personne de ce groupe n'est désigné.";
+      nsText+=" Personne ne marque de point : c'était pour le plaisir."+ans;
+      h=verdict("agents","Surprise : aucun espion !",nsText,cat,"Manche surprise");
     }else{
       var lines=[];
       if(pending)lines.push(k<=1?(iSpy?"L'espion, c'était <b>toi</b>.":"L'espion était <b>"+esc(nameOf(spies[0]))+"</b>."):(spies.length===1?"Espion démasqué : ":"Espions démasqués : ")+listNames(ob(spies),me.id)+".");
@@ -2323,7 +2332,8 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
         h=verdict(foundSpies.length?"agents":"spy",title,lines.join(" ")+(gl?" "+gl+".":"")+ans,cat,tag);
       }
     }
-    if(uc){var pr=r.pair||{agents:{},spy:{}};h+='<dl class="pair"><div><dt>Les agents avaient</dt><dd><b class="pair-name">'+esc(pr.agents.name)+'</b><span>Univers : '+esc(pr.agents.univers)+'</span></dd></div><div><dt>'+(k>1?"Les espions avaient":"L'espion avait")+'</dt><dd><b class="pair-name">'+esc(pr.spy.name)+'</b><span>Univers : '+esc(pr.spy.univers)+'</span></dd></div></dl>';}
+    if(uc&&noSpy){var pn=(r.pair||{agents:{}}).agents||{};h+='<dl class="pair solo"><div><dt>Tout le monde avait</dt><dd><b class="pair-name">'+esc(pn.name)+'</b><span>Univers : '+esc(pn.univers)+'</span></dd></div></dl>';}
+    else if(uc){var pr=r.pair||{agents:{},spy:{}};h+='<dl class="pair"><div><dt>Les agents avaient</dt><dd><b class="pair-name">'+esc(pr.agents.name)+'</b><span>Univers : '+esc(pr.agents.univers)+'</span></dd></div><div><dt>'+(k>1?"Les espions avaient":"L'espion avait")+'</dt><dd><b class="pair-name">'+esc(pr.spy.name)+'</b><span>Univers : '+esc(pr.spy.univers)+'</span></dd></div></dl>';}
     setHtml(box,h);
     // Formulaire de réponse de l'espion démasqué : statique, jamais réécrit par un sondage.
     var gf=$("g-guess"),showG=pending&&!!myG&&!myG.sent&&!myG.judged;
@@ -2349,9 +2359,9 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
     }).sort(function(a,b){return a.grp-b.grp||b.pts-a.pts||b.n-a.n||a.i-b.i;});
     setHtml($("tally"),isVoid?"":rows.map(function(o){
       var p=o.p,n=o.n,isSpy=o.isSpy,isFound=o.isFound,tie=tied.indexOf(p.id)>=0&&!isFound,ch=[];
-      if(isSpy)ch.push('<span class="rchip spy">Espion</span>');
-      if(isSpy)ch.push('<span class="rchip">'+(isFound?"démasqué":"s'en sort")+'</span>');
-      else if(isFound)ch.push('<span class="rchip">démasqué à tort</span>');
+      if(isSpy&&!noSpy)ch.push('<span class="rchip spy">Espion</span>');
+      if(isSpy&&!noSpy)ch.push('<span class="rchip">'+(isFound?"démasqué":"s'en sort")+'</span>');
+      else if(isFound)ch.push('<span class="rchip">'+(noSpy?"accusé à tort":"démasqué à tort")+'</span>');
       ch.push('<span class="rchip">'+n+' voix</span>');
       if(tie)ch.push('<span class="rchip">égalité à la limite : pas démasqué</span>');
       var v=r.votes&&r.votes[p.id];if(v&&!Array.isArray(v))v=v==="none"?[]:[v];
@@ -2446,7 +2456,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
     }catch(e){}
   }
   $("snd").onclick=function(){setSound(!soundOn,true);if(soundOn)blip();};
-  /* Thème : clé propre 'capsule-theme' (valeur brute, partagée avec regles.html et 404.html), hors store()/read(). */
+  /* Thème : clé propre 'capsule-theme' (valeur brute, partagée avec regles.html, mentions-legales.html et 404.html), hors store()/read(). */
   var themeForced=null;
   function themeSaved(){try{var t=localStorage.getItem("capsule-theme");return t==="dark"||t==="light"?t:null;}catch(e){return null;}}
   function themeNow(){var t=themeSaved()||themeForced;if(t)return t;try{return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){return "light";}}

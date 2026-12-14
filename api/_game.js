@@ -147,6 +147,17 @@ function takeHost(room, player, now) {
 // Nombre d'espions pour n joueurs : 1 de 3 à 5, 2 de 6 à 10, 3 de 11 à 15.
 function spyCount(n) { return Math.max(1, Math.ceil(n / 5)); }
 
+// Manche sans espion : 1 chance sur 100, tirage à part (graine + tirage), jamais envoyé aux clients avant le résultat.
+function noSpyRoll(seed, draw) { return Math.floor(cards.rng(seed + "|nospy|" + draw)() * 100) === 0; }
+function noSpyRound(room, draw) {
+  if (process.env.SPYFALL_MEMORY === "1") {
+    const f = process.env.SPYFALL_NOSPY;
+    if (f === "always") return true;
+    if (f === "never") return false;
+  }
+  return noSpyRoll(room.seed, draw);
+}
+
 // Qui valide les réponses des espions : l'host s'il n'est pas espion, sinon le premier joueur actif qui ne l'est pas.
 function judgeOf(room) {
   const spies = roundDeal(room).spies;
@@ -229,17 +240,22 @@ function legacyDeal(room) { return modeOf(room) === "undercover" ? dealUndercove
 function frozen(room, legacy, draw) {
   const ids = active(room).map((p) => p.id);
   const spies = legacy.spies ? legacy.spies.slice() : [legacy.spy];
+  const k = legacy.k || spies.length;
+  let out;
   if (modeOf(room) === "undercover") {
     const chars = [legacy.agents.name, legacy.other.name];
-    return {
-      draw, spies, k: spies.length, first: legacy.first, ids,
+    out = {
+      draw, spies, k, first: legacy.first, ids,
       agents: { name: legacy.agents.name, univers: legacy.agents.univers },
       other: { name: legacy.other.name, univers: legacy.other.univers },
       key: chars.slice().sort().join("|"), chars,
     };
+  } else {
+    const t = legacy.target;
+    out = { draw, spies, k, first: legacy.first, ids, target: { name: t.name, anime: t.anime, cat: t.cat, kind: t.kind } };
   }
-  const t = legacy.target;
-  return { draw, spies, k: spies.length, first: legacy.first, ids, target: { name: t.name, anime: t.anime, cat: t.cat, kind: t.kind } };
+  if (legacy.nospy) out.nospy = true;
+  return out;
 }
 
 const pairKey = (p) => [p.a, p.b].sort().join("|");
@@ -341,7 +357,10 @@ function freezeDeal(room) {
   const spies = [spy];
   const pool = act.map((p) => p.id).filter((id) => id !== spy);
   for (let i = 1; i < spyCount(act.length) && pool.length; i++) spies.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
-  legacy.spies = spies;
+  const none = noSpyRound(room, draw);
+  legacy.spies = none ? [] : spies;
+  legacy.k = spyCount(act.length);
+  if (none) legacy.nospy = true;
   room.deal = frozen(room, legacy, draw);
 }
 
@@ -404,6 +423,7 @@ function roundStatus(room) {
 
 // Points de la manche (null tant qu'elle n'est pas finale) : agent +1 par vote sur un vrai espion ;
 // espion +1 s'il n'est pas démasqué, +1 si sa réponse est bonne.
+// Manche surprise sans espion (1 sur 100) : personne ne marque, la manche compte quand même comme jouée.
 function roundPoints(room) {
   if (roundStatus(room) !== "final") return null;
   const d = roundDeal(room);
@@ -440,6 +460,7 @@ function record(room) {
   const voidRound = st === "void";
   const t = tally(room);
   const entry = { n: room.round, mode: modeOf(room), k: d.k };
+  if (d.nospy) entry.noSpy = true;
   if (modeOf(room) === "undercover") entry.pair = { agents: { name: d.agents.name, univers: d.agents.univers }, spy: { name: d.other.name, univers: d.other.univers } };
   else entry.card = { name: d.target.name, anime: d.target.anime };
   entry.spies = d.spies.map((id) => {
@@ -841,7 +862,7 @@ function view(room, viewer, now) {
     const res = pub.result = {
       status, void: room.void ? { reason: room.void.reason, who: room.void.who || null } : null,
       spies: pending ? t.found.slice() : d.spies.slice(), found: isVoid ? [] : t.found, accused: isVoid ? [] : t.accused, tied: isVoid || pending ? [] : t.tied,
-      tiePending: pending && t.tied.length > 0,
+      tiePending: pending && t.tied.length > 0, noSpy: Boolean(d.nospy),
       counts: isVoid ? {} : t.counts, votes, points: roundPoints(room), guesses: [],
       judgeId: pending && judge ? judge.id : null,
     };
@@ -861,5 +882,5 @@ function view(room, viewer, now) {
 
 module.exports = {
   GameError, MIN_PLAYERS, MAX_PLAYERS, randomCode, newRoom, findPlayer, join, comeBack, leave, kick, takeHost, judgeOf, active, upgrade, settle, setMode, setMask, setOff, start, _pickPairStateful: pickPairStateful, _pickCardStateful: pickCardStateful,
-  ask, answer, skip, say, vote, guess, guessText, next, backToLobby, view, deal, roundDeal, dealUndercover, modeOf, tally, spyCount, foundSet, needVotes, roundStatus, roundPoints,
+  ask, answer, skip, say, vote, guess, guessText, next, backToLobby, view, deal, roundDeal, dealUndercover, modeOf, tally, spyCount, foundSet, needVotes, roundStatus, roundPoints, _noSpyRoll: noSpyRoll,
 };

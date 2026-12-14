@@ -2,6 +2,7 @@
 // Spyfall (créer, rejoindre x3, démarrer, question, vote, résultat) puis un tour Undercover.
 // Lancer depuis la racine :  node tests/theme-api-smoke.js
 process.env.SPYFALL_MEMORY = "1";
+process.env.SPYFALL_NOSPY = "never";
 const path = require("path"), assert = require("assert");
 const handler = require(path.join(__dirname, "..", "api", "room.js"));
 const cards = require(path.join(__dirname, "..", "cards.js"));

@@ -83,7 +83,7 @@
   color-scheme:dark;
   /*dark:end*/}
 html,body{margin:0;height:100%}
-body{background-color:var(--machine);background-image:radial-gradient(circle,var(--grid-dot) 1.3px,transparent 1.7px),linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:22px 22px,110px 110px,110px 110px;color:var(--ink);scrollbar-color:var(--seam) var(--machine);font:600 16px/1.55 var(--body);font-synthesis:none;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+body{background-color:var(--machine);background-image:radial-gradient(circle,var(--grid-dot) 1.3px,transparent 1.7px),linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:22px 22px,110px 110px,110px 110px;color:var(--ink);scrollbar-color:var(--seam) var(--machine);font:600 16px/1.55 var(--body);font-synthesis:none;display:grid;place-items:center;align-content:center;row-gap:20px;padding:24px;box-sizing:border-box}
 main{box-sizing:border-box;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;background:var(--tex-rivets),var(--band) top/100% 7px no-repeat,var(--shell);border:1.5px solid var(--seam);box-shadow:0 3px 0 var(--lip);border-radius:20px;padding:42px 28px 32px}
 @media (max-width:520px){:root{--tex-rivets:var(--tex-rivets-top)}}
 @media (forced-colors:active){main{border-color:CanvasText}}
@@ -94,10 +94,14 @@ p{margin:0;color:var(--muted)}
 .thm[aria-pressed="true"] .t-sun,.thm[aria-pressed="false"] .t-moon{display:none}
 .thm[aria-pressed="false"]{color:var(--ink)}
 button:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
-a{background:var(--brand);box-shadow:0 3px 0 var(--brand-lip);color:var(--on-brand);text-decoration:none;font-family:var(--display);font-weight:800;line-height:1.2;border-radius:999px;padding:13px 22px 11px}
-a:hover{background:var(--brand-hi)}
-a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brand-lip)}
-a:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
+main a{background:var(--brand);box-shadow:0 3px 0 var(--brand-lip);color:var(--on-brand);text-decoration:none;font-family:var(--display);font-weight:800;line-height:1.2;border-radius:999px;padding:13px 22px 11px}
+main a:hover{background:var(--brand-hi)}
+main a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brand-lip)}
+main a:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
+footer{font-size:.875rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;border-radius:4px;padding:6px 8px}
+footer a:hover{color:var(--ink)}
+footer a:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -108,6 +112,7 @@ a:focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
   <p>Cette page n'existe pas. La partie se joue sur la page d'accueil.</p>
   <a href="/">Retour au jeu</a>
 </main>
+<footer><a href="/mentions-legales">Mentions légales</a></footer>
 <script>
 (function(){
   var themeForced=null,b=document.getElementById("thm");

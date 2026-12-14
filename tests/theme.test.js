@@ -3,7 +3,7 @@
 // Sortie : une ligne PASS/FAIL par contrôle, un tableau de contraste, puis "ALL GREEN" (code 0) ou "N check(s) FAILED" (code 1).
 const fs = require("fs"), path = require("path");
 const repo = path.resolve(process.argv[2] || path.join(__dirname, ".."));
-const FILES = ["index.html", "regles.html", "404.html"];
+const FILES = ["index.html", "regles.html", "404.html", "mentions-legales.html"];
 const src = {};
 for (const f of FILES) src[f] = fs.readFileSync(path.join(repo, f), "utf8");
 
@@ -126,7 +126,7 @@ for (const f of FILES) {
 }
 
 // ---------- bouton de thème ----------
-for (const f of ["index.html", "regles.html", "404.html"]) {
+for (const f of FILES) {
   check(f + " : bouton #thm accessible (aria-label « Thème sombre », aria-pressed)", () => {
     const m = src[f].match(/<button[^>]*\bid="thm"[^>]*>/);
     ok(m, "bouton #thm absent");
@@ -137,14 +137,14 @@ for (const f of ["index.html", "regles.html", "404.html"]) {
 }
 
 // ---------- cohérence entre fichiers ----------
-check("jetons partagés : valeurs claires égales dans les 3 fichiers", () => {
+check("jetons partagés : valeurs claires égales dans tous les fichiers", () => {
   const diffs = [];
   for (const f of FILES.slice(1)) for (const k of Object.keys(info[f].light)) {
     if (k in info["index.html"].light && info["index.html"].light[k] !== info[f].light[k]) diffs.push(f + " " + k);
   }
   ok(!diffs.length, "valeurs claires divergentes : " + diffs.join(", "));
 });
-check("jetons partagés : valeurs sombres égales dans les 3 fichiers", () => {
+check("jetons partagés : valeurs sombres égales dans tous les fichiers", () => {
   const a = info["index.html"].dark, diffs = [];
   for (const f of FILES.slice(1)) {
     const b = info[f].dark;

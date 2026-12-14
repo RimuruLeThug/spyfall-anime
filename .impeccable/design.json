@@ -687,7 +687,7 @@
       }
     ],
     "themes": {
-      "mechanism": "data-theme attribute ('light' | 'dark') on <html>; with no attribute, prefers-color-scheme decides. Choice saved in localStorage key 'capsule-theme', shared by index.html, regles.html and 404.html; applied by an inline <head> script before first paint; color-scheme and two theme-color metas (#ffffff, #1c2841) per theme. Dark tokens live between /*dark:start*/ and /*dark:end*/ (written twice: media query and [data-theme=dark]). Verified by tests/theme.test.js.",
+      "mechanism": "data-theme attribute ('light' | 'dark') on <html>; with no attribute, prefers-color-scheme decides. Choice saved in localStorage key 'capsule-theme', shared by index.html, regles.html, 404.html and mentions-legales.html; applied by an inline <head> script before first paint; color-scheme and two theme-color metas (#ffffff, #1c2841) per theme. Dark tokens live between /*dark:start*/ and /*dark:end*/ (written twice: media query and [data-theme=dark]). Verified by tests/theme.test.js.",
       "default": "light",
       "dark": {
         "colors": {

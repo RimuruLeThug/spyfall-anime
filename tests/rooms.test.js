@@ -2,6 +2,7 @@
 // Lancer depuis la racine du dépôt :  node tests/rooms.test.js   (argument optionnel : chemin du dépôt)
 // Sortie : une ligne PASS/FAIL par section, puis "ALL GREEN" (code 0) ou "N section(s) FAILED" (code 1).
 process.env.SPYFALL_MEMORY = "1";
+process.env.SPYFALL_NOSPY = "never";
 const path = require("path"), assert = require("assert"), fs = require("fs"), cp = require("child_process");
 const repo = path.resolve(process.argv[2] || path.join(__dirname, ".."));
 // Espionne les commandes Redis (avant le chargement du handler) pour vérifier les durées de vie écrites.
@@ -1903,7 +1904,7 @@ async function noLeaks() {
         const v = await view(code, p);
         const c = JSON.parse(JSON.stringify(v)); delete c.totals; delete c.history; // totaux et manches finies (vides ici) portent « found »
         const j = JSON.stringify(c);
-        assert.ok(!j.includes('"spies"') && !j.includes('"found"') && !j.includes('"result"') && !j.includes('"spyId"') && !j.includes('"guesses"'), label + " " + p.id);
+        assert.ok(!j.includes('"spies"') && !j.includes('"found"') && !j.includes('"result"') && !j.includes('"spyId"') && !j.includes('"guesses"') && !/nospy/i.test(j), label + " " + p.id);
         assert.ok(!("votes" in v) && !("counts" in v) && !("result" in v));
         assert.deepStrictEqual(v.history, []);
         for (const w of ["allies", "ally", "partner", "teammates", "otherSpies"]) assert.ok(!j.includes('"' + w + '"'), w);
@@ -2007,6 +2008,29 @@ async function themesData() {
   assert.strictEqual(cards.pool(cards.ALL_IDS).length, cards.pool(cards.LEGACY_IDS).length + cards.pool(GAME_IDS).length);
 }
 
+async function underData() {
+  const g = under.univ("ghibli");
+  assert.ok(g, "univers ghibli présent"); assert.strictEqual(g.name, "Studio Ghibli"); assert.strictEqual(g.kind, "anime");
+  const ids = under.UNIVERS.map((u) => u.id);
+  assert.strictEqual(new Set(ids).size, ids.length, "ids d'univers uniques");
+  assert.strictEqual(ids[ids.indexOf("ghibli") - 1], "geass", "ghibli placé après geass");
+  const gp = under.pairsOf("ghibli");
+  assert.ok(gp.length >= 5, "ghibli a ses paires");
+  assert.ok(gp.some((p) => p.a === "Totoro" && p.b === "Chat-Bus"));
+  gp.forEach((p) => assert.deepStrictEqual(p.u, ["ghibli"]));
+  const seen = new Set();
+  under.PAIRS.forEach((p) => {
+    assert.ok(p.u.length === 1 || p.u.length === 2, "1 ou 2 univers");
+    p.u.forEach((id) => assert.ok(under.univ(id), "univers connu : " + id));
+    if (p.u.length === 2) assert.notStrictEqual(p.u[0], p.u[1], "crossover entre deux univers différents");
+    assert.ok(p.a && p.b && p.a !== p.b, "deux noms différents");
+    assert.strictEqual(p.a, p.a.trim()); assert.strictEqual(p.b, p.b.trim());
+    const k = [p.a, p.b].sort().join("|");
+    assert.ok(!seen.has(k), "paire en double : " + k); seen.add(k);
+  });
+  const mb = under.PAIRS.find((p) => p.a === "Meruem" && p.b === "Beru");
+  assert.deepStrictEqual(mb && mb.u, ["hxh", "solo"], "Meruem / Beru est un crossover hxh + solo");
+}
 async function themesApi() {
   // ancien client : masque numérique à la création
   let c = await okPost({ action: "create", name: "Old", mask: 8372223, mode: "spyfall" });
@@ -2363,8 +2387,253 @@ async function goneVoterKeepsBallot() {
   assert.strictEqual(Object.keys(v.result.votes).length, 4);
 }
 
+// Paires Undercover : univers Studio Ghibli présent avec ses paires, aucune paire (a,b) en double.
+function undercoverPairsData() {
+  assert.ok(under.UNIVERS.some((u) => u.id === "ghibli" && u.name === "Studio Ghibli" && u.kind === "anime"), "univers ghibli");
+  assert.ok(under.pairsOf("ghibli").length >= 5 && under.crossPairs().length >= 1, "paires ghibli");
+  const seen = new Set();
+  for (const p of under.PAIRS) {
+    const k = [p.a, p.b].sort().join("||");
+    assert.ok(!seen.has(k), "paire en double : " + k);
+    seen.add(k);
+  }
+}
+
+// ---------- Manche sans espion ----------
+async function withNoSpy(mode, fn) {
+  const old = process.env.SPYFALL_NOSPY;
+  if (mode === null) delete process.env.SPYFALL_NOSPY; else process.env.SPYFALL_NOSPY = mode;
+  try { return await fn(); } finally { if (old === undefined) delete process.env.SPYFALL_NOSPY; else process.env.SPYFALL_NOSPY = old; }
+}
+const shapeQ = (v) => { const c = JSON.parse(JSON.stringify(v)); c.questions = Object.values(c.questions); return shape(c); };
+const noSpyJson = (v) => { const c = JSON.parse(JSON.stringify(v)); delete c.totals; delete c.history; return c; };
+function assertNoLeakView(v, label) {
+  const c = noSpyJson(v), j = JSON.stringify(c);
+  assert.ok(!/nospy/i.test(j), label + " : aucun indice");
+  assert.ok(!j.includes('"spies"') && !j.includes('"found"') && !j.includes('"result"') && !j.includes('"guesses"'), label + " : pas de clés de résultat");
+  assert.ok(!("result" in v));
+}
+async function noSpyRollUnit() {
+  let total = 0; const per = new Array(11).fill(0);
+  for (let i = 0; i < 20000; i++) for (let d = 1; d <= 10; d++) if (game._noSpyRoll("s" + i, d)) { total++; per[d]++; }
+  assert.ok(total >= 1700 && total <= 2300, "1/100 : " + total);
+  for (let d = 1; d <= 10; d++) assert.ok(per[d] >= 120 && per[d] <= 290, "tirage " + d + " : " + per[d]);
+  for (let i = 0; i < 200; i++) assert.strictEqual(game._noSpyRoll("x" + i, 3), game._noSpyRoll("x" + i, 3));
+}
+async function noSpyRollDrives() {
+  let yes = null, no = null;
+  for (let i = 0; (!yes || !no) && i < 5000; i++) { const s = "ns" + i; if (game._noSpyRoll(s, 1)) yes = yes || s; else no = no || s; }
+  assert.ok(yes && no);
+  for (const mode of ["spyfall", "undercover"]) {
+    const out = {};
+    for (const [label, seed, env] of [["yes", yes, null], ["no", no, null], ["ref", yes, "never"]]) {
+      const { code, ps } = await setup(mode, 6, null, false);
+      const r = await raw(code); r.seed = seed; await setRaw(code, r);
+      await withNoSpy(env, () => okAct(code, ps[0], "start"));
+      const rr = await raw(code);
+      out[label] = { d: rr.deal, first: rr.players.findIndex((p) => p.id === rr.deal.first) };
+    }
+    assert.strictEqual(out.yes.d.nospy, true); assert.deepStrictEqual(out.yes.d.spies, []); assert.strictEqual(out.yes.d.k, 2);
+    assert.ok(!("nospy" in out.no.d)); assert.strictEqual(out.no.d.spies.length, 2);
+    assert.ok(!("nospy" in out.ref.d)); assert.strictEqual(out.ref.d.spies.length, 2);
+    const same = (a, b) => mode === "undercover" ? assert.deepStrictEqual([a.d.agents, a.d.other], [b.d.agents, b.d.other]) : assert.deepStrictEqual(a.d.target, b.d.target);
+    same(out.yes, out.ref); assert.strictEqual(out.yes.first, out.ref.first);
+  }
+}
+async function noSpyRound6(mode) {
+  const uc = mode === "undercover";
+  const N = 6;
+  const { code, ps } = await withNoSpy("always", () => setup(mode, N));
+  const r0 = await raw(code), d0 = r0.deal;
+  assert.strictEqual(d0.nospy, true); assert.deepStrictEqual(d0.spies, []);
+  // référence : manche normale
+  const ref = await withNoSpy("never", () => setup(mode, N));
+  const refViews = []; for (const p of ref.ps) refViews.push(await view(ref.code, p));
+  const nonSpy = (rr, views, pss) => views[pss.findIndex((p) => !game.roundDeal(rr).spies.includes(p.id))];
+  const refRaw = await raw(ref.code);
+  const checkPhase = async (phase, refV) => {
+    const vs = []; for (const p of ps) vs.push(await view(code, p));
+    vs.forEach((v, i) => {
+      assert.strictEqual(v.phase, phase); assertNoLeakView(v, mode + " " + phase + " " + i);
+      assert.strictEqual(v.spyCount, 2); assert.strictEqual(v.votesNeeded, 2);
+      assert.deepStrictEqual(v.me.card, vs[0].me.card, "tous la même carte");
+      assert.strictEqual(shapeQ(v), shapeQ(refV), "même forme qu'une manche normale");
+    });
+    if (uc) { assert.deepStrictEqual(Object.keys(vs[0].me.card).sort(), ["anime", "cat", "name"]); assert.strictEqual(vs[0].me.card.name, d0.agents.name); }
+    else { assert.deepStrictEqual(Object.keys(vs[0].me.card).sort(), ["anime", "cat", "name", "spy"]); assert.strictEqual(vs[0].me.card.spy, false); assert.strictEqual(vs[0].me.card.name, d0.target.name); }
+    const anon = (await call("GET", null, { code })).json;
+    assert.ok(!/nospy/i.test(JSON.stringify(anon)) && !anon.me);
+  };
+  await checkPhase("talk", nonSpy(refRaw, refViews, ref.ps));
+  await playTalk(code, ps, mode);
+  await withNoSpy("never", () => playTalk(ref.code, ref.ps, mode));
+  const refV2 = []; for (const p of ref.ps) refV2.push(await view(ref.code, p));
+  await checkPhase("vote", nonSpy(await raw(ref.code), refV2, ref.ps));
+  // vote
+  assert.strictEqual((await act(code, ps[0], "vote", { targets: [ps[1].id] })).status, 400);
+  const bad = await act(code, ps[0], "vote", { targets: [ps[1].id] });
+  assert.ok(/exactement 2 votes/.test(bad.json.error || bad.text), bad.text);
+  assert.strictEqual((await act(code, ps[0], "vote", { targets: [ps[0].id, ps[1].id] })).status, 400);
+  const cast = {};
+  let st;
+  for (let i = 0; i < N; i++) {
+    const t = i === 0 ? [1, 2] : i === 1 ? [0, 2] : [0, 1];
+    cast[ps[i].id] = t.map((x) => ps[x].id);
+    st = await okAct(code, ps[i], "vote", { targets: cast[ps[i].id] });
+  }
+  assert.strictEqual(st.phase, "result");
+  const res = st.result;
+  assert.strictEqual(res.status, "final"); assert.strictEqual(res.noSpy, true);
+  assert.deepStrictEqual(res.spies, []); assert.deepStrictEqual(res.found, []); assert.deepStrictEqual(res.guesses, []);
+  assert.strictEqual(res.judgeId, null); assert.strictEqual(res.void, null);
+  assert.deepStrictEqual(res.accused.slice().sort(), [ps[0].id, ps[1].id].sort());
+  assert.deepStrictEqual(res.votes, cast);
+  assert.deepStrictEqual(res.counts, { [ps[0].id]: 5, [ps[1].id]: 5, [ps[2].id]: 2 });
+  assert.strictEqual(Object.keys(res.points).length, N); Object.values(res.points).forEach((x) => assert.strictEqual(x, 0));
+  if (uc) assert.deepStrictEqual(res.pair.agents.name, d0.agents.name);
+  else {
+    assert.strictEqual(res.answer.name, d0.target.name);
+    assert.strictEqual((await act(code, ps[0], "guessText", { text: "x" })).status, 403);
+    assert.strictEqual((await act(code, ps[0], "guess", { target: ps[1].id, found: true })).status, 409);
+  }
+  for (const p of ps) { const v = await view(code, p); assert.strictEqual(v.result.noSpy, true); }
+  assert.strictEqual(st.board.length, N);
+  st.board.forEach((b) => { assert.strictEqual(b.points, 0); assert.strictEqual(b.played, 1); assert.strictEqual(b.spy, 0); });
+  assert.strictEqual(st.history.length, 1);
+  const h = st.history[0];
+  assert.strictEqual(h.noSpy, true); assert.deepStrictEqual(h.spies, []); assert.deepStrictEqual(h.points, {}); assert.strictEqual(h.players.length, N);
+  assert.strictEqual(st.scored, 1); assert.deepStrictEqual(st.totals, { found: 0, hidden: 0 });
+  // manche suivante normale
+  const nx = await withNoSpy("never", () => okAct(code, ps[0], "next"));
+  assert.strictEqual(nx.phase, "talk");
+  const r2 = await raw(code);
+  assert.strictEqual(r2.deal.spies.length, 2); assert.ok(!("nospy" in r2.deal));
+  await playTalk(code, ps, mode);
+  const spies = r2.deal.spies;
+  let last;
+  for (const p of ps) last = await okAct(code, p, "vote", { targets: ps.filter((x) => x.id !== p.id && !spies.includes(x.id)).slice(0, 2).map((x) => x.id) });
+  assert.strictEqual(last.phase, "result"); assert.strictEqual(last.result.noSpy, false);
+  assert.ok(!("noSpy" in last.history[0]) || last.history[0].noSpy === true);
+  assert.ok(last.result.spies.length === 2);
+  if (last.result.status === "pending") {
+    const J = await judgeP(code, ps);
+    for (const s of last.result.found) { await okAct(code, byId(ps, s), "guessText", { text: "z" }); }
+    for (const s of last.result.found) last = await okAct(code, J, "guess", { target: s, found: false });
+  }
+  assert.strictEqual(last.result.status, "final");
+  assert.strictEqual(last.history.length, 2); assert.ok(!("noSpy" in last.history[1]));
+  assert.strictEqual(last.history[0].noSpy, true); assert.strictEqual(last.scored, 2);
+  last.board.forEach((b) => assert.strictEqual(b.points, last.result.points[(r2.players.find((p) => p.name === b.name) || {}).id], b.name));
+  assert.strictEqual(sumVals(last.result.points) > 0, true);
+}
+async function noSpyRoundPlayers() {
+  for (const [n, k] of [[3, 1], [15, 3]]) {
+    const { code, ps } = await withNoSpy("always", () => setup("undercover", n));
+    const v = await view(code, ps[0]);
+    assert.strictEqual(v.spyCount, k); assert.strictEqual(v.votesNeeded, Math.min(k, n - 1));
+    const rr = await raw(code); assert.strictEqual(rr.deal.k, k); assert.deepStrictEqual(rr.deal.spies, []); assert.strictEqual(rr.deal.nospy, true);
+    assert.ok(!/nospy/i.test(JSON.stringify(v)));
+  }
+  const big = await withNoSpy("always", () => setup("spyfall", 15));
+  const bv = await view(big.code, big.ps[0]); assert.strictEqual(bv.votesNeeded, 3); assert.strictEqual(bv.spyCount, 3);
+}
+async function noSpyLeaves() {
+  // 6 joueurs : un part en phase de parole
+  {
+    const { code, ps } = await withNoSpy("always", () => setup("spyfall", 6));
+    const out = ps[4];
+    assert.strictEqual((await act(code, out, "leave")).status, 200);
+    let st = await view(code, ps[0]);
+    assert.strictEqual(st.phase, "talk"); assert.ok(!st.result);
+    const stay = ps.filter((p) => p.id !== out.id);
+    for (let g = 0; g < 40; g++) {
+      const v = await view(code, stay[0]);
+      if (v.phase !== "talk") break;
+      const cur = byId(stay, v.turn); const tgt = stay.find((p) => p.id !== cur.id);
+      await okAct(code, cur, "ask", { target: tgt.id, question: "Q ?" }); await okAct(code, tgt, "answer", { yes: true });
+    }
+    assert.strictEqual((await view(code, stay[0])).phase, "vote");
+    for (let i = 0; i < stay.length; i++) st = await okAct(code, stay[i], "vote", { targets: [stay[(i + 1) % 5].id, stay[(i + 2) % 5].id] });
+    assert.strictEqual(st.phase, "result"); assert.strictEqual(st.result.status, "final"); assert.strictEqual(st.result.noSpy, true);
+    Object.values(st.result.points).forEach((x) => assert.strictEqual(x, 0));
+  }
+  // 3 joueurs : un part -> annulée
+  {
+    const { code, ps } = await withNoSpy("always", () => setup("spyfall", 3));
+    assert.strictEqual((await act(code, ps[2], "leave")).status, 200);
+    const st = await view(code, ps[0]);
+    assert.strictEqual(st.phase, "result"); assert.strictEqual(st.result.status, "void"); assert.strictEqual(st.result.noSpy, true);
+    assert.strictEqual(st.result.void.reason, "few"); assert.strictEqual(st.result.points, null);
+    const rr = await raw(code);
+    assert.strictEqual(rr.log.length, 1); assert.strictEqual(rr.log[0].void, "few"); assert.strictEqual(rr.log[0].noSpy, true); assert.strictEqual(rr.scored, 0);
+    assert.strictEqual(st.scored, 0);
+  }
+  // expulsion pendant le vote
+  {
+    const { code, ps } = await withNoSpy("always", () => setup("undercover", 6));
+    await playTalk(code, ps, "undercover");
+    await okAct(code, ps[3], "vote", { targets: [ps[4].id, ps[5].id] });
+    await okAct(code, ps[0], "vote", { targets: [ps[1].id, ps[2].id] });
+    let st = await okAct(code, ps[0], "kick", { target: ps[5].id });
+    assert.strictEqual(st.phase, "vote");
+    assert.deepStrictEqual((await view(code, ps[3])).me.votes, [], "bulletin visant l'expulsé retiré");
+    assert.deepStrictEqual((await view(code, ps[0])).me.votes, [ps[1].id, ps[2].id]);
+    const stay = ps.slice(0, 5);
+    for (const p of stay) { if (p.id === ps[0].id) continue; st = await okAct(code, p, "vote", { targets: stay.filter((x) => x.id !== p.id).slice(0, 2).map((x) => x.id) }); }
+    assert.strictEqual(st.phase, "result"); assert.strictEqual(st.result.noSpy, true); assert.strictEqual(st.result.status, "final");
+  }
+}
+async function noSpyLegacy() {
+  await withNoSpy("always", async () => {
+    // v1 sans tirage figé, au vote
+    let seed = 0, room;
+    for (;;) { room = legacyRoom("NSLA", "nsleg" + seed, 4, { status: "playing", round: 1, phase: "vote", asks: [], pending: null, turn: null, lastAsker: null, votes: {} }); if (game.deal(room).spy !== room.players[0].id) break; seed++; }
+    const ps = room.players, spy = game.deal(room).spy, spyP = ps.find((p) => p.id === spy);
+    await setRaw("NSLA", room);
+    const v = await view("NSLA", ps[0]); assert.strictEqual(v.spyCount, 1); assert.strictEqual(v.phase, "vote");
+    let fin;
+    for (const p of ps) fin = await okAct("NSLA", p, "vote", { target: p.id === spy ? ps[0].id : spy });
+    assert.strictEqual(fin.phase, "result"); assert.strictEqual(fin.result.noSpy, false); assert.deepStrictEqual(fin.result.spies, [spy]);
+    const rr = await raw("NSLA"); assert.strictEqual(rr.deal.spies.length, 1); assert.ok(!("nospy" in rr.deal));
+    await okAct("NSLA", spyP, "guessText", { text: "ma réponse" });
+    const g = await okAct("NSLA", await judgeP("NSLA", ps), "guess", { target: spy, found: false });
+    assert.strictEqual(g.result.status, "final"); assert.strictEqual(g.result.points[spy], 0); assert.strictEqual(sumVals(g.result.points), 3);
+    assert.ok(!("noSpy" in g.history[0]));
+  });
+  // ancien tirage à un seul espion
+  {
+    const { code, ps } = await withNoSpy("never", () => setup("spyfall", 4));
+    await playTalk(code, ps, "spyfall");
+    const ord = await rolesOf(code, ps);
+    const r = oldShape(await raw(code)); r.votes = {};
+    await setRaw(code, r);
+    await withNoSpy("always", async () => {
+      const v = await view(code, ord[1]); assert.strictEqual(v.spyCount, 1);
+      let fin;
+      for (const p of ord) fin = await okAct(code, p, "vote", { target: p === ord[0] ? ord[1].id : ord[0].id });
+      assert.strictEqual(fin.result.noSpy, false); assert.deepStrictEqual(fin.result.found, [ord[0].id]);
+      const rr = await raw(code); assert.deepStrictEqual(rr.deal.spies, [ord[0].id]); assert.ok(!("nospy" in rr.deal));
+    });
+  }
+  // salon v2 : tirage stocké sans nospy, k 2, en cours de manche
+  {
+    const { code, ps } = await withNoSpy("never", () => setup("undercover", 6));
+    const r = await raw(code); assert.strictEqual(r.deal.k, 2); assert.ok(!("nospy" in r.deal));
+    await withNoSpy("always", async () => {
+      await playTalk(code, ps, "undercover");
+      const spies = r.deal.spies, safe = ps.filter((p) => !spies.includes(p.id));
+      let last;
+      for (const p of ps) last = await okAct(code, p, "vote", { targets: ps.filter((x) => x.id !== p.id && !spies.includes(x.id)).slice(0, 2).map((x) => x.id) });
+      assert.strictEqual(last.phase, "result"); assert.strictEqual(last.result.noSpy, false); assert.strictEqual(last.result.spies.length, 2);
+      assert.ok(!("noSpy" in last.history[0])); assert.strictEqual(last.history[0].spies.length, 2);
+      assert.ok(safe.length === 4);
+    });
+  }
+}
+
 (async () => {
   for (const [name, fn] of global.__jobs) await section(name, fn);
+  await section("undercover pairs: ghibli + no duplicates", undercoverPairsData);
   await section("undercover words/turns/skip", ucWords);
   await section("undercover cards shape + leaks + result", ucCards);
   await section("filtering + no repeat + create rules", filtering);
@@ -2410,6 +2679,7 @@ async function goneVoterKeepsBallot() {
   await section("spyfall never repeats a category twice in a row", noSameCat);
   await section("legacy mask = same themes, same draws", legacyMaskDraws);
   await section("themes data + themeIds edge cases", themesData);
+  await section("undercover data: ghibli + no duplicate pairs", underData);
   await section("themes API: old client, 41 themes, games only", themesApi);
   await section("stored legacy mask upgraded", themesUpgrade);
   await section("games-only rooms: draws, spy view, no leak", gamesOnlyRooms);
@@ -2422,6 +2692,13 @@ async function goneVoterKeepsBallot() {
   await section("guess needs a target", guessNeedsTarget);
   await section("history players/tied + scored", historyPlayersTied);
   await section("gone voter keeps ballot", goneVoterKeepsBallot);
+  await section("no-spy roll: 1/100, deterministic", noSpyRollUnit);
+  await section("no-spy roll drives the deal without forcing", noSpyRollDrives);
+  await section("no-spy round: spyfall", () => noSpyRound6("spyfall"));
+  await section("no-spy round: undercover", () => noSpyRound6("undercover"));
+  await section("no-spy round: vote counts at 3 and 15 players", noSpyRoundPlayers);
+  await section("no-spy round: leaves", noSpyLeaves);
+  await section("no-spy: legacy rooms untouched", noSpyLegacy);
   console.log(failed ? "\n" + failed + " section(s) FAILED" : "\nALL GREEN");
   process.exit(failed ? 1 : 0);
 })();
