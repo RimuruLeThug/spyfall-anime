@@ -271,8 +271,9 @@ function wordProblem(word,givenWords,ownName){
   var w=String(word==null?'':word).replace(/\s+/g,' ').trim();
   if(!w)return 'Écris ton mot.';
   if(w.length>30)return '30 caractères maximum.';
-  // Caractères permis : lettres, chiffres, espace, tiret, apostrophes. Au moins une lettre.
-  if(/[^\p{L}\p{N} '’-]/u.test(w)||!/\p{L}/u.test(w))return "Un mot contient au moins une lettre. Chiffres, espace, tiret et apostrophe sont acceptés en plus.";
+  // Caractères permis : lettres, chiffres, espace, tiret, apostrophes (message dédié si un autre caractère est présent). Puis : au moins une lettre.
+  if(/[^\p{L}\p{N} '’-]/u.test(w))return "Caractère interdit : seuls lettres, chiffres, espace, tiret et apostrophe sont acceptés.";
+  if(!/\p{L}/u.test(w))return "Un mot contient au moins une lettre. Chiffres, espace, tiret et apostrophe sont acceptés en plus.";
   if(!/^[\p{L}\p{N}]+(?:(?:['’-]| )[\p{L}\p{N}]+)*$/u.test(w))return "Le tiret et l'apostrophe vont entre deux lettres ou chiffres, un seul à la fois.";
   // Forme simplifiée : sans élision initiale (l', d', qu'), sans accents ni signes, sans s ou x final dès 3 lettres.
   function simple(s){

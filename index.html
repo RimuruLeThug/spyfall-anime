@@ -198,6 +198,8 @@ textarea{min-height:120px;resize:vertical}
 .link{background:none;border:0;padding:0;color:var(--brand-ink);font:800 .95rem var(--display);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .err{color:var(--danger);font-size:.875rem;font-weight:700}
 .err:empty{display:none}
+#u-few{margin-top:6px;padding:8px 12px;border:1px solid var(--plate-edge);border-left:5px solid var(--plate-line);border-radius:10px;background:var(--plate);color:var(--ink);font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+#u-few:empty{display:none}
 
 .tabs{display:flex;gap:4px;background:var(--machine);box-shadow:inset 0 2px 0 var(--well-shade);border:1px solid var(--seam);border-radius:999px;padding:4px}
 .tabs button{flex:1;background:transparent;border:0;color:var(--muted);font:800 .95rem/1.3 var(--display);padding:10px 8px 8px;border-radius:999px;cursor:pointer}
@@ -828,6 +830,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
               <h2>Univers de la partie</h2>
               <p class="sel-n"><span class="count" id="u-count">0</span><span id="u-count-t"> paires en jeu</span> · <span id="u-univ-n"></span></p>
               <p class="err" id="u-empty" aria-live="polite"></p>
+              <p class="hint" id="u-few" aria-live="polite"></p>
             </div>
             <div class="anime-grid one" id="u-grid-cross"></div>
             <div class="bulk">
@@ -1403,7 +1406,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   }
   function plural(n,one,many){return n+" "+(n>1?many:one);}
   function drawerLabel(){$("l-themes-l").textContent=mode==="undercover"?"Modifier les univers · "+plural(ucInfo(selOff).pool.length,"paire en jeu","paires en jeu"):"Modifier les thèmes · "+plural(C.pool(selThemes).length,"capsule en jeu","capsules en jeu");}
-  // Les univers « en jeu » sont ceux qui ont au moins une paire dans la sélection (One Punch Man et Zelda n'existent que par les crossovers).
+  // Les univers « en jeu » sont ceux qui ont au moins une paire dans la sélection.
   function ucInfo(off){
     off=U.cleanOff(off);
     var pool=U.pool(off),us={};pool.forEach(function(p){p.u.forEach(function(x){us[x]=1;});});
@@ -1457,6 +1460,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   var uTile={};
   function uIn(id){return selOff.indexOf(id)<0;}
   function uCrossCount(){return U.pool(selOff.filter(function(x){return x!==U.CROSSOVER;})).filter(U.isCross).length;}
+  // Branche « nopair » (data-np, libellé « crossovers · N paires », boucle .nopair de uTexts, CSS .anime.nopair) : pour un univers qui n'existerait que par les crossovers. Aucun univers n'est dans ce cas aujourd'hui ; on la garde car les paires changent souvent.
   function uTile1(u){
     var n=U.pairsOf(u.id).length,x=U.crossPairs().filter(function(p){return p.u.indexOf(u.id)>=0;}).length,t=n?plural(n,"paire","paires"):"crossovers · "+plural(x,"paire","paires");
     return '<label class="anime'+(n?"":" nopair")+'"><input type="checkbox" data-u="'+u.id+'"'+(n?"":' data-np="1"')+(uIn(u.id)?" checked":"")+'><span><b>'+esc(u.name)+'</b><small data-t="'+esc(t)+'">'+t+'</small></span></label>';
@@ -1470,7 +1474,7 @@ ol.hist .h-name .tag.mini{margin-left:6px;vertical-align:.1em}
   }
   function uTexts(){
     var inf=ucInfo(selOff),n=inf.pool.length,c=uCrossCount(),xon=uIn(U.CROSSOVER);
-    $("u-count").textContent=n;$("u-empty").textContent=(n||ctxLobby())?"":"Aucune paire en jeu : coche au moins un univers.";$("u-count-t").textContent=n>1?" paires en jeu":" paire en jeu";$("u-univ-n").textContent=plural(inf.nu,"univers","univers");
+    $("u-count").textContent=n;$("u-empty").textContent=(n||ctxLobby())?"":"Aucune paire en jeu : coche au moins un univers.";var few=n===1?"Une seule paire en jeu : les deux mêmes personnages reviendront à chaque manche. Coche un autre univers ou les crossovers pour varier.":"";if($("u-few").textContent!==few)$("u-few").textContent=few;$("u-count-t").textContent=n>1?" paires en jeu":" paire en jeu";$("u-univ-n").textContent=plural(inf.nu,"univers","univers");
     Array.prototype.forEach.call(document.querySelectorAll("#themes-undercover .anime.nopair,#ctl-undercover .anime.nopair"),function(l){
       var inp=l.querySelector("input"),id=inp.getAttribute("data-u"),sm=l.querySelector("small");
       var can=U.pool(selOff.filter(function(x){return x!==id;})).some(function(p){return p.u.indexOf(id)>=0;});

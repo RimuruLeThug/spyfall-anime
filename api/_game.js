@@ -301,6 +301,7 @@ function seedSeenPairs(room, draw) {
 // Spyfall : même famille que pickCard, puis première carte du mélange de la famille pas encore vue.
 // Spyfall : jamais la même catégorie (lieu, objet, personnage, personnalité...) deux manches de suite,
 // quand le pool coché le permet. Si la famille tirée n'a que cette catégorie, on prend une autre famille.
+// Quand toutes les cartes des catégories permises ont été vues, seules ces catégories repartent de zéro ; les autres gardent leur avancement.
 function pickCardStateful(room, draw) {
   const all = cards.pool(themesOf(room));
   const last = room.lastCat || null;
@@ -318,7 +319,7 @@ function pickCardStateful(room, draw) {
   const seenAll = room.seenCards || (room.seenCards = {});
   let seen = new Set(seenAll[fam] || []);
   let cand = order.filter((c) => !seen.has(cardKey(c)) && okCat(c));
-  if (!cand.length && order.some(okCat)) { seen = new Set(); cand = order.filter(okCat); }
+  if (!cand.length && order.some(okCat)) { order.filter(okCat).forEach((c) => seen.delete(cardKey(c))); cand = order.filter(okCat); }
   if (!cand.length) { cand = order.filter((c) => !seen.has(cardKey(c))); }
   if (!cand.length) { seen = new Set(); cand = order; }
   const card = cand[0];

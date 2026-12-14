@@ -661,8 +661,10 @@ async function wordRules() {
   assert.strictEqual(wp("  arc  en ciel ", [], "X"), null);
   assert.ok(wp("le Naruto", [], "Naruto Uzumaki").startsWith("Tu ne peux pas donner le nom"));
   assert.ok(wp("ninja cool", ["ninjacool"], "X").startsWith("Ce mot a déjà été donné"));
-  assert.ok(wp("a$b", [], "X").startsWith("Un mot contient au moins une lettre"));
-  assert.ok(wp("a_b", [], "X").startsWith("Un mot contient au moins une lettre"));
+  assert.ok(wp("a$b", [], "X").startsWith("Caractère interdit"));
+  assert.ok(wp("a_b", [], "X").startsWith("Caractère interdit"));
+  for (const bad of ["café!", "!!!", "12!"]) assert.strictEqual(wp(bad, [], "X"), "Caractère interdit : seuls lettres, chiffres, espace, tiret et apostrophe sont acceptés.", bad);
+  assert.strictEqual(wp("café", [], "X"), null);
   assert.strictEqual(wp("Super-Saiyan", [], "Naruto Uzumaki"), null);
   assert.strictEqual(wp("l'épée", [], "Naruto Uzumaki"), null);
   assert.strictEqual(wp("l\u2019épée", [], "Naruto Uzumaki"), null);
@@ -1895,6 +1897,30 @@ async function noSameCat() {
   for (let d = 1; d <= 40; d++) { const c = game._pickCardStateful(one, d); if (cats.size > 1) assert.notStrictEqual(c.cat, prev); prev = c.cat; }
 }
 
+async function cardCycles() {
+  const GW = GOLD_W;
+  for (const sel of [["ow"], ["opm"], ["7ds"], ["objets"], ["ow", "valorant"], ["lol"], cards.DEFAULT_IDS, cards.ALL_IDS]) for (const w of [null, GW]) for (const seed of ["cyc-a", "cyc-b"]) {
+    const room = { themes: sel, seed, weights: w };
+    const pool = cards.pool(sel);
+    const size = {}; pool.forEach((c) => { const k = c.kind + "/" + c.cat; size[k] = (size[k] || 0) + 1; });
+    const multi = new Set(pool.map((c) => c.cat)).size > 1;
+    const R = Math.max(200, 3 * pool.length);
+    const cur = {}; let prev = null;
+    for (let d = 1; d <= R; d++) {
+      const c = game._pickCardStateful(room, d);
+      const where = (sel.length > 3 ? sel.length + " ids" : sel.join(",")) + " weights=" + !!w + " seed=" + seed + " draw " + d;
+      if (multi) assert.notStrictEqual(c.cat, prev, "same category twice in a row: " + where);
+      const k = c.kind + "/" + c.cat, id = c.anime + "|" + c.name;
+      const s = cur[k] || (cur[k] = new Set());
+      if (s.has(id)) { assert.strictEqual(s.size, size[k], "early repeat of " + k + " (" + s.size + "/" + size[k] + "): " + where); cur[k] = new Set([id]); } else s.add(id);
+      prev = c.cat;
+    }
+  }
+  const room = { themes: ["ow"], seed: "cyc-ow", weights: null }; const names = new Set();
+  for (let d = 1; d <= 100; d++) names.add(game._pickCardStateful(room, d).name);
+  assert.strictEqual(names.size, cards.pool(["ow"]).length, "ow: all cards appear within 100 draws");
+}
+
 async function noLeaks() {
   for (const mode of ["spyfall", "undercover"]) {
     const { code, ps } = await setup(mode, 6);
@@ -1940,11 +1966,11 @@ async function noLeaks() {
 }
 
 // ---------- Thèmes : listes d'ids (ancien masque numérique conservé pour les anciens salons et clients) ----------
-// Valeurs de référence (migration validée le 2026-12-13 ; FULL, MIX et LOL recalculées après le tri des lieux de LoL).
+// Valeurs de référence (migration validée le 2026-12-13 ; FULL, MIX et LOL recalculées après le tri des lieux de LoL ; FULL.st[3] et MIX.st[3] recalculées après la remise à zéro par catégorie dans pickCardStateful (F1) : une catégorie épuisée repart seule, les autres gardent leur progression).
 const GOLD = {
   DEFAULT: { m: 8372223, len: 219, ph: 985554405, pk: [-723856019, 380769574, 655396890], pw: [-723856019, 380769574, 655396890], st: [2072727934, 2072727934, -218501028, -218501028], f3: ["L'Enfer", "L'Akatsuki", "Pierre"] },
-  FULL: { m: 33554431, len: 542, ph: -1427100198, pk: [1355278814, 16002910, -833375107], pw: [1718520637, 1737285984, -1559884769], st: [368410799, 1529981430, 2138640342, -345895944], f3: ["Nocturne", "David Lisnard", "Fildrong"] },
-  MIX: { m: 25183233, len: 350, ph: -576865625, pk: [1947429257, -1663431545, 1065782636], pw: [-265719214, -2074023632, -1105190147], st: [1116546722, -957712176, -516461391, 167522099], f3: ["Nocturne", "David Lisnard", "Fildrong"] },
+  FULL: { m: 33554431, len: 542, ph: -1427100198, pk: [1355278814, 16002910, -833375107], pw: [1718520637, 1737285984, -1559884769], st: [368410799, 1529981430, 2138640342, -884734674], f3: ["Nocturne", "David Lisnard", "Fildrong"] },
+  MIX: { m: 25183233, len: 350, ph: -576865625, pk: [1947429257, -1663431545, 1065782636], pw: [-265719214, -2074023632, -1105190147], st: [1116546722, -957712176, -516461391, 1239138583], f3: ["Nocturne", "David Lisnard", "Fildrong"] },
   LOL: { m: 16384, len: 228, ph: 15421056, pk: [-1571094899, 382007910, -1728257109], pw: [-1571094899, 382007910, -1728257109], st: [-87233219, -87233219, -394657755, -394657755], f3: ["Nocturne", "Briar", "Anivia"] },
 };
 const GOLD_W = { anime: 3, jeu: 1, people: 0, objects: 2 };
@@ -2677,6 +2703,7 @@ async function noSpyLegacy() {
   await section("legacy single-spy rooms upgrade", legacyMulti);
   await section("no leaks before the result", noLeaks);
   await section("spyfall never repeats a category twice in a row", noSameCat);
+  await section("spyfall: each category cycles fully before repeating", cardCycles);
   await section("legacy mask = same themes, same draws", legacyMaskDraws);
   await section("themes data + themeIds edge cases", themesData);
   await section("undercover data: ghibli + no duplicate pairs", underData);
